@@ -140,6 +140,12 @@
    "state": null
   },
   {
+   "approved": false,
+   "kind": "conference:revcon-final-document",
+   "rendered": false,
+   "state": null
+  },
+  {
    "approved": true,
    "kind": "endorsement_instrument:us-political-declaration",
    "rendered": true,

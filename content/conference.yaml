@@ -414,3 +414,29 @@ events:
       - label: "Conference document list, UNODA Meetings Place"
         url: "https://meetings.unoda.org/meeting/79323/documents"
     approved: false
+
+  # Drafted 2026-12-03. Read in full on 2026-12-03 from the link given.
+  # UNODA lists the text as "Final Document", CCW/CONF.VII/CRP.1/Rev.3, with
+  # the date 2026-11-23. The document says it was adopted "as orally amended"
+  # and will be issued as CCW/CONF.VII/11, which was not posted when checked
+  # at 21:00 UTC on 3 December. approved: false until the analyst flips it.
+  - id: revcon-final-document
+    date: 2026-11-20
+    kind: decision
+    title: The conference endorses the elements and keeps the expert group working by consensus
+    text: >
+      The final document says the conference adopted its final declaration
+      on 20 November. Decision 1 endorses the set of elements the expert
+      group adopted in 2026 and continues the group. The group is "to
+      elaborate, by consensus, an instrument, without prejudging its
+      nature", and to recommend "whether the High Contracting Parties should
+      adopt the instrument as a binding protocol". It meets for 10 days a
+      year and reports to the 2028 meeting of the parties. The document also
+      says the parties could not adopt the agenda or the rules of procedure.
+      It is to be issued as CCW/CONF.VII/11.
+    links:
+      - label: "Final document, CCW/CONF.VII/CRP.1/Rev.3, paras 16, 26 and 31, and Decision 1 (paras 48 to 56)"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-CRP.1-Rev.3.pdf"
+      - label: "Conference document list, UNODA Meetings Place (submit date column)"
+        url: "https://meetings.unoda.org/meeting/79323/documents"
+    approved: false
