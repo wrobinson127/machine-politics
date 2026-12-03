@@ -288,6 +288,8 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-CRP.1-Rev.1_Draft_Final_Document.pdf"
       - label: "Earlier draft, 13 November, CCW/CONF.VII/CRP.1, paras 14, 15, 17 to 19, 30, 31 and 35"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-CRP.1_Draft_Final_Report.pdf"
+      - label: "Draft final declaration, 13 November, CCW/CONF.VII/MC.I/CRP.1, paras 34 and 42 (the earlier placeholders)"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-MC.I-CRP.1_Draft_Final_Declaration.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
     approved: false
@@ -295,7 +297,7 @@ events:
   - id: revcon-wp10-holy-see
     date: 2026-11-19
     kind: document
-    title: The Holy See calls for a legally binding agreement and a moratorium
+    title: The Holy See says a legally binding agreement would advance security for all and repeats its call for a moratorium
     text: >
       In a working paper dated 19 November, the Holy See says it "is
       convinced that a legally binding agreement to address the questions
