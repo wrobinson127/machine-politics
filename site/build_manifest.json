@@ -80,63 +80,63 @@
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-wp7-seven-states",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-wp9-icrc",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-no-plenary-nov18",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-draft-final-document-rev1",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-wp10-holy-see",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-meeting-nov19",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-draft-final-document-rev2",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-wp18-nam",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-wp8-ihlyi",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "conference:revcon-meetings-nov20",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
@@ -212,9 +212,9 @@
    "state": null
   },
   {
-   "approved": true,
+   "approved": false,
    "kind": "page:corrections",
-   "rendered": true,
+   "rendered": false,
    "state": null
   },
   {
