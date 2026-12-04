@@ -99,6 +99,24 @@
   },
   {
    "approved": true,
+   "kind": "conference:revcon-draft-final-document-rev1",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
+   "kind": "conference:revcon-wp10-holy-see",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
+   "kind": "conference:revcon-meeting-nov19",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
    "kind": "endorsement_instrument:us-political-declaration",
    "rendered": true,
    "state": null
