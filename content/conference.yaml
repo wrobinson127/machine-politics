@@ -230,7 +230,7 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #26
 
   - id: revcon-wp9-icrc
     date: 2026-11-18
@@ -248,7 +248,7 @@ events:
     links:
       - label: "Working paper submitted by the International Committee of the Red Cross, CCW/CONF.VII/WP.9, paras 46 to 48"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.9.pdf"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #26
 
   - id: revcon-no-plenary-nov18
     date: 2026-11-18
@@ -263,4 +263,4 @@ events:
         url: "https://meetings.unoda.org/meeting/79323"
       - label: "Conference statements, UNODA Meetings Place"
         url: "https://meetings.unoda.org/meeting/79323/statements"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #26
