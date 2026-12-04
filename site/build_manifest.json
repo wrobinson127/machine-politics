@@ -81,6 +81,24 @@
   },
   {
    "approved": true,
+   "kind": "conference:revcon-wp7-seven-states",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
+   "kind": "conference:revcon-wp9-icrc",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
+   "kind": "conference:revcon-no-plenary-nov18",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
    "kind": "endorsement_instrument:us-political-declaration",
    "rendered": true,
    "state": null
