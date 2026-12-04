@@ -230,7 +230,7 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #26
 
   - id: revcon-wp9-icrc
     date: 2026-11-18
@@ -248,7 +248,7 @@ events:
     links:
       - label: "Working paper submitted by the International Committee of the Red Cross, CCW/CONF.VII/WP.9, paras 46 to 48"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.9.pdf"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #26
 
   - id: revcon-no-plenary-nov18
     date: 2026-11-18
@@ -263,7 +263,7 @@ events:
         url: "https://meetings.unoda.org/meeting/79323"
       - label: "Conference statements, UNODA Meetings Place"
         url: "https://meetings.unoda.org/meeting/79323/statements"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #26
 
   # Drafted 2026-11-19 by the daily conference run. UNODA Meetings Place had
   # posted no statements at drafting time (checked 00:07 UTC, 20 November).
@@ -293,7 +293,7 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-MC.I-CRP.1_Draft_Final_Declaration.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #27
 
   - id: revcon-wp10-holy-see
     date: 2026-11-19
@@ -312,7 +312,7 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.10.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #27
 
   - id: revcon-meeting-nov19
     date: 2026-11-19
@@ -329,7 +329,7 @@ events:
         url: "https://webtv.un.org/en/asset/k12/k121fnd2fe"
       - label: "Conference statements, UNODA Meetings Place"
         url: "https://meetings.unoda.org/meeting/79323/statements"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #27
 
   # Drafted 2026-11-20 by the daily conference run. UNODA Meetings Place had
   # posted no statements and no final document (CCW/CONF.VII/11) at drafting
@@ -359,7 +359,7 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-CRP.1-Rev.1_Draft_Final_Document.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #28
 
   - id: revcon-wp18-nam
     date: 2026-11-20
@@ -371,14 +371,14 @@ events:
       urgent need to pursue a legally binding instrument under the Convention
       that will contain prohibitions and regulations" on autonomous weapons.
       It expects this to be reflected in a "strengthened mandate" for the
-      expert group, and says the conference is an opportunity to agree that
-      mandate by consensus.
+      expert group, and says the conference is an opportunity to agree by
+      consensus on the group's future mandate.
     links:
       - label: "Working paper submitted by Uganda on behalf of the Group of the Non-Aligned Movement and other States, CCW/CONF.VII/WP.18, paras 7 and 10"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.18.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #28
 
   - id: revcon-wp8-ihlyi
     date: 2026-11-20
@@ -394,7 +394,7 @@ events:
     links:
       - label: "Working paper submitted by the International Humanitarian Law & Youth Initiative, CCW/CONF.VII/WP.8, paras 1, 5, 11, 12 and 38"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.8.pdf"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #28
 
   - id: revcon-meetings-nov20
     date: 2026-11-20
@@ -416,7 +416,7 @@ events:
         url: "https://meetings.unoda.org/meeting/79323/statements"
       - label: "Conference document list, UNODA Meetings Place"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #28
 
   # Drafted 2026-12-03. Read in full on 2026-12-03 from the link given.
   # UNODA lists the text as "Final Document", CCW/CONF.VII/CRP.1/Rev.3, with
@@ -442,4 +442,4 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-CRP.1-Rev.3.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date column)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true    # analyst approval 2026-12-04, PR #29
