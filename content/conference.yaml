@@ -428,18 +428,17 @@ events:
     kind: decision
     title: The conference endorses the elements and keeps the expert group working by consensus
     text: >
-      The final document says the conference adopted its final declaration
-      on 20 November. Decision 1 endorses the set of elements the expert
-      group adopted in 2026 and continues the group. The group is "to
-      elaborate, by consensus, an instrument, without prejudging its
-      nature", and to recommend "whether the High Contracting Parties should
-      adopt the instrument as a binding protocol". It meets for 10 days a
-      year and reports to the 2028 meeting of the parties. The document also
-      says the parties could not adopt the agenda or the rules of procedure.
-      It is to be issued as CCW/CONF.VII/11.
+      The conference adopted only section III of its final declaration on 20
+      November: with no consensus, the preamble and declaratory part were not
+      adopted and no formal review took place. Decision 1 endorses the 2026
+      elements and continues the expert group, "to elaborate, by consensus, an
+      instrument, without prejudging its nature", and to recommend "whether the
+      High Contracting Parties should adopt the instrument as a binding
+      protocol". It meets 10 days a year and reports to the 2028 meeting. The
+      document, adopted "as orally amended", is to be issued as CCW/CONF.VII/11.
     links:
-      - label: "Final document, CCW/CONF.VII/CRP.1/Rev.3, paras 16, 26 and 31, and Decision 1 (paras 48 to 56)"
+      - label: "Final document, CCW/CONF.VII/CRP.1/Rev.3, paras 16, 17, 26 and 31, and Decision 1 (paras 48 to 56)"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-CRP.1-Rev.3.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date column)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: true    # analyst approval 2026-12-04, PR #29
+    approved: true    # analyst approval 2026-12-04, PR #29; section III clause approved 2026-12-04
