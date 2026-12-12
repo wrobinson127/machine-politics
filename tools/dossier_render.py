@@ -11,6 +11,7 @@ there is no circular import.
 """
 import html as _html
 import json
+import textwrap
 
 from config import config
 
@@ -447,8 +448,13 @@ def corpus(iso3, name, cs, sources, preview):
         date = fmt_evidence_date(s)
         url = s.get("url") or "#"
         info = f"{esc(name)} document on record: {esc(title)} ({esc(date)})."
+        # Long titles are shortened at a word boundary; the full title stays in
+        # the tooltip and the reading panel.
+        short = textwrap.shorten(title, 72, placeholder="\u2026")
+        if short != title:
+            short = short[:-1].rstrip(" ,:;") + "\u2026"
         docs.append(f'<a class="doc mk" tabindex="0" href="{esc(url)}" data-info="{info}">'
-                    f'<div class="d-t" title="{esc(title)}">{esc(title)}</div>'
+                    f'<div class="d-t" title="{esc(title)}">{esc(short)}</div>'
                     f'<div class="d-d">{esc(date)}</div></a>')
     return f'<div class="corpus">{"".join(docs)}</div>'
 
@@ -613,9 +619,9 @@ body{padding-bottom:110px}
    with ink initials keeps every label at 8.9:1 or better (WCAG AA). The
    page's own state takes the full hue with white initials; --markhue
    deepens a hue that cannot carry white text (REG-SOFT ochre: 4.03:1). */
-.pmark{position:absolute;bottom:10px;transform:translateX(-50%);width:19px;height:19px;border-radius:50%;
+.pmark{position:absolute;bottom:10px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;
   background:color-mix(in srgb,var(--famhue) 40%,#FBF9F5);border:2px solid var(--ground);box-shadow:0 0 0 1px var(--mp-rs);
-  display:grid;place-content:center;font-size:11px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+  display:grid;place-content:center;font-size:11px;font-weight:700;letter-spacing:-.05em;color:var(--ink)}
 .pmark.me{width:36px;height:36px;box-shadow:0 0 0 2px var(--ink);z-index:2;font-size:11px;
   background:var(--markhue,var(--famhue));color:#fff}
 .pmark.me::after{content:"this state";position:absolute;top:-18px;left:50%;transform:translateX(-50%);
@@ -708,7 +714,7 @@ body{padding-bottom:110px}
 .tl-item .t-h{font-size:13.5px;font-weight:500;color:var(--ink-soft);font-style:italic}
 .corpus{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
 .doc{width:130px;border:1px solid var(--rule);background:var(--mp-g2);padding:12px;display:block;text-align:left;text-decoration:none;color:var(--ink)}
-.doc .d-t{font-size:11.5px;line-height:1.35;font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;overflow-wrap:break-word}
+.doc .d-t{font-size:11.5px;line-height:1.35;font-weight:500;overflow-wrap:break-word}
 .doc .d-d{font-size:10.5px;color:var(--mp-faint);margin-top:6px}
 .doc.hot{border-color:var(--ink);background:#fff}
 /* own-coding detail */

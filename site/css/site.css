@@ -1190,7 +1190,7 @@ footer.colophon p { margin: 0.3rem 0; }
 
 /* Assembly */
 .seat { cursor: pointer; transition: transform .75s cubic-bezier(.77, 0, .175, 1); }
-.seat text { font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.seat text { font-size: 11.5px; letter-spacing: -.04em; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .seat circle { stroke-width: 1.4; }
 .sv-Y circle { fill: var(--ink-soft); stroke: none; }
 .sv-Y text { fill: var(--ground); }
