@@ -8,9 +8,9 @@
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "findings_copy",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {
@@ -230,9 +230,9 @@
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "findings_copy",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {

@@ -13,7 +13,8 @@
 #   yes2025     Yes votes on the 2025 resolution
 #   none        reviewed states with no stated position found
 #   updated     the site's updated-through date
-approved: false
+# Approved by the analyst of record, 2026-12-12.
+approved: true
 hero_label: states want a treaty with bans
 strands_heading: "{straight} states voted Yes all three years. {moved2025} changed their vote in 2025."
 resolution_heading: "{year}: {yes} Yes, {no} No, {abstain} abstained"

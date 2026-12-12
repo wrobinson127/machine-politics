@@ -140,9 +140,16 @@ def test_preview_renders_drafts_behind_banner(preview):
 def test_votes_page_tallies(deploy):
     out, _ = deploy
     votes_html = (out / "votes.html").read_text(encoding="utf-8")
-    assert "152 in favor, 4 against, 11 abstentions" in votes_html
-    assert "166 in favor, 3 against, 15 abstentions" in votes_html
-    assert "164 in favor, 6 against, 7 abstentions" in votes_html
+    # Approved finding titles carry the tally in the heading; until then the
+    # citation line carries it.
+    if bs.load_yaml(config.CONTENT_DIR / "findings.yaml").get("approved"):
+        assert "2023: 152 Yes, 4 No, 11 abstained" in votes_html
+        assert "2024: 166 Yes, 3 No, 15 abstained" in votes_html
+        assert "2025: 164 Yes, 6 No, 7 abstained" in votes_html
+    else:
+        assert "152 in favor, 4 against, 11 abstentions" in votes_html
+        assert "166 in favor, 3 against, 15 abstentions" in votes_html
+        assert "164 in favor, 6 against, 7 abstentions" in votes_html
 
 
 def test_no_valence_hues_in_generated_output(deploy):
