@@ -38,9 +38,13 @@ def test_both_direction_guard(deploy):
     pages = {p.stem for p in (out / "state").glob("*.html")}
     assert pages == set(votes["states"])
     assert len(pages) == 193
-    index = (out / "index.html").read_text(encoding="utf-8")
+    # The table of member states moved from the home page to states.html
+    # (design review U3); home links it from the hero and the search.
+    table = (out / "states.html").read_text(encoding="utf-8")
     for iso3 in votes["states"]:
-        assert f'href="state/{iso3}.html"' in index
+        assert f'href="state/{iso3}.html"' in table
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="states.html"' in index
 
 
 def test_deploy_renders_zero_unapproved(deploy):

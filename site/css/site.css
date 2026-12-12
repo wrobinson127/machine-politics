@@ -721,14 +721,8 @@ footer.colophon p { margin: 0.3rem 0; }
 }
 
 /* ------------------------------------------------------------------ */
-/* Instruments page: endorsement record, quadrant view, wave map       */
+/* Instruments page: endorsement record, grid, quadrant view, map      */
 /* ------------------------------------------------------------------ */
-
-.endorser-list {
-  max-width: none;
-  font-size: 0.92rem;
-  line-height: 1.9;
-}
 
 .nonmember-list {
   list-style: none;
@@ -853,38 +847,29 @@ footer.colophon p { margin: 0.3rem 0; }
   margin: 0;
 }
 
-.map-radio .swatch {
-  display: inline-block;
-  width: 1.5em;
-  height: 0.85em;
-  border-radius: 1px;
-}
+/* Signing map: the home figure's flat map, one ink fill for "on the list". */
+.signing-map-wrap { margin-top: 0.8rem; }
+.signing-map { display: block; width: 100%; height: auto; }
+.sm-c { fill: var(--ground); stroke: var(--rule); stroke-width: .5; }
+.sm-dot { stroke: var(--ink-soft); stroke-width: 1; }
+.sm-c.sm-on { fill: var(--ink); }
+.sm-dot.sm-on { stroke: var(--ground); stroke-width: 1.4; }
 
-.wave-map { max-width: 100%; }
-
-.wave-map-live {
-  height: 420px;
-  margin-top: 0.8rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--ground-raise);
-}
-
-@media (max-width: 640px) {
-  .wave-map-live { height: 320px; }
-}
-
-.map-fallback {
-  border: 1px dashed var(--rule);
-  border-radius: 3px;
-  padding: 0.8rem 1rem;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  max-width: 44rem;
-  margin-top: 0.8rem;
-}
-
-.map-fallback[hidden] { display: none; }
+/* States by instruments: one filled mark per listing, blank for not listed. */
+.ig-scroll { max-height: 75vh; overflow: auto; border: 1px solid var(--rule); border-radius: 3px; }
+.ig-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.ig-table thead th { position: sticky; top: 0; z-index: 1; background: var(--ground); vertical-align: bottom; text-align: center; font-weight: 600; font-size: .78rem; line-height: 1.25; padding: .5rem .35rem; border-bottom: 1px solid var(--ink-soft); min-width: 4.2rem; }
+.ig-table thead th a { color: var(--ink); text-decoration: none; display: block; }
+.ig-table thead th.ig-state { text-align: left; }
+.ig-date { display: block; font-weight: 400; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: .15rem; }
+.ig-table tbody th { text-align: left; font-weight: 500; padding: .22rem .6rem; white-space: nowrap; position: sticky; left: 0; background: var(--ground); }
+.ig-table tbody tr { border-bottom: 1px solid var(--rule-faint); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.ig-c { text-align: center; padding: .22rem .35rem; }
+.ig-on { display: inline-block; width: 11px; height: 11px; border-radius: 2px; background: var(--ink); vertical-align: middle; }
+.ig-key { font-size: .85rem; margin: .8rem 0 0; padding-left: 1.4rem; columns: 2 22rem; column-gap: 2rem; }
+.ig-key li { break-inside: avoid; margin-bottom: .2rem; }
+.quadrant-details > summary { cursor: pointer; font-family: var(--font-display); font-size: 1.1rem; margin: 1.2rem 0 .6rem; }
 
 /* ------------------------------------------------------------------ */
 /* Doctrine timeline: era bands, filled core / outlined context marks  */
@@ -1077,7 +1062,9 @@ footer.colophon p { margin: 0.3rem 0; }
 .cf-entry:first-child { border-top: none; }
 .cf-entry h3 { margin: 0.1rem 0 0.4rem; }
 .cf-date { margin: 0; font-variant-numeric: tabular-nums; }
-.cf-state { font-weight: 600; text-decoration: none; }
+/* The state an entry concerns sits as a small label above its heading, so
+   it never reads as the first words of the title. */
+.cf-state { display: block; width: fit-content; font-family: var(--font-data); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; text-decoration: none; margin-bottom: .2rem; }
 .cf-day { border-top: 1px solid var(--rule); padding-top: 0.4rem; }
 .cf-day > h3 { margin-top: 0.8rem; }
 .cf-empty { color: var(--ink-soft); font-size: 0.92rem; }
@@ -1122,6 +1109,12 @@ footer.colophon p { margin: 0.3rem 0; }
 .seg button:hover { background: var(--ground-raise); }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-right-color: var(--ink); }
+.viz-source { font-size: .78rem; color: var(--ink-soft); margin: .5rem 0 0; max-width: none; }
+.res-symbol { font-size: .85rem; color: var(--ink-soft); margin: -.3rem 0 .4rem; font-variant-numeric: tabular-nums; }
+.states-teaser .states-tools { margin-bottom: .4rem; }
+.states-go { font: inherit; font-size: .88rem; min-height: 34px; padding: 0 .9rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--ground); cursor: pointer; }
+.states-all { margin: .4rem 0 0; font-size: .9rem; }
+.rubric-cat .swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; vertical-align: -0.08em; margin-right: .5rem; }
 .viz-find-none { font-size: .85rem; color: var(--ink-soft); }
 .viz-find-none[hidden] { display: none; }
 .viz-find, .states-find { font: inherit; font-size: .88rem; padding: .32rem .6rem; border: 1px solid var(--rule); background: var(--ground); color: var(--ink); border-radius: 6px; width: 11rem; max-width: 100%; min-height: 34px; box-sizing: border-box; }
@@ -1140,8 +1133,9 @@ footer.colophon p { margin: 0.3rem 0; }
 .viz-stage .viz-poster[hidden] { display: none; }
 .viz-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .credit { font-size: .78rem; color: var(--ink-soft); margin-top: .7rem; }
-/* The stage height eases with the dots (same curve as d3.easeCubicInOut). */
-.viz-stage.h-anim { overflow: hidden; transition: height .95s cubic-bezier(.65, 0, .35, 1); }
+/* The stage height eases with the dots (same curve as d3.easeCubicInOut),
+   in 500ms: long enough to watch the dots move, short enough not to wait on. */
+.viz-stage.h-anim { overflow: hidden; transition: height .5s cubic-bezier(.65, 0, .35, 1); }
 .viz-caption, .viz-key { transition: opacity .17s linear; }
 #viz-world .viz-key { min-height: 2.9em; align-content: flex-start; }
 .viz-yearbar { max-height: 0; opacity: 0; overflow: hidden; margin-bottom: 0; transition: max-height .45s cubic-bezier(.65, 0, .35, 1), opacity .3s linear, margin-bottom .45s cubic-bezier(.65, 0, .35, 1); }
@@ -1274,6 +1268,8 @@ body { overflow-x: clip; }
 .hero-text { position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(28px, 6vh, 64px) clamp(1rem, 4vw, 2.5rem); box-sizing: border-box; pointer-events: none; }
 .hero-text a, .hero-text button { pointer-events: auto; }
 .hero h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.03; letter-spacing: -.015em; max-width: 12ch; margin: 0; }
+.hero-num { margin: .2rem 0 0; font-size: 1.05rem; color: var(--ink-soft); max-width: none; }
+.hero-num-n { font-family: var(--font-display); font-size: 2.6rem; font-weight: 600; color: var(--ink); line-height: 1; margin-right: .3rem; font-variant-numeric: tabular-nums; vertical-align: -.12em; }
 .hero-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 5vh, 48px); }
 .hero-cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; background: var(--ink); color: var(--ground); text-decoration: none; font-family: var(--font-display); font-size: 1.12rem; }
 .hero-cta:hover { background: #000; }

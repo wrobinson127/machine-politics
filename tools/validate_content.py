@@ -482,6 +482,9 @@ def validate(content_dir=None):
     viz_path = content_dir / "viz.yaml"
     if viz_path.exists():
         check_viz(errors, viz_path)
+    findings_path = content_dir / "findings.yaml"
+    if findings_path.exists():
+        check_findings(errors, findings_path)
     landing_path = content_dir / "landing.yaml"
     if landing_path.exists():
         check_landing(errors, landing_path)
@@ -709,6 +712,46 @@ def check_viz(errors, path):
             if tok not in VIZ_TOKENS:
                 errors.add(f"{where}.{k}", f"unknown placeholder {{{tok}}}")
     scan_prohibited_claims(errors, where, viz)
+
+
+FINDINGS_TOKENS = {
+    "hero_label": set(),
+    "strands_heading": {"straight", "moved2025"},
+    "resolution_heading": {"year", "yes", "no", "abstain"},
+    "matrix_caption": {"yes2025", "none"},
+    "strands_caption": set(),
+    "source_votes": set(),
+    "source_votes_positions": {"updated"},
+}
+
+
+def check_findings(errors, path):
+    """Finding titles, the home number's label and figure source lines.
+    Claim-bearing: gated, dash-free, every key present, and only the
+    placeholders the build computes for that key."""
+    where = "findings.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if not _check_entry_dict(errors, where, data):
+        return
+    _check_approved(errors, where, data)
+    for k, allowed in FINDINGS_TOKENS.items():
+        t = str(data.get(k) or "")
+        if not t.strip():
+            errors.add(where, f"missing {k!r}")
+            continue
+        _check_prose(errors, f"{where}.{k}", t)
+        for tok in re.findall(r"[{]([^}]*)[}]", t):
+            if tok not in allowed:
+                errors.add(f"{where}.{k}", f"unknown placeholder {{{tok}}}")
+    labels = data.get("instrument_labels") or {}
+    if not isinstance(labels, dict):
+        errors.add(where, "instrument_labels must map instrument ids to short labels")
+    else:
+        for k, t in labels.items():
+            _check_prose(errors, f"{where}.instrument_labels.{k}", str(t))
+            if "{" in str(t):
+                errors.add(f"{where}.instrument_labels.{k}", "labels take no placeholders")
+    scan_prohibited_claims(errors, where, data)
 
 
 LANDING_KEYS = ("conference_line",)

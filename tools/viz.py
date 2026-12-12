@@ -171,7 +171,7 @@ def static_map_svg(rows):
     parts = [
         f'<svg class="viz-poster" viewBox="0 0 {VIEW_W} {VIEW_H}" role="img" '
         'aria-label="World map of the UN member states, colored by the position '
-        'this site has read for each. The table below lists every state.">',
+        'this site has read for each. The table of member states lists every state.">',
         f'<defs><clipPath id="viz-sphere"><path d="{sphere_path()}"/></clipPath></defs>',
         f'<path class="viz-sphere" d="{sphere_path()}"/>',
         '<g clip-path="url(#viz-sphere)">',
@@ -187,6 +187,40 @@ def static_map_svg(rows):
         x, y = equal_earth(r["lon"], r["lat"])
         cls = "viz-dot-nr" if not r["p"] else f"viz-p p-{r['p']}"
         parts.append(f'<circle class="viz-dot {cls}" cx="{x:.1f}" cy="{y:.1f}" r="4.2">'
+                     f"<title>{html.escape(r['n'])}</title></circle>")
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def signing_map_svg(rows, listed):
+    """The instruments page's signing map on the same flat Equal Earth map as
+    the home figure: member states as paper shapes (small ones as dots), the
+    states in `listed` filled with one ink. instruments.js re-fills it per
+    document and month; without the script it shows the server's state."""
+    shapes = _decode_topology()
+    members = {r["i"] for r in rows}
+    parts = [
+        f'<svg class="signing-map" id="signing-map" viewBox="0 0 {VIEW_W} {VIEW_H}" role="img" '
+        'aria-label="World map: the member states on the selected document\'s list are '
+        'filled. The lists above name every state.">',
+        f'<defs><clipPath id="sm-sphere"><path d="{sphere_path()}"/></clipPath></defs>',
+        f'<path class="viz-sphere" d="{sphere_path()}"/>',
+        '<g clip-path="url(#sm-sphere)">',
+    ]
+    for iso3 in sorted(shapes):
+        d = _path(_projected_rings(shapes[iso3]))
+        if iso3 in members:
+            on = " sm-on" if iso3 in listed else ""
+            parts.append(f'<path class="sm-c{on}" data-i="{iso3}" d="{d}"/>')
+        else:
+            parts.append(f'<path class="viz-land" d="{d}"/>')
+    parts.append("</g>")
+    for r in rows:
+        if not r["sm"]:
+            continue
+        x, y = equal_earth(r["lon"], r["lat"])
+        on = " sm-on" if r["i"] in listed else ""
+        parts.append(f'<circle class="sm-c sm-dot{on}" data-i="{r["i"]}" cx="{x:.1f}" cy="{y:.1f}" r="4.2">'
                      f"<title>{html.escape(r['n'])}</title></circle>")
     parts.append("</svg>")
     return "".join(parts)

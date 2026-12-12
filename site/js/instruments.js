@@ -1,7 +1,7 @@
 // Instruments page enhancements. The server-rendered lists and tables ARE
-// the content; the quadrant scrub and the wave map only add sequence.
-// Endorsement renders in the instrument's own hue; not-yet-endorsed renders
-// as paper, never as an opposing color. No motion here encodes valence, and
+// the content; the quadrant scrub and the signing map only add sequence.
+// Being listed renders as one ink fill; not listed renders as paper, never
+// as an opposing color. No motion here encodes valence, and
 // every update is an instant state change (reduced-motion safe by design).
 (function () {
   "use strict";
@@ -93,91 +93,40 @@
     }
   }
 
-  // ---- Endorsement wave map ----
+  // ---- Signing map ----
+  // The map is server-rendered SVG on the site's own flat projection, so it
+  // reads without this script (the first document, latest month). Here the
+  // radios and the month scrub only toggle one ink fill per listed state.
   var mNode = document.getElementById("map-data");
-  var box = document.getElementById("wave-map");
-  var fallback = document.getElementById("map-fallback");
+  var mSvg = document.getElementById("signing-map");
   var mRange = document.getElementById("map-time");
   var mOut = document.getElementById("map-month");
-  if (!mNode || !box || !mRange || !mOut) return;
+  if (!mNode || !mSvg || !mRange || !mOut) return;
   var m = JSON.parse(mNode.textContent);
-  function hasWebgl() {
-    try {
-      var c = document.createElement("canvas");
-      return !!(c.getContext("webgl2") || c.getContext("webgl"));
-    } catch (err) {
-      return false;
-    }
-  }
-  // Without MapLibre or WebGL the fallback text stands; the lists above
-  // are the data either way. file:// cannot serve the local GeoJSON to
-  // fetch(), so the fallback stands there too, without console noise.
-  if (typeof window.maplibregl === "undefined" || !hasWebgl()) return;
-  if (window.location.protocol === "file:") return;
-
+  var marks = {};
+  mSvg.querySelectorAll("[data-i]").forEach(function (el) {
+    var k = el.getAttribute("data-i");
+    (marks[k] = marks[k] || []).push(el);
+  });
   function currentInstrument() {
     var checked = document.querySelector('input[name="map-instrument"]:checked');
     if (!checked) return m.instruments[0];
     return m.instruments.filter(function (i) { return i.id === checked.value; })[0];
   }
-  function paint(map) {
+  function paint() {
     var inst = currentInstrument();
     var month = m.months[Number(mRange.value)];
     mOut.textContent = month;
-    var endorsed = inst.states
-      .filter(function (s) { return s.date.slice(0, 7) <= month; })
-      .map(function (s) { return s.iso3; });
-    map.setPaintProperty("countries-fill", "fill-color", [
-      "case",
-      ["in", ["get", "iso3"], ["literal", endorsed]],
-      inst.hue,
-      m.paper
-    ]);
-  }
-  fetch("assets/countries.geojson")
-    .then(function (r) {
-      if (!r.ok) throw new Error("geojson " + r.status);
-      return r.json();
-    })
-    .then(function (geo) {
-      box.classList.add("wave-map-live");
-      var map = new maplibregl.Map({
-        container: box,
-        style: m.style,
-        center: [10, 22],
-        zoom: 0.9,
-        minZoom: 0.4,
-        maxZoom: 6,
-        cooperativeGestures: true,
-        attributionControl: { compact: false }
-      });
-      map.on("load", function () {
-        map.addSource("countries", { type: "geojson", data: geo });
-        map.addLayer({
-          id: "countries-fill",
-          type: "fill",
-          source: "countries",
-          paint: { "fill-color": m.paper, "fill-opacity": 0.75 }
-        });
-        map.addLayer({
-          id: "countries-line",
-          type: "line",
-          source: "countries",
-          paint: { "line-color": m.ink, "line-opacity": 0.25, "line-width": 0.5 }
-        });
-        // Only a fully loaded map replaces the fallback text.
-        if (fallback) fallback.hidden = true;
-        mRange.disabled = false;
-        paint(map);
-        mRange.addEventListener("input", function () { paint(map); });
-        document.querySelectorAll('input[name="map-instrument"]').forEach(function (r) {
-          r.addEventListener("change", function () { paint(map); });
-        });
-        map.resize();
-      });
-    })
-    .catch(function () {
-      box.classList.remove("wave-map-live");
-      /* fallback stands */
+    var on = {};
+    inst.states.forEach(function (st) { if (st.date.slice(0, 7) <= month) on[st.iso3] = true; });
+    Object.keys(marks).forEach(function (k) {
+      marks[k].forEach(function (el) { el.classList.toggle("sm-on", !!on[k]); });
     });
+  }
+  mRange.disabled = false;
+  mRange.addEventListener("input", paint);
+  document.querySelectorAll('input[name="map-instrument"]').forEach(function (r) {
+    r.addEventListener("change", paint);
+  });
+  paint();
 })();

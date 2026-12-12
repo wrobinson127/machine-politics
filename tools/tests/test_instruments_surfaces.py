@@ -98,7 +98,9 @@ def test_deploy_instruments_render_once_approved(deploy):
     assert "58 endorsers on the official list." in html
     assert 'id="quadrant-svg"' in html
     assert html.count('class="q-dot"') == 193
-    assert f"maplibre-gl/{bs.MAPLIBRE_VERSION}/maplibre-gl.min.js" in html
+    # the signing map is the site's own SVG: no map library, no tiles
+    assert "maplibre" not in html.lower()
+    assert 'id="signing-map"' in html
     assert (out / "js" / "instruments.js").exists()
     # The count-only Blueprint still renders its honest zero-row disclosure
     # rather than a roster it does not have.
@@ -130,18 +132,20 @@ def test_preview_instruments_renders_everything(preview):
     assert 'id="quadrant-time"' in html
     assert 'id="quadrant-data"' in html
     assert "The same data as a table" in html
-    # wave map: pinned MapLibre with SRI, radios, scrub, fallback, credit
-    assert f"maplibre-gl/{bs.MAPLIBRE_VERSION}/maplibre-gl.min.js" in html
-    assert f'integrity="{bs.MAPLIBRE_JS_SRI}"' in html
-    assert f'integrity="{bs.MAPLIBRE_CSS_SRI}"' in html
+    # states-by-instruments grid: one row per member state
+    grid = html[html.index('id="instrument-grid"'):html.index('id="quadrant"')]
+    assert grid.count('<tr><th scope="row">') == 193
+    assert 'class="ig-on"' in grid
+    # signing map: the site's own SVG, radios, scrub, credit; no tiles
+    assert "maplibre" not in html.lower()
+    assert html.count('class="sm-c') >= 193
     assert html.count('name="map-instrument"') == 4
     # the Blueprint's all-paper map is explained at its own control
     assert "REAIM Blueprint for Action (count only, no named list)" in html
     assert html.count("(count only, no named list)") == 1
-    assert "Map unavailable" in html
-    assert "OpenStreetMap contributors, tiles by OpenFreeMap" in html
+    assert "Natural Earth via world-atlas" in html
     assert (out / "js" / "instruments.js").exists()
-    assert (out / "assets" / "countries.geojson").exists()
+    assert not (out / "assets" / "countries.geojson").exists()
     ends = [e for e in manifest["entries"]
             if str(e["kind"]).startswith("endorsement_instrument:")]
     assert all(e["rendered"] for e in ends)
@@ -241,10 +245,11 @@ def test_no_valence_hues_in_new_outputs(preview):
         _assert_no_valence((out / rel).read_text(encoding="utf-8"), rel)
     html = (out / "instruments.html").read_text(encoding="utf-8")
     assert config.PALETTE["integrity_red"] not in html
-    # the four instrument hues are distinct and come from the position family
-    hues = set(bs.INSTRUMENT_HUES.values())
-    assert len(hues) == 4
-    assert hues <= {v for v in config.PALETTE["positions"].values() if v}
+    # the signing map uses one ink fill, never a position hue
+    m = html[html.index('id="signing-map"'):]
+    m = m[:m.index("</svg>")]
+    for hue in (v for v in config.PALETTE["positions"].values() if v):
+        assert hue not in m
 
 
 def test_era_tokens_exactly_two(deploy):
@@ -349,6 +354,6 @@ def test_rebuilds_are_byte_identical(tmp_path):
         bs.build(b, preview=mode)
         rels = ["instruments.html", "state/USA.html", "css/tokens.css"]
         if mode:
-            rels += ["assets/countries.geojson", "js/instruments.js"]
+            rels += ["states.html", "js/instruments.js"]
         for rel in rels:
             assert (a / rel).read_bytes() == (b / rel).read_bytes(), (mode, rel)

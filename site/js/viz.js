@@ -157,7 +157,7 @@
           wrap.classList.add("h-anim"); wrap.style.height = nh * scale + "px"; pendingVH = nh;
         }
         DATA.forEach(function (d) { d._fx = d._x; d._fy = d._y; d._fr = d._r; d._fa = d._a; d._grp = gl[0] ? gl[0].get(d) : null; });
-        tween = {t0: performance.now(), dur: reduce ? 0 : 950, from: from,
+        tween = {t0: performance.now(), dur: reduce ? 0 : 500, from: from,
           toAlpha: view === "globe" ? 0 : view === "map" ? 1 : alpha,
           toRot: toRotOverride || (view === "map" ? [0, 0, 0] : view === "globe" && from.alpha > .5 ? [-20, -12, 0] : rot.slice()),
           toMap: geo() ? 1 : 0, toLab: geo() ? 0 : 1};
@@ -268,7 +268,7 @@
         found = findState(finder.value); noMatch(finder, found);
         if (!found) { tip.hide(); return; }
         if (view === "globe") go("globe", [-found.lon, -Math.max(-50, Math.min(50, found.lat)), 0]);
-        setTimeout(function () { if (!found) return; var b = canvas.getBoundingClientRect(); tip.show(found, b.left + found._x * scale, b.top + found._y * scale, true); }, reduce ? 0 : 960);
+        setTimeout(function () { if (!found) return; var b = canvas.getBoundingClientRect(); tip.show(found, b.left + found._x * scale, b.top + found._y * scale, true); }, reduce ? 0 : 520);
       });
       size(); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (geo()) { size(); draw(); } else { var keep = reduce; reduce = true; go(view); reduce = keep; } }, 150); });
       setProj(); describe(true); d3.timer(step);
@@ -464,6 +464,9 @@
       rows.forEach(function (r) { var hit = !q || r.getAttribute("data-name").toLowerCase().indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });
       if (status) status.textContent = q ? n + " of " + rows.length + " states" : "";
     });
+    // Arriving from the home page's search: states.html?q=name filters at once.
+    var q0 = input && new URLSearchParams(location.search).get("q");
+    if (q0) { input.value = q0; input.dispatchEvent(new Event("input")); }
     box.querySelectorAll("th button[data-sort]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var k = btn.getAttribute("data-sort"), asc = btn.getAttribute("aria-sort-dir") !== "asc";

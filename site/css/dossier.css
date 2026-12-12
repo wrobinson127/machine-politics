@@ -4,7 +4,9 @@
 :root{--mp-g2:#F1ECE2;--mp-faint:#67615A;--mp-rs:#B9B0A0;
   --mp-lbiban:#3B5BA5;--mp-lbiopen:#2E7F86;--mp-regsoft:#A9741F;
   --mp-ccwonly:#7A5C99;--mp-oppose:#7A5648;--mp-none:#D8D3C8;
-  --mp-use:#BA7517;--mp-treaty:#0F6E56}
+  --mp-use:#55524C;--mp-treaty:#1A1A1A}
+/* The two signing tracks and their cadence marks are ink and ink-soft, told
+   apart by shape: an ochre or teal here read as a position hue. */
 .dossier{padding-bottom:96px}
 /* The fixed reading panel (#info) sits over the page bottom; pad the body so
    the footer, with its download links, scrolls clear of it. */
@@ -70,6 +72,7 @@ body{padding-bottom:110px}
 .tally{margin-top:12px;display:flex;align-items:baseline;gap:8px}
 .tally .big{font-family:var(--font-display);font-weight:600;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
 .tally .of{font-size:11px;color:var(--mp-faint)}
+.viz-source{font-size:11px;color:var(--mp-faint);margin:10px 0 0}
 .vlegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:16px 0 0;font-size:11px;color:var(--ink-soft)}
 .vlegend .vg{display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:2px 4px;border-radius:2px}
 .vlegend .vg:hover{background:var(--mp-g2)}

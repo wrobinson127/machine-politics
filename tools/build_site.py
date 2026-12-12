@@ -800,19 +800,78 @@ def load_landing_copy(preview, manifest=None):
     return {k: " ".join(str(copy.get(k) or v).split()) for k, v in LANDING_FALLBACK.items()}
 
 
-def hero_html(rows, landing, conf_link):
+def load_findings(preview, manifest=None):
+    """Finding titles, the home number's label and figure source lines
+    (content/findings.yaml). Claim-bearing: None until approved, so the
+    deploy build keeps the plain headings and shows no number or source."""
+    path = config.CONTENT_DIR / "findings.yaml"
+    copy = load_yaml(path) if path.exists() else None
+    ok = bool(copy and (preview or is_approved(copy)))
+    if manifest is not None and copy is not None:
+        manifest["entries"].append({"state": None, "kind": "findings_copy",
+                                    "approved": is_approved(copy), "rendered": ok})
+    if not ok:
+        return None
+    return {k: (" ".join(str(v).split()) if not isinstance(v, dict) else
+                {ik: " ".join(str(iv).split()) for ik, iv in v.items()})
+            for k, v in copy.items() if k != "approved"}
+
+
+def finding_stats(votes, rows):
+    """Every number a finding title can carry, computed from the vote data
+    and the rendered readings. Nothing here is typed by hand."""
+    keys = list(config.LAWS_RESOLUTIONS)
+    states = list(votes["states"].values())
+    last, prev = keys[-1], keys[-2]
+    return {
+        "lbiban": sum(1 for r in rows if r["p"] == "LBI-BAN"),
+        "none": sum(1 for r in rows if r["p"] == "NONE"),
+        "straight": sum(1 for e in states if all(e["votes"][k] == "Y" for k in keys)),
+        # The assembly's "changed their vote" count: a non-vote either year
+        # is not a change of vote.
+        "moved2025": sum(1 for e in states
+                         if e["votes"][last] != e["votes"][prev]
+                         and "X" not in (e["votes"][last], e["votes"][prev])),
+        "yes2025": votes["resolutions"][last]["tally"]["yes"],
+        "updated": config.UPDATED_THROUGH,
+    }
+
+
+def apply_findings(copy, findings, stats):
+    """Fold approved finding copy into the figure copy: the Strands title,
+    the matrix caption and the source lines, numbers filled at build time."""
+    copy = {**copy, "captions": dict(copy["captions"]), "source_v": "", "source_vp": ""}
+    if findings:
+        copy["strands_heading"] = findings["strands_heading"].format_map(stats)
+        # The finding leads the caption; the axis sentence after it still
+        # teaches the unit.
+        copy["captions"]["matrix"] = (findings["matrix_caption"].format_map(stats)
+                                      + " " + copy["captions"]["matrix"])
+        # The Strands title now states the count; the caption drops its repeat.
+        copy["captions"]["strands"] = findings["strands_caption"].format_map(stats)
+        copy["source_v"] = findings["source_votes"].format_map(stats)
+        copy["source_vp"] = findings["source_votes_positions"].format_map(stats)
+    return copy
+
+
+def _source_line(text):
+    return f'<p class="viz-source">{esc(text)}</p>' if text else ""
+
+
+def hero_html(rows, landing, conf_link, hero_num=""):
     """The first screen: the headline, two ways in, the conference on one
     line, and a large turning globe (drawn by viz.js; hidden until it is
     live, so the page reads the same without JavaScript). The key lives with
     the map below."""
     return f"""
 <section class="opener hero" id="hero" aria-labelledby="opener-h">
-  <canvas class="hero-globe" role="img" aria-label="A turning globe of the 193 UN member states, colored by the position each has stated on autonomous weapons. The figures and table below have every value." hidden></canvas>
+  <canvas class="hero-globe" role="img" aria-label="A turning globe of the 193 UN member states, colored by the position each has stated on autonomous weapons. The figures below and the table of member states have every value." hidden></canvas>
   <div class="hero-text">
     <h1 id="opener-h">{esc(OPENER_HEADLINE)}</h1>
+    {hero_num}
     <div class="hero-go">
       <a class="hero-cta" href="#viz-world">See the world map</a>
-      <a class="hero-cta alt" href="#states">Find a country</a>
+      <a class="hero-cta alt" href="states.html">Find a country</a>
     </div>
     <p class="hero-conf">{esc(landing["conference_line"])}{conf_link}</p>
   </div>
@@ -881,7 +940,7 @@ def _vote_cell(v):
             f'<span>{esc(VOTE_GLYPHS[v])}</span></td>')
 
 
-def states_table_html(rows, coverage_line, copy):
+def states_table_html(rows, coverage_line, copy, level="h2"):
     order = {c: i for i, c in enumerate([*config.POSITION_CATEGORIES, ""])}
     body = []
     for r in sorted(rows, key=lambda r: r["n"]):
@@ -901,7 +960,7 @@ def states_table_html(rows, coverage_line, copy):
     head = [f'{res[k]["date"][:4]}<span class="th-sub">{esc(k)}</span>' for k in years]
     return f"""
 <section class="states" id="states" aria-labelledby="states-h">
-  <h2 id="states-h">{esc(copy["states_heading"])}</h2>
+  <{level} id="states-h">{esc(copy["states_heading"])}</{level}>
   <p class="viz-intro">{esc(coverage_line)}</p>
   <div class="states-tools">
     <label for="states-find">Find a state</label>
@@ -959,8 +1018,9 @@ def world_figure_html(rows, copy):
   <div class="viz-stage">{viz.static_map_svg(rows)}</div>
   <figcaption class="info">
     <button type="button" class="info-btn" aria-describedby="map-sources"><span class="info-i" aria-hidden="true">i</span>Map sources</button>
-    <span class="info-tip" role="tooltip" id="map-sources">Shapes: Natural Earth via world-atlas (public domain). Equal Earth projection when flat. States under about 20,000 km² are drawn as dots at their Natural Earth label point. The table below lists every state.</span>
+    <span class="info-tip" role="tooltip" id="map-sources">Shapes: Natural Earth via world-atlas (public domain). Equal Earth projection when flat. States under about 20,000 km² are drawn as dots at their Natural Earth label point. The table of member states lists every state.</span>
   </figcaption>
+  {_source_line(copy.get("source_vp"))}
 </figure>"""
 
 
@@ -978,14 +1038,37 @@ def strands_figure_html(copy):
     </div>
     <p class="viz-caption" aria-live="polite"></p>
     <div class="viz-stage"></div>
-    <noscript><p class="citation">This figure needs JavaScript. The table below has the same votes and positions.</p></noscript>
+    <noscript><p class="citation">This figure needs JavaScript. The <a href="states.html">table of member states</a> has the same votes and positions.</p></noscript>
+    {_source_line(copy.get("source_vp"))}
   </figure>
+</section>"""
+
+
+def states_teaser_html(rows, coverage_line, copy):
+    """Home keeps the search; the full table lives on states.html. The form
+    works without JavaScript: it opens the table page filtered by the name."""
+    return f"""
+<section class="states states-teaser" id="states" aria-labelledby="states-h">
+  <h2 id="states-h">{esc(copy["states_heading"])}</h2>
+  <p class="viz-intro">{esc(coverage_line)}</p>
+  <form class="states-tools" action="states.html" method="get" role="search">
+    <label for="states-find">Find a state</label>
+    <input class="states-find" id="states-find" name="q" type="search" autocomplete="off" placeholder="India">
+    <button type="submit" class="states-go">Find</button>
+  </form>
+  <p class="states-all"><a href="states.html">The table of member states</a></p>
 </section>"""
 
 
 def index_page(votes, content_states, preview, manifest=None):
     copy = load_viz_copy(preview, manifest)
+    rows, _ = viz_payload(votes, content_states, preview, copy)
+    findings = load_findings(preview, manifest)
+    stats = finding_stats(votes, rows)
+    copy = apply_findings(copy, findings, stats)
     rows, data_tag = viz_payload(votes, content_states, preview, copy)
+    hero_num = (f'<p class="hero-num"><span class="hero-num-n">{stats["lbiban"]}</span> '
+                f'{esc(findings["hero_label"])}</p>' if findings else "")
     n_reviewed = sum(1 for r in rows if r["p"])
     coverage_line = (f"Votes cover all {len(rows)} member states. "
                      f"Positions have been reviewed for {n_reviewed} states so far.")
@@ -994,10 +1077,10 @@ def index_page(votes, content_states, preview, manifest=None):
     landing = load_landing_copy(preview, manifest)
     body = f"""
 <svg class="viz-defs" width="0" height="0" aria-hidden="true"><defs>{viz_textures_svg()}</defs></svg>
-{hero_html(rows, landing, conf_link)}
+{hero_html(rows, landing, conf_link, hero_num)}
 {world_figure_html(rows, copy)}
 {strands_figure_html(copy)}
-{states_table_html(rows, coverage_line, copy)}
+{states_teaser_html(rows, coverage_line, copy)}
 {data_tag}
 """
     return page(
@@ -1009,6 +1092,25 @@ def index_page(votes, content_states, preview, manifest=None):
         extra_head=dataset_jsonld(),
         og_path="",
         description="Where every country stands on autonomous weapons, tracked as positions shift over time.",
+    )
+
+
+def states_page(votes, content_states, preview):
+    """Every member state in one sortable, filterable table. Reached from the
+    home page's Find a country; ?q= pre-fills the filter."""
+    copy = load_viz_copy(preview)
+    rows, data_tag = viz_payload(votes, content_states, preview, copy)
+    n_reviewed = sum(1 for r in rows if r["p"])
+    coverage_line = (f"Votes cover all {len(rows)} member states. "
+                     f"Positions have been reviewed for {n_reviewed} states so far.")
+    body = f"""
+{states_table_html(rows, coverage_line, copy, level="h1")}
+{data_tag}
+"""
+    return page(
+        copy["states_heading"], body, current="", preview=preview,
+        extra_scripts=f'<script defer src="{asset("", "js/viz.js")}"></script>',
+        description="Every UN member state: its three recorded votes on autonomous weapons and the position this site has read.",
     )
 
 
@@ -1033,6 +1135,7 @@ def assembly_figure_html(copy):
   <div class="viz-key"></div>
   <div class="viz-stage"></div>
   <noscript><p class="citation">The seating chart needs JavaScript. The rosters below list every state's vote.</p></noscript>
+  {_source_line(copy.get("source_vp"))}
 </figure>"""
 
 # ---------------------------------------------------------------------------
@@ -1041,6 +1144,9 @@ def assembly_figure_html(copy):
 
 def votes_page(votes, content_states, preview):
     copy = load_viz_copy(preview)
+    rows, _ = viz_payload(votes, content_states, preview, copy)
+    findings = load_findings(preview)
+    copy = apply_findings(copy, findings, finding_stats(votes, rows))
     _, data_tag = viz_payload(votes, content_states, preview, copy)
     resolutions = votes["resolutions"]
     states = votes["states"]
@@ -1051,6 +1157,19 @@ def votes_page(votes, content_states, preview):
             groups[entry["votes"][key]].append(iso3)
         tally = res["tally"]
         tally_bar = tally_bar_html(tally)
+        if findings:
+            title = findings["resolution_heading"].format_map({
+                "year": res["date"][:4], "yes": tally["yes"],
+                "no": tally["no"], "abstain": tally["abstain"]})
+            heading = (f'<h2>{esc(title)}</h2>\n  '
+                       f'<p class="res-symbol">{esc(res["symbol"])}</p>')
+        else:
+            heading = f'<h2>{esc(res["symbol"])}</h2>'
+        # With the finding title carrying the tally, the citation keeps only
+        # the date and the record link, so the counts are not said twice.
+        counts = ("" if findings else
+                  f', {tally["yes"]} in favor, {tally["no"]} against, {tally["abstain"]} abstentions')
+
         rows = []
         for vote, label in (("Y", "Yes"), ("N", "No"), ("A", "Abstain"), ("X", "Non-voting")):
             named = sorted(
@@ -1069,9 +1188,9 @@ def votes_page(votes, content_states, preview):
             )
         sections.append(f"""
 <section class="signal">
-  <h2>{esc(res["symbol"])}</h2>
+  {heading}
   <p>{esc(res["title"])}</p>
-  <p class="citation">Adopted {esc(res["date"])}, {tally["yes"]} in favor, {tally["no"]} against, {tally["abstain"]} abstentions ·
+  <p class="citation">Adopted {esc(res["date"])}{counts} ·
   <a href="{esc(res["undl_link"])}">UN Digital Library record</a></p>
   {tally_bar}
   <table class="vote-table">
@@ -1381,7 +1500,7 @@ def doctrine_timeline_html(name, cs, eras, preview):
 
 
 def state_page(iso3, entry, votes, cs, sources, preview, manifest, eras=None,
-               endorsements=None, sponsorships=None, coded=None):
+               endorsements=None, sponsorships=None, coded=None, vote_source=""):
     """The country dossier: the signature artifact (DESIGN v3). Five arena
     bands plus the corpus, server-rendered from the content YAML behind the
     approval gate; tools/dossier_render.py holds the render, this wires the
@@ -1406,6 +1525,7 @@ def state_page(iso3, entry, votes, cs, sources, preview, manifest, eras=None,
         iso3, name, entry["un_name"], entry, votes, cs, sources,
         endorsements, sponsorships, coded, preview, config.UPDATED_THROUGH,
         doctrine_timeline=doctrine_timeline_html(name, cs, eras, preview),
+        vote_source=vote_source,
     )
     return page(
         name, body, current="", depth=1, preview=preview,
@@ -1420,36 +1540,13 @@ def state_page(iso3, entry, votes, cs, sources, preview, manifest, eras=None,
 # Instruments page: endorsement + sponsorship record, quadrant view, wave map
 # ---------------------------------------------------------------------------
 
-# MapLibre GL JS: pinned version with SRI hashes from cdnjs, loaded deferred
-# and ONLY on the instruments page when endorsement instruments render. The
-# server-rendered lists and tables ARE the content; the map is enhancement.
-MAPLIBRE_VERSION = "5.12.0"
-MAPLIBRE_JS_SRI = (
-    "sha512-0BWq+SR7EMt0191JMIlQk0jZxAQmrTvGFA4xzd/NukRhDKZvqfF7sxIq5m5tecR4OMaXRb+Ry52hmng5gTBaVQ=="
-)
-MAPLIBRE_CSS_SRI = (
-    "sha512-A+upg1UEqFAoCJJ4P5OFl2JXKybtcKh4qyhvPxTcusRMWf55btrRVY/1pOTE83R/oXzrRzwh1FakAtXfta62rg=="
-)
-MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron"
-MAP_CREDIT = "Map data © OpenStreetMap contributors, tiles by OpenFreeMap."
-
-# Country shapes: the world-atlas TopoJSON (Natural Earth derived, public
-# domain) is committed at data/source/countries-110m.json; the build converts
-# it to GeoJSON deterministically, and only the derived GeoJSON ever lands in
-# an output directory (preview only, alongside the map surfaces). Nothing but
-# tiles is fetched at runtime from third parties.
+# The signing map is drawn server-side on the home figure's own flat
+# projection (tools/viz.py), from the committed world-atlas topology. No map
+# library, no tiles and no third-party request on this page. Being listed is
+# one ink fill; not listed is paper, never an opposing color.
 COUNTRIES_TOPOJSON = config.DATA_SOURCE_DIR / "countries-110m.json"
 ISO_NUMERIC_TABLE = config.DATA_DERIVED_DIR / "iso_numeric_alpha3.json"
-
-# One hue PER instrument view at fixed saturation, drawn from the position
-# palette family (all non-red, non-green, colorblind-safe against paper).
-# Not-yet-endorsed always renders as paper: not endorsing is not opposing.
-INSTRUMENT_HUES = {
-    "us-political-declaration": config.PALETTE["positions"]["LBI-BAN"],
-    "reaim-2023-call-to-action": config.PALETTE["positions"]["LBI-OPEN"],
-    "reaim-2024-blueprint": config.PALETTE["positions"]["REG-SOFT"],
-    "reaim-2026-pathways": config.PALETTE["positions"]["CCW-ONLY"],
-}
+MAP_CREDIT = "Shapes: Natural Earth via world-atlas (public domain). Equal Earth projection."
 
 DECLARATION_ID = "us-political-declaration"
 
@@ -1525,11 +1622,6 @@ def endorsement_section(inst, votes, content_states, preview):
     non_members = [r for r in rows if r["iso3"] not in votes["states"]]
     if rows:
         parts.append(f"<p>{len(rows)} endorsers on the official list.</p>")
-        parts.append(
-            '<p class="endorser-list">'
-            + _named_links([r["iso3"] for r in members], votes, content_states)
-            + "</p>"
-        )
         if non_members:
             parts.append("<h3>Non-member endorsers</h3>")
             parts.append('<ul class="nonmember-list">')
@@ -1576,9 +1668,6 @@ def sponsorship_section(rec, votes, content_states, preview):
         f'<h2>{esc(rec["name"])}{chip}</h2>',
         f'<p class="citation">{esc(iso(rec["date"]))} · {links}</p>',
         f"<p>{len(members)} states listed.</p>",
-        '<p class="endorser-list">'
-        + _named_links(members, votes, content_states)
-        + "</p>",
     ]
     associates = rec.get("associates") or []
     if associates:
@@ -1600,6 +1689,56 @@ def sponsorship_section(rec, votes, content_states, preview):
         parts.append("</ul>")
     parts.append("</section>")
     return "\n".join(parts)
+
+
+def instruments_grid(r_inst, r_rec, votes, content_states, labels=None):
+    """Every member state against every document with a named list: a filled
+    mark where the state is on the official list, blank where it is not.
+    Blank is never drawn as opposition. Documents published only as a count
+    get no column (their section says why). Column heads carry a number that
+    matches the key below, or the approved short label, plus the date."""
+    labels = labels or {}
+    cols = []
+    for inst in r_inst:
+        rows = _endorsed_rows(inst)
+        if rows:
+            cols.append((inst["id"], inst["name"], iso(inst["date"]),
+                         {r["iso3"] for r in rows}))
+    for rec in r_rec:
+        cols.append((rec["instrument_id"], rec["name"], iso(rec["date"]),
+                     set(rec.get("members") or [])))
+    if not cols:
+        return ""
+    head = "".join(
+        f'<th scope="col"><a href="#{esc(cid)}" title="{esc(name)}">'
+        f'{esc(labels.get(cid) or str(n))}</a>'
+        f'<span class="ig-date">{esc(date[:7])}</span></th>'
+        for n, (cid, name, date, _) in enumerate(cols, 1))
+    body = []
+    for name, iso3 in sorted((state_display_name(i, votes, content_states), i)
+                             for i in votes["states"]):
+        cells = "".join(
+            '<td class="ig-c"><i class="ig-on" aria-hidden="true"></i>'
+            '<span class="sr-only">listed</span></td>' if iso3 in listed
+            else '<td class="ig-c"></td>'
+            for _, _, _, listed in cols)
+        body.append(f'<tr><th scope="row"><a href="state/{iso3}.html">{esc(name)}</a></th>{cells}</tr>')
+    key = "".join(
+        f'<li><a href="#{esc(cid)}">{esc(name)}</a> <span class="citation">{esc(date)}</span></li>'
+        for cid, name, date, _ in cols)
+    return f"""
+<section class="signal" id="instrument-grid">
+<div class="ig-scroll">
+<table class="ig-table">
+<thead><tr><th scope="col" class="ig-state">State</th>{head}</tr></thead>
+<tbody>
+{chr(10).join(body)}
+</tbody>
+</table>
+</div>
+<ol class="ig-key">{key}</ol>
+</section>
+"""
 
 
 def _quadrant_states(votes, content_states, declaration):
@@ -1759,52 +1898,47 @@ as of {esc(config.UPDATED_THROUGH)} and the table lists every state.</p>
 {_quadrant_svg(states, declaration, last["date"])}
 </div>
 {_json_script(data, "quadrant-data")}
-<h3>The same data as a table</h3>
+<details class="quadrant-details">
+<summary>The same data as a table</summary>
 <table class="vote-table quadrant-table" id="quadrant-table">
 <tr><th>State</th><th>Yes votes (of 3)</th><th>{esc(declaration["name"].split(" on ")[0])}</th></tr>
 {chr(10).join(table_rows)}
 </table>
+</details>
 </section>
 """
 
 
-def wave_map_block(instruments):
+def wave_map_block(instruments, rows):
     months = _map_months()
     radios = []
     map_instruments = []
     for i, inst in enumerate(instruments):
-        hue = INSTRUMENT_HUES.get(inst["id"], config.PALETTE["ink"])
         # An instrument with no per-state rows (the Blueprint publishes only
-        # a count) paints an all-paper map; say so at the control itself.
+        # a count) paints an empty map; say so at the control itself.
         suffix = "" if _endorsed_rows(inst) else " (count only, no named list)"
         radios.append(
             f'<label class="map-radio"><input type="radio" name="map-instrument" '
             f'value="{esc(inst["id"])}"{" checked" if i == 0 else ""}>'
-            f'<span class="swatch" style="background:{hue}" aria-hidden="true"></span>'
             f'{esc(inst["name"])}{esc(suffix)}</label>'
         )
         map_instruments.append({
             "id": inst["id"],
             "name": inst["name"],
-            "hue": hue,
             "states": [
                 {"iso3": r["iso3"], "date": _effective_date(r, inst)}
                 for r in _endorsed_rows(inst)
             ],
         })
-    data = {
-        "months": months,
-        "paper": config.PALETTE["ground"],
-        "ink": config.PALETTE["ink"],
-        "style": MAP_STYLE_URL,
-        "instruments": map_instruments,
-    }
+    first = map_instruments[0]
+    listed = {st["iso3"] for st in first["states"] if st["date"][:7] <= months[-1]}
+    data = {"months": months, "instruments": map_instruments}
     return f"""
 <section class="signal" id="wave-map-section">
 <h2>Signing map</h2>
 <p>One document at a time. States that had signed it by the month shown fill
-in with that document's color. States not yet on the list stay blank. The
-lists above are the record; the map only shows the wave.</p>
+in. States not yet on the list stay blank. The lists above are the record;
+the map only shows the wave.</p>
 <fieldset class="map-controls">
   <legend>Document</legend>
   {chr(10).join("  " + r for r in radios)}
@@ -1815,10 +1949,7 @@ lists above are the record; the map only shows the wave.</p>
     value="{len(months) - 1}" disabled>
   <output id="map-month" for="map-time">{months[-1]}</output>
 </div>
-<div id="wave-map" class="wave-map" role="region" aria-label="Endorsement wave map"></div>
-<p class="map-fallback" id="map-fallback">Map unavailable. It needs JavaScript,
-WebGL, and the tile server. The endorsement lists above carry the complete
-data.</p>
+<div class="signing-map-wrap">{viz.signing_map_svg(rows, listed)}</div>
 <p class="citation">{esc(MAP_CREDIT)}</p>
 {_json_script(data, "map-data")}
 </section>
@@ -1867,23 +1998,21 @@ def instruments_page(votes, content_states, endorsements, sponsorships,
         sponsorship_section(r, votes, content_states, preview) for r in r_rec
     ]
     declaration = next((i for i in r_inst if i["id"] == DECLARATION_ID), None)
+    findings = load_findings(preview)
+    instrument_labels = (findings or {}).get("instrument_labels") or {}
     extra_head = ""
     extra_scripts = ""
+    # The grid leads: it is the "who is on which list" the intro promises;
+    # each column head links down to its document's section.
+    sections.insert(0, instruments_grid(r_inst, r_rec, votes, content_states,
+                                        instrument_labels))
     if declaration:
         sections.append(quadrant_block(votes, content_states, declaration, r_inst))
     if r_inst:
-        sections.append(wave_map_block(r_inst))
-        extra_head = (
-            '<link rel="stylesheet" '
-            f'href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/{MAPLIBRE_VERSION}/maplibre-gl.css" '
-            f'integrity="{MAPLIBRE_CSS_SRI}" crossorigin="anonymous">'
-        )
-        extra_scripts = (
-            '<script defer '
-            f'src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/{MAPLIBRE_VERSION}/maplibre-gl.min.js" '
-            f'integrity="{MAPLIBRE_JS_SRI}" crossorigin="anonymous"></script>\n'
-            f'<script defer src="{asset("", "js/instruments.js")}"></script>'
-        )
+        map_rows, _ = viz_payload(votes, content_states, preview, load_viz_copy(preview))
+        sections.append(wave_map_block(r_inst, map_rows))
+        extra_scripts = f'<script defer src="{asset("", "js/instruments.js")}"></script>'
+
     body = f"""
 <h1>Instruments</h1>
 <p>Who has signed what. This page lists every pledge, declaration, resolution,
@@ -1910,77 +2039,6 @@ def world_topology():
         g["properties"] = {"i": table.get(str(g.get("id")), "")}
     return json.dumps(topo, separators=(",", ":"), sort_keys=True)
 
-def countries_geojson():
-    """Deterministic TopoJSON to GeoJSON conversion for the wave map. IDs in
-    world-atlas are ISO 3166-1 numeric; the committed pycountry-generated
-    table bridges them to alpha-3. Kosovo has no ISO code and maps by name
-    to XKX, the same user-assigned code the endorsement records use."""
-    topo = json.loads(COUNTRIES_TOPOJSON.read_text(encoding="utf-8"))
-    table = json.loads(ISO_NUMERIC_TABLE.read_text(encoding="utf-8"))
-    sx, sy = topo["transform"]["scale"]
-    tx, ty = topo["transform"]["translate"]
-    decoded = []
-    for arc in topo["arcs"]:
-        pts, x, y = [], 0, 0
-        for dx, dy in arc:
-            x += dx
-            y += dy
-            pts.append((round(x * sx + tx, 4), round(y * sy + ty, 4)))
-        decoded.append(pts)
-
-    def ring(arc_ids):
-        out = []
-        for a in arc_ids:
-            pts = decoded[a] if a >= 0 else decoded[~a][::-1]
-            if out:
-                pts = pts[1:]
-            out.extend(pts)
-        if out and out[0] != out[-1]:
-            out.append(out[0])
-        # Natural Earth keeps rings that jump across the antimeridian
-        # (Russia, Fiji). A spherical renderer handles that; MapLibre's
-        # planar fill draws a band across the world. Unwrap longitudes so
-        # each ring is continuous; world copies render the wrapped part.
-        unwrapped = [[out[0][0], out[0][1]]]
-        for x, y in out[1:]:
-            prev_x = unwrapped[-1][0]
-            while x - prev_x > 180:
-                x -= 360
-            while x - prev_x < -180:
-                x += 360
-            x = round(x, 4)
-            if [x, y] != unwrapped[-1]:
-                unwrapped.append([x, y])
-        return unwrapped
-
-    features = []
-    for geom in topo["objects"]["countries"]["geometries"]:
-        name = (geom.get("properties") or {}).get("name", "")
-        iso3 = table.get(str(geom.get("id")), "")
-        if not iso3 and name == "Kosovo":
-            iso3 = "XKX"
-        if iso3 == "ATA":
-            # Antarctica's ring circles the pole: it cannot close once
-            # unwrapped, it is not a state, and the basemap already draws
-            # the continent. Leave it to the tiles.
-            continue
-        if geom["type"] == "Polygon":
-            coords = [ring(r) for r in geom["arcs"]]
-        elif geom["type"] == "MultiPolygon":
-            coords = [[ring(r) for r in poly] for poly in geom["arcs"]]
-        else:
-            continue
-        features.append({
-            "type": "Feature",
-            "properties": {"iso3": iso3, "name": name},
-            "geometry": {"type": geom["type"], "coordinates": coords},
-        })
-    return json.dumps(
-        {"type": "FeatureCollection", "features": features},
-        sort_keys=True, separators=(",", ":"),
-    )
-
-
 # ---------------------------------------------------------------------------
 # Rubric and prose shells
 # ---------------------------------------------------------------------------
@@ -1999,7 +2057,8 @@ def rubric_page(rubric, preview, states=None):
     cats = []
     for code, cat in (rubric.get("axis_a", {}).get("categories") or {}).items():
         cats.append(
-            f"<h3>{esc(cat.get('label', ''))} <span class=\"citation\">({esc(code)})</span></h3>"
+            f"<h3 class=\"rubric-cat\">{_swatch(code) if code in config.POSITION_CATEGORIES else ''}"
+            f"{esc(cat.get('label', ''))} <span class=\"citation\">({esc(code)})</span></h3>"
             f"<p>{esc(cat.get('description', ''))}</p>"
         )
     tiers = [
@@ -2179,9 +2238,9 @@ BOARD_JS = """// Progressive enhancement only: every page is complete without Ja
 
 
 INSTRUMENTS_JS = """// Instruments page enhancements. The server-rendered lists and tables ARE
-// the content; the quadrant scrub and the wave map only add sequence.
-// Endorsement renders in the instrument's own hue; not-yet-endorsed renders
-// as paper, never as an opposing color. No motion here encodes valence, and
+// the content; the quadrant scrub and the signing map only add sequence.
+// Being listed renders as one ink fill; not listed renders as paper, never
+// as an opposing color. No motion here encodes valence, and
 // every update is an instant state change (reduced-motion safe by design).
 (function () {
   "use strict";
@@ -2273,93 +2332,42 @@ INSTRUMENTS_JS = """// Instruments page enhancements. The server-rendered lists 
     }
   }
 
-  // ---- Endorsement wave map ----
+  // ---- Signing map ----
+  // The map is server-rendered SVG on the site's own flat projection, so it
+  // reads without this script (the first document, latest month). Here the
+  // radios and the month scrub only toggle one ink fill per listed state.
   var mNode = document.getElementById("map-data");
-  var box = document.getElementById("wave-map");
-  var fallback = document.getElementById("map-fallback");
+  var mSvg = document.getElementById("signing-map");
   var mRange = document.getElementById("map-time");
   var mOut = document.getElementById("map-month");
-  if (!mNode || !box || !mRange || !mOut) return;
+  if (!mNode || !mSvg || !mRange || !mOut) return;
   var m = JSON.parse(mNode.textContent);
-  function hasWebgl() {
-    try {
-      var c = document.createElement("canvas");
-      return !!(c.getContext("webgl2") || c.getContext("webgl"));
-    } catch (err) {
-      return false;
-    }
-  }
-  // Without MapLibre or WebGL the fallback text stands; the lists above
-  // are the data either way. file:// cannot serve the local GeoJSON to
-  // fetch(), so the fallback stands there too, without console noise.
-  if (typeof window.maplibregl === "undefined" || !hasWebgl()) return;
-  if (window.location.protocol === "file:") return;
-
+  var marks = {};
+  mSvg.querySelectorAll("[data-i]").forEach(function (el) {
+    var k = el.getAttribute("data-i");
+    (marks[k] = marks[k] || []).push(el);
+  });
   function currentInstrument() {
     var checked = document.querySelector('input[name="map-instrument"]:checked');
     if (!checked) return m.instruments[0];
     return m.instruments.filter(function (i) { return i.id === checked.value; })[0];
   }
-  function paint(map) {
+  function paint() {
     var inst = currentInstrument();
     var month = m.months[Number(mRange.value)];
     mOut.textContent = month;
-    var endorsed = inst.states
-      .filter(function (s) { return s.date.slice(0, 7) <= month; })
-      .map(function (s) { return s.iso3; });
-    map.setPaintProperty("countries-fill", "fill-color", [
-      "case",
-      ["in", ["get", "iso3"], ["literal", endorsed]],
-      inst.hue,
-      m.paper
-    ]);
-  }
-  fetch("assets/countries.geojson")
-    .then(function (r) {
-      if (!r.ok) throw new Error("geojson " + r.status);
-      return r.json();
-    })
-    .then(function (geo) {
-      box.classList.add("wave-map-live");
-      var map = new maplibregl.Map({
-        container: box,
-        style: m.style,
-        center: [10, 22],
-        zoom: 0.9,
-        minZoom: 0.4,
-        maxZoom: 6,
-        cooperativeGestures: true,
-        attributionControl: { compact: false }
-      });
-      map.on("load", function () {
-        map.addSource("countries", { type: "geojson", data: geo });
-        map.addLayer({
-          id: "countries-fill",
-          type: "fill",
-          source: "countries",
-          paint: { "fill-color": m.paper, "fill-opacity": 0.75 }
-        });
-        map.addLayer({
-          id: "countries-line",
-          type: "line",
-          source: "countries",
-          paint: { "line-color": m.ink, "line-opacity": 0.25, "line-width": 0.5 }
-        });
-        // Only a fully loaded map replaces the fallback text.
-        if (fallback) fallback.hidden = true;
-        mRange.disabled = false;
-        paint(map);
-        mRange.addEventListener("input", function () { paint(map); });
-        document.querySelectorAll('input[name="map-instrument"]').forEach(function (r) {
-          r.addEventListener("change", function () { paint(map); });
-        });
-        map.resize();
-      });
-    })
-    .catch(function () {
-      box.classList.remove("wave-map-live");
-      /* fallback stands */
+    var on = {};
+    inst.states.forEach(function (st) { if (st.date.slice(0, 7) <= month) on[st.iso3] = true; });
+    Object.keys(marks).forEach(function (k) {
+      marks[k].forEach(function (el) { el.classList.toggle("sm-on", !!on[k]); });
     });
+  }
+  mRange.disabled = false;
+  mRange.addEventListener("input", paint);
+  document.querySelectorAll('input[name="map-instrument"]').forEach(function (r) {
+    r.addEventListener("change", paint);
+  });
+  paint();
 })();
 """
 
@@ -2406,9 +2414,6 @@ def build(out_dir, preview=False):
         (out / "js" / "instruments.js").write_text(
             INSTRUMENTS_JS, encoding="utf-8", newline="\n"
         )
-        (out / "assets" / "countries.geojson").write_text(
-            countries_geojson(), encoding="utf-8", newline="\n"
-        )
 
     # Every asset a page can link now exists on disk. Hash them before
     # rendering any page, so the links carry the version of the bytes actually
@@ -2422,6 +2427,9 @@ def build(out_dir, preview=False):
     )
     (out / "votes.html").write_text(
         votes_page(votes, content_states, preview), encoding="utf-8", newline="\n"
+    )
+    (out / "states.html").write_text(
+        states_page(votes, content_states, preview), encoding="utf-8", newline="\n"
     )
     conf_path = out / "conference.html"
     if _conference_live:
@@ -2491,7 +2499,7 @@ def build(out_dir, preview=False):
             "<h1>Not on the record.</h1>\n"
             "<p>No page exists at this address. Nothing was removed; corrections "
             "and superseded material stay visible by policy.</p>\n"
-            '<p><a href="/index.html#states">The table of member states</a> lists every state.</p>',
+            '<p><a href="/states.html">The table of member states</a> lists every state.</p>',
             current="", preview=preview, absolute=True,
         ),
         encoding="utf-8", newline="\n",
@@ -2500,12 +2508,15 @@ def build(out_dir, preview=False):
     endorsements = load_endorsements()
     sponsorships = load_sponsorships()
     coded = dossier_render.coded_states(content_states, votes, preview)
+    findings = load_findings(preview, manifest)
+    vote_source = findings["source_votes"] if findings else ""
     for iso3, entry in votes["states"].items():
         cs = content_states.get(iso3, {})
         (out / "state" / f"{iso3}.html").write_text(
             state_page(iso3, entry, votes, cs, sources, preview, manifest,
                        eras=load_eras(iso3), endorsements=endorsements,
-                       sponsorships=sponsorships, coded=coded),
+                       sponsorships=sponsorships, coded=coded,
+                       vote_source=vote_source),
             encoding="utf-8", newline="\n",
         )
 
@@ -2555,7 +2566,7 @@ def report_codings_past_axis(content_states):
 
 
 SITE_URL = f"https://{config.SITE_DOMAIN}/"
-STATIC_PAGES = ["", "votes.html", "instruments.html", "rubric.html",
+STATIC_PAGES = ["", "states.html", "votes.html", "instruments.html", "rubric.html",
                 "methodology.html", "about.html", "corrections.html"]
 
 
@@ -2670,7 +2681,8 @@ def write_discovery_files(out, votes, content_states, preview):
         "time. Every position links to a quoted, dated source.\n\n"
         "The site takes no position on whether autonomous weapons should be "
         "banned or regulated. It records who says what.\n\n"
-        f"## Pages\n\n- [Home: world map, vote paths and the table of member states]({SITE_URL})\n"
+        f"## Pages\n\n- [Home: world map and vote paths]({SITE_URL})\n"
+        f"- [The table of member states]({SITE_URL}states.html)\n"
         + listing + "\n"
         f"- State pages: {SITE_URL}state/ISO3.html (ISO 3166-1 alpha-3 code, for example USA)\n\n"
         "## Data\n\n"

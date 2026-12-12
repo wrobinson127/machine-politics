@@ -1,0 +1,36 @@
+# Finding titles, the home page number and figure source lines. Drafted
+# 2026-12-12 by tooling for the analyst of record (design review U1, U2, A1).
+# Nothing here renders until approved: true; until then the deploy build keeps
+# the current headings and shows no number or source line.
+#
+# {braced} words are counts the build computes from the vote data and the
+# approved readings at build time. They are never typed by hand:
+#   lbiban      states whose current reading is "Wants a treaty with bans"
+#   straight    states that voted Yes on all three resolutions
+#   moved2025   states whose 2025 vote differs from their 2024 vote (neither
+#               year a non-vote), the same count the assembly caption uses
+#   year, yes, no, abstain   one resolution's year and official tally
+#   yes2025     Yes votes on the 2025 resolution
+#   none        reviewed states with no stated position found
+#   updated     the site's updated-through date
+approved: false
+hero_label: states want a treaty with bans
+strands_heading: "{straight} states voted Yes all three years. {moved2025} changed their vote in 2025."
+resolution_heading: "{year}: {yes} Yes, {no} No, {abstain} abstained"
+# Replaces the Strands caption once the heading carries the count.
+strands_caption: One line per state, from its 2023 vote to its position.
+matrix_caption: "{yes2025} states voted Yes in 2025. For {none} reviewed states, no stated position was found."
+source_votes: "Votes: UN General Assembly voting dataset, United Nations."
+source_votes_positions: "Votes: UN General Assembly voting dataset, United Nations. Positions: this site's readings, updated through {updated}."
+# Short column heads for the instruments grid. Until approved the grid heads
+# show numbers that match the key under the grid (the full names).
+instrument_labels:
+  us-political-declaration: Political Declaration
+  reaim-2023-call-to-action: REAIM Call to Action
+  reaim-2026-pathways: REAIM Pathways to Action
+  cosponsors-78-241-as-tabled: Co-sponsor, 78/241
+  cosponsors-79-62-as-tabled: Co-sponsor, 79/62
+  cosponsors-80-57-as-tabled: Co-sponsor, 80/57
+  gge-2025-wp7-draft-articles: Draft articles, WP.7
+  gge-2025-wp8-joint-statement: GGE joint statement, WP.8
+  joint-statement-gge-sept-2025: Joint statement, Sept 2025
