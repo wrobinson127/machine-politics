@@ -482,5 +482,6 @@
   var w = document.getElementById("viz-world"); if (w && hasD3) world(w); else if (w) { var c0 = w.querySelector(".viz-caption"); if (c0) c0.textContent = fill(CAP.map, {reviewed: count(function (d) { return d.p; })}); setKey(w.querySelector(".viz-key"), "pos"); }
   var s = document.getElementById("viz-strands"); if (s) strands(s);
   var a = document.getElementById("viz-assembly"); if (a) assembly(a);
-  var t = document.getElementById("states"); if (t) table(t);
+  // The home page keeps only the search form; the table lives on states.html.
+  var t = document.getElementById("states"); if (t && t.querySelector("tbody")) table(t);
 })();

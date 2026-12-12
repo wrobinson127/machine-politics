@@ -93,6 +93,13 @@
     }
   }
 
+  // Typing in the quadrant's Find opens the folded table it filters.
+  var qFind = document.getElementById("quadrant-search");
+  var qFold = document.querySelector(".quadrant-details");
+  if (qFind && qFold) {
+    qFind.addEventListener("input", function () { if (qFind.value.trim()) qFold.open = true; });
+  }
+
   // ---- Signing map ----
   // The map is server-rendered SVG on the site's own flat projection, so it
   // reads without this script (the first document, latest month). Here the
