@@ -126,6 +126,7 @@ header.masthead {
 
 .masthead-date {
   margin-left: auto;
+  white-space: nowrap;
   font-size: 0.78rem;
   color: var(--ink-soft);
 }
@@ -1121,6 +1122,8 @@ footer.colophon p { margin: 0.3rem 0; }
 .seg button:hover { background: var(--ground-raise); }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-right-color: var(--ink); }
+.viz-find-none { font-size: .85rem; color: var(--ink-soft); }
+.viz-find-none[hidden] { display: none; }
 .viz-find, .states-find { font: inherit; font-size: .88rem; padding: .32rem .6rem; border: 1px solid var(--rule); background: var(--ground); color: var(--ink); border-radius: 6px; width: 11rem; max-width: 100%; min-height: 34px; box-sizing: border-box; }
 .viz-caption { font-size: .95rem; line-height: 1.5; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 .6rem; min-height: 3em; font-variant-numeric: tabular-nums; }
 .viz-key { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .8rem; color: var(--ink-soft); margin-bottom: .7rem; }
@@ -1131,7 +1134,7 @@ footer.colophon p { margin: 0.3rem 0; }
 .vk-Y { background: var(--ink-soft); }
 .vk-A { background: linear-gradient(var(--ink-soft) 50%, var(--ground) 50%); border: 1.5px solid var(--ink-soft); }
 .vk-N { background: var(--ground); border: 2.5px solid var(--ink); }
-.vk-X { background: var(--ground); border: 1px solid var(--rule); }
+.vk-X { background: var(--ground); border: 1.5px dashed var(--ink-soft); }
 .viz-stage { position: relative; width: 100%; }
 .viz-stage svg, .viz-canvas { display: block; width: 100%; height: auto; }
 .viz-stage .viz-poster[hidden] { display: none; }
@@ -1187,14 +1190,14 @@ footer.colophon p { margin: 0.3rem 0; }
 
 /* Assembly */
 .seat { cursor: pointer; transition: transform .75s cubic-bezier(.77, 0, .175, 1); }
-.seat text { font-size: 8.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.seat text { font-size: 11.5px; letter-spacing: -.04em; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .seat circle { stroke-width: 1.4; }
 .sv-Y circle { fill: var(--ink-soft); stroke: none; }
 .sv-Y text { fill: var(--ground); }
 .sv-A circle { fill: var(--ground); stroke: var(--ink-soft); }
 .sv-A text, .sv-N text { fill: var(--ink); }
 .sv-N circle { fill: var(--ground); stroke: var(--ink); stroke-width: 2.6; }
-.sv-X circle { fill: var(--ground); stroke: var(--rule); }
+.sv-X circle { fill: var(--ground); stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 2.4; }
 .sv-X text { fill: var(--ink-soft); }
 .sp circle { stroke: var(--ground); }
 .sp text { fill: #fff; }
@@ -1230,7 +1233,7 @@ footer.colophon p { margin: 0.3rem 0; }
 .states-table thead th { font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; border-bottom: 1px solid var(--rule); }
 .states-table thead button { min-height: 28px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .25em; text-align: left; }
 .states-table tbody th { font-weight: 500; }
-.states-table td.vt { white-space: nowrap; }
+.states-table td.vt, .states-table td.since { white-space: nowrap; }
 .states-table td.vt svg { vertical-align: -0.12em; margin-right: .3rem; }
 .states-table td.pos .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; vertical-align: -0.1em; margin-right: .45rem; }
 .states-table .muted { color: var(--ink-soft); }

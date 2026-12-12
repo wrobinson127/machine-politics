@@ -27,6 +27,8 @@
   var NMOVERS = count(mover);
   function fill(t, vars) { return t.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] !== undefined ? vars[k] : ""; }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  // A Find box that matches nothing says so, in a line beside the box.
+  function noMatch(finder, d) { var m = finder._none; if (!m) { m = finder._none = document.createElement("span"); m.className = "viz-find-none"; m.setAttribute("role", "status"); m.textContent = "No state matches."; finder.closest("label").insertAdjacentElement("afterend", m); } m.hidden = !!d || finder.value.trim().length < 2; }
   function findState(q) { q = (q || "").trim().toLowerCase(); if (q.length < 2) return null; return DATA.find(function (d) { return d.n.toLowerCase().indexOf(q) === 0; }) || DATA.find(function (d) { return d.n.toLowerCase().indexOf(q) > -1; }) || null; }
 
   // ---- Shared tooltip: hover, focus, or tap; Escape or a tap elsewhere closes it ----
@@ -190,7 +192,7 @@
           if (v === "Y") { ctx.fillStyle = C.soft; ctx.fill(); }
           else if (v === "A") { ctx.fillStyle = C.paper; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = C.soft; ctx.fillRect(d._x - d._r, d._y - d._r, d._r * 2, d._r); ctx.restore(); ctx.strokeStyle = C.soft; ctx.lineWidth = 1.3; ctx.stroke(); }
           else if (v === "N") { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.4; ctx.stroke(); }
-          else { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.rule; ctx.lineWidth = 1.1; ctx.stroke(); }
+          else { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.soft; ctx.lineWidth = 1.1; ctx.setLineDash([2.2, 1.8]); ctx.stroke(); ctx.setLineDash([]); }
         } else {
           var f = posFill(d);
           if (f) { ctx.fillStyle = f; ctx.fill(); ctx.strokeStyle = d.p === "AMBIG" ? C.soft : C.paper; ctx.lineWidth = d.p === "AMBIG" ? 1 : 1.4; ctx.stroke(); }
@@ -263,7 +265,7 @@
       var mv = fig.querySelector(".viz-movers"); if (mv) mv.addEventListener("change", function () { movers = mv.checked; go("vote"); });
       var finder = fig.querySelector(".viz-find");
       if (finder) finder.addEventListener("input", function () {
-        found = findState(finder.value);
+        found = findState(finder.value); noMatch(finder, found);
         if (!found) { tip.hide(); return; }
         if (view === "globe") go("globe", [-found.lon, -Math.max(-50, Math.min(50, found.lat)), 0]);
         setTimeout(function () { if (!found) return; var b = canvas.getBoundingClientRect(); tip.show(found, b.left + found._x * scale, b.top + found._y * scale, true); }, reduce ? 0 : 960);
@@ -400,7 +402,7 @@
     gB.addEventListener("mousemove", function (e) { var r = e.target.closest("rect"); if (!r) return; focus = {a: r._a, c: r._c}; applyFocus(); });
     svg.addEventListener("mouseleave", function () { focus = null; applyFocus(); if (!tip.pinned) tip.hide(); });
     var finder = fig.querySelector(".viz-find");
-    if (finder) finder.addEventListener("input", function () { var d = findState(finder.value); focus = d ? {d: d} : null; applyFocus();
+    if (finder) finder.addEventListener("input", function () { var d = findState(finder.value); noMatch(finder, d); focus = d ? {d: d} : null; applyFocus();
       if (d) { var p = [].slice.call(gS.querySelectorAll(".strand")).find(function (x) { return x._d === d; }); if (p) { var b = p.getBoundingClientRect(); tip.show(d, b.left + b.width / 2, b.top, true); } } else tip.hide(); });
     var m = fig.querySelector(".viz-movers"), rv = fig.querySelector(".viz-reviewed");
     if (m) m.addEventListener("change", function () { onlyMovers = m.checked; layout(); });
@@ -449,7 +451,7 @@
     fig.querySelectorAll("[data-year]").forEach(function (b) { b.addEventListener("click", function () { year = +b.dataset.year; pressed("#" + fig.id + " [data-year]", b); render(); }); });
     fig.querySelectorAll("[data-colour]").forEach(function (b) { b.addEventListener("click", function () { colour = b.dataset.colour; pressed("#" + fig.id + " [data-colour]", b); render(); }); });
     var finder = fig.querySelector(".viz-find");
-    if (finder) finder.addEventListener("input", function () { var d = findState(finder.value); marks.forEach(function (g) { g.classList.toggle("hit", g._d === d); });
+    if (finder) finder.addEventListener("input", function () { var d = findState(finder.value); noMatch(finder, d); marks.forEach(function (g) { g.classList.toggle("hit", g._d === d); });
       if (d) { var b = marks.find(function (g) { return g._d === d; }).getBoundingClientRect(); tip.show(d, b.right, b.top, true); } else tip.hide(); });
     render();
   }
