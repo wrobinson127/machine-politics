@@ -1072,7 +1072,7 @@ def index_page(votes, content_states, preview, manifest=None):
     n_reviewed = sum(1 for r in rows if r["p"])
     coverage_line = (f"Votes cover all {len(rows)} member states. "
                      f"Positions have been reviewed for {n_reviewed} states so far.")
-    conf_link = (' <span aria-hidden="true">&middot;</span> <a href="conference.html">Follow the conference</a>'
+    conf_link = (' <span aria-hidden="true">&middot;</span> <a href="conference.html">The 2026 Review Conference</a>'
                  if _conference_live else "")
     landing = load_landing_copy(preview, manifest)
     body = f"""
