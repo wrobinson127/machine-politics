@@ -6,7 +6,8 @@ The site takes no position on whether autonomous weapons should be banned or reg
 
 ## Pages
 
-- [Home: world map, vote paths and the table of member states](https://machinepolitics.walker-robinson.com/)
+- [Home: world map and vote paths](https://machinepolitics.walker-robinson.com/)
+- [The table of member states](https://machinepolitics.walker-robinson.com/states.html)
 - [Conference](https://machinepolitics.walker-robinson.com/conference.html)
 - [Votes](https://machinepolitics.walker-robinson.com/votes.html)
 - [Instruments](https://machinepolitics.walker-robinson.com/instruments.html)

@@ -38,9 +38,13 @@ def test_both_direction_guard(deploy):
     pages = {p.stem for p in (out / "state").glob("*.html")}
     assert pages == set(votes["states"])
     assert len(pages) == 193
-    index = (out / "index.html").read_text(encoding="utf-8")
+    # The table of member states moved from the home page to states.html
+    # (design review U3); home links it from the hero and the search.
+    table = (out / "states.html").read_text(encoding="utf-8")
     for iso3 in votes["states"]:
-        assert f'href="state/{iso3}.html"' in index
+        assert f'href="state/{iso3}.html"' in table
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="states.html"' in index
 
 
 def test_deploy_renders_zero_unapproved(deploy):
@@ -136,9 +140,16 @@ def test_preview_renders_drafts_behind_banner(preview):
 def test_votes_page_tallies(deploy):
     out, _ = deploy
     votes_html = (out / "votes.html").read_text(encoding="utf-8")
-    assert "152 in favor, 4 against, 11 abstentions" in votes_html
-    assert "166 in favor, 3 against, 15 abstentions" in votes_html
-    assert "164 in favor, 6 against, 7 abstentions" in votes_html
+    # Approved finding titles carry the tally in the heading; until then the
+    # citation line carries it.
+    if bs.load_yaml(config.CONTENT_DIR / "findings.yaml").get("approved"):
+        assert "2023: 152 Yes, 4 No, 11 abstained" in votes_html
+        assert "2024: 166 Yes, 3 No, 15 abstained" in votes_html
+        assert "2025: 164 Yes, 6 No, 7 abstained" in votes_html
+    else:
+        assert "152 in favor, 4 against, 11 abstentions" in votes_html
+        assert "166 in favor, 3 against, 15 abstentions" in votes_html
+        assert "164 in favor, 6 against, 7 abstentions" in votes_html
 
 
 def test_no_valence_hues_in_generated_output(deploy):

@@ -59,7 +59,7 @@ def test_hero_is_the_headline_two_ways_in_and_a_globe(deploy):
     index = _index(deploy)
     hero = index[index.find('class="opener'):index.find('id="viz-world"')]
     assert re.search(r'<canvas class="hero-globe"[^>]*\shidden>', hero)
-    assert 'href="#viz-world"' in hero and 'href="#states"' in hero
+    assert 'href="#viz-world"' in hero and 'href="states.html"' in hero
     assert "hero-key" not in hero and "hero-count" not in hero
     assert hero.count('<p class="hero-conf">') == 1
 
@@ -112,11 +112,17 @@ def test_payload_covers_every_member_state_once(deploy):
 
 
 def test_table_lists_every_state_and_matches_the_payload(deploy):
-    index = _index(deploy)
-    table = index[index.find('class="states-table"'):]
+    """The table of member states lives on states.html (design review U3);
+    home keeps the coverage line and a search that opens it."""
+    out, _ = deploy
+    page = (out / "states.html").read_text(encoding="utf-8")
+    table = page[page.find('class="states-table"'):]
     assert table.count('<tr data-name="') == len(bs.load_votes()["states"])
-    reviewed = sum(1 for r in _payload(index)["rows"] if r["p"])
+    reviewed = sum(1 for r in _payload(page)["rows"] if r["p"])
+    assert f"Positions have been reviewed for {reviewed} states" in page
+    index = _index(deploy)
     assert f"Positions have been reviewed for {reviewed} states" in index
+    assert '<form class="states-tools" action="states.html"' in index
 
 
 def test_payload_respects_the_approval_gate():

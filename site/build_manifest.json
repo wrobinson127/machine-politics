@@ -9,6 +9,12 @@
   },
   {
    "approved": true,
+   "kind": "findings_copy",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
    "kind": "landing_copy",
    "rendered": true,
    "state": null
@@ -221,6 +227,12 @@
    "approved": false,
    "kind": "page:corrections",
    "rendered": false,
+   "state": null
+  },
+  {
+   "approved": true,
+   "kind": "findings_copy",
+   "rendered": true,
    "state": null
   },
   {
