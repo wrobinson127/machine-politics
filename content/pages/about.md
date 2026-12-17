@@ -10,7 +10,7 @@ The site takes no position on whether autonomous weapons should be banned or reg
 
 Machine Politics is researched and written by Walker Robinson, who works on AI policy and national security, including autonomous weapons. Every judgment call here is his own. Every position shows the rule it was judged against and the document it came from. More of his work is at [walker-robinson.com](https://walker-robinson.com).
 
-Every position on this site links to a quoted, dated primary source, and every one was approved by Walker before it went live. The [methodology page](methodology.html) explains the rubric, the evidence rules, and what the site does when a state's words point both ways.
+Every position on this site links to a dated primary source, quoted where an English text exists, and every one was approved by Walker before it went live. The [methodology page](methodology.html) explains the rubric, the evidence rules, and what the site does when a state's words point both ways.
 
 ## How it is made
 
