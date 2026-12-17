@@ -40,7 +40,7 @@ A shift is a state moving from one position to another on a dated statement. Shi
 
 ## Evidence rules
 
-Every position links to a quoted, dated primary source. The build enforces it: a word-for-word quote of at most 25 words, the document's date, a direct link, the source language, whether the translation is official, and a confidence level.
+Every position links to a dated primary source. Where it is quoted, the build enforces a word-for-word quote of at most 25 words, the document's date, a direct link, the source language, whether the translation is official, and a confidence level.
 
 Translation is always stated. A quote from an official translation says so. A quote from an unofficial one says so. A document with no translation yields no English quote at all: the entry describes and links it, and any reading it supports is INFERRED at best.
 
@@ -76,7 +76,7 @@ Walker Robinson makes every judgment call. Software drafts, checks, and formats.
 
 ## Corrections
 
-Errors get fixed in the open. A replaced position stays visible with a correction notice. Red on this site means exactly two things: that notice, and the thin seam marking the day a position changed. The [corrections page](corrections.html) lists every correction with dates. Found an error? Open an issue in the repository. The [about page](about.html) says who runs this.
+Errors get fixed in the open. A replaced position stays visible with a correction notice. Red on this site means exactly two things: that notice, and the thin seam marking the day a position changed. A dated list of corrections has been drafted but is not published yet. Found an error? Open an issue in the repository. The [about page](about.html) says who runs this.
 
 ## Related work
 
