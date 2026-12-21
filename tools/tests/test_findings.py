@@ -24,7 +24,7 @@ def test_stats_are_computed_from_the_data():
     assert s["lbiban"] == sum(1 for r in rows if r["p"] == "LBI-BAN")
     assert s["none"] == sum(1 for r in rows if r["p"] == "NONE")
     assert 0 < s["straight"] <= s["yes2025"]
-    assert s["updated"] == config.UPDATED_THROUGH
+    assert s["reviewed"] == config.POSITIONS_REVIEWED
 
 
 def test_numbers_are_placeholders_not_typed():
@@ -51,7 +51,7 @@ def test_approved_findings_fill_from_stats():
     # (filled by viz.js) may remain in the caption after it
     assert str(stats["yes2025"]) in copy["captions"]["matrix"]
     assert set(re.findall(r"[{](\w+)[}]", copy["captions"]["matrix"])) <= {"vote2025"}
-    assert config.UPDATED_THROUGH in copy["source_vp"]
+    assert f"last reviewed {config.POSITIONS_REVIEWED}" in copy["source_vp"]
 
 
 def test_validator_rejects_unknown_placeholders(tmp_path):

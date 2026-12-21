@@ -198,6 +198,10 @@ TIMELINE_START_YEAR = 2013
 # and the dataset version named on the methodology page. A test holds this
 # at or after every approved as_of, so it cannot quietly fall behind.
 UPDATED_THROUGH = "2026-11-20"
+# The date of the latest approved reading. The header, footer and figure
+# captions show it apart from the conference log's date, so a log entry never
+# makes the readings look newer than they are. A test holds it to the content.
+POSITIONS_REVIEWED = "2026-10-19"
 UN_DATASET_DOWNLOADED_ON = "2026-07-16"
 # The Seventh Review Conference of the CCW, Geneva. First and last day.
 REVCON_DATES = ("2026-11-16", "2026-11-20")

@@ -128,8 +128,12 @@ header.masthead {
   margin-left: auto;
   white-space: nowrap;
   font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: right;
+  align-self: center;
   color: var(--ink-soft);
 }
+.masthead-date > span { display: block; }
 
 @media (max-width: 720px) {
   .masthead-date { display: none; }
@@ -856,7 +860,7 @@ footer.colophon p { margin: 0.3rem 0; }
 .sm-dot.sm-on { stroke: var(--ground); stroke-width: 1.4; }
 
 /* States by instruments: one filled mark per listing, blank for not listed. */
-.ig-scroll { max-height: 75vh; overflow: auto; border: 1px solid var(--rule); border-radius: 3px; }
+.ig-scroll { position: relative; max-height: 75vh; overflow: auto; border: 1px solid var(--rule); border-radius: 3px; }
 .ig-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 .ig-table thead th { position: sticky; top: 0; z-index: 1; background: var(--ground); vertical-align: bottom; text-align: center; font-weight: 600; font-size: .78rem; line-height: 1.25; padding: .5rem .35rem; border-bottom: 1px solid var(--ink-soft); min-width: 4.2rem; }
 .ig-table thead th a { color: var(--ink); text-decoration: none; display: block; }

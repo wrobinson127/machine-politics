@@ -57,3 +57,20 @@ def test_updated_through_is_a_date_the_record_actually_reaches():
         f"UPDATED_THROUGH is {config.UPDATED_THROUGH}; the latest approved "
         f"record is {latest}. Set the constant to the record, not to a date "
         "nothing was reviewed on.")
+
+
+def test_positions_reviewed_is_the_latest_approved_reading():
+    """The header, footer and figure captions date the readings apart from
+    the conference log. That date must be the newest approved reading's."""
+    _, _, states = bs.load_content()
+    latest = max(bs.iso(c["as_of"]) for cs in states.values()
+                 for c in cs.get("position_codings") or [] if bs.is_approved(c))
+    assert config.POSITIONS_REVIEWED == latest
+
+
+def test_the_conference_label_names_the_conference_log():
+    """The header calls UPDATED_THROUGH the conference log's date. If another
+    record ever becomes the newest, this fails and the label is reworded."""
+    conf = bs.load_conference()
+    latest = max(bs.iso(e["date"]) for e in conf["events"] if bs.is_approved(e))
+    assert config.UPDATED_THROUGH == latest
