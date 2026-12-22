@@ -83,7 +83,7 @@ def test_deploy_renders_zero_unapproved(deploy):
 def test_deploy_states_show_absence_tiers_not_positions(deploy):
     out, _ = deploy
     usa = (out / "state" / "USA.html").read_text(encoding="utf-8")
-    # The USA is coded (CCW-ONLY, approved 2026-07-21) and its doctrine was
+    # The USA is coded (REG-SOFT, approved 2026-12-22) and its doctrine was
     # approved 2026-08-31, so both legitimately render. The gate itself is
     # exercised against a forced-unapproved copy in test_instruments_surfaces,
     # not here, so that approving real content never restales this test.

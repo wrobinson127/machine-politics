@@ -12,7 +12,7 @@
 #   year, yes, no, abstain   one resolution's year and official tally
 #   yes2025     Yes votes on the 2025 resolution
 #   none        reviewed states with no stated position found
-#   reviewed    the date of the latest approved reading
+#   reviewed    the date of the last full review of the readings
 # Approved by the analyst of record, 2026-12-12.
 approved: true
 hero_label: states want a treaty with bans
