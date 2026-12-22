@@ -111,6 +111,15 @@ sources:
     lang: en
     accessed: 2026-07-21
 
+  - id: ccw-conf7-wp2-usa
+    title: "Future Mandate on the Group of Governmental Experts on Lethal Autonomous Weapon Systems (CCW/CONF.VII/WP.2)"
+    publisher: Seventh Review Conference of the CCW, submitted by the United States
+    date: 2026-11-04
+    url: https://docs.un.org/en/CCW/CONF.VII/WP.2
+    type: working_paper
+    lang: en
+    accessed: 2026-12-22
+
   - id: ccw-gge1-2022-wp8-draftprotocol
     title: "Draft Protocol VI (CCW/GGE.1/2022/WP.8)"
     publisher: CCW Group of Governmental Experts, submitted by Argentina, Ecuador, Costa Rica, El Salvador, Guatemala, Kazakhstan, Nigeria, Panama, the Philippines, Sierra Leone and Uruguay

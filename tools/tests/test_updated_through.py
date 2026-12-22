@@ -57,3 +57,29 @@ def test_updated_through_is_a_date_the_record_actually_reaches():
         f"UPDATED_THROUGH is {config.UPDATED_THROUGH}; the latest approved "
         f"record is {latest}. Set the constant to the record, not to a date "
         "nothing was reviewed on.")
+
+
+def test_every_page_dates_the_positions_by_the_last_full_review():
+    """POSITIONS_REVIEWED is the last full review, set by hand. The header and
+    footer of every page show that setting, whatever the newest reading is."""
+    label = f"Positions reviewed {config.POSITIONS_REVIEWED}"
+    pages = [p for p in config.SITE_DIR.rglob("*.html")]
+    assert len(pages) > 193
+    for path in pages:
+        text = path.read_text(encoding="utf-8")
+        assert text.count("Positions reviewed ") == text.count(label) == 2, path.name
+
+
+def test_the_full_review_date_is_never_ahead_of_the_readings():
+    _, _, states = bs.load_content()
+    latest = max(bs.iso(c["as_of"]) for cs in states.values()
+                 for c in cs.get("position_codings") or [] if bs.is_approved(c))
+    assert config.POSITIONS_REVIEWED <= latest
+
+
+def test_the_conference_label_names_the_conference_log():
+    """The header calls UPDATED_THROUGH the conference log's date. If another
+    record ever becomes the newest, this fails and the label is reworded."""
+    conf = bs.load_conference()
+    latest = max(bs.iso(e["date"]) for e in conf["events"] if bs.is_approved(e))
+    assert config.UPDATED_THROUGH == latest

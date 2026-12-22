@@ -59,8 +59,7 @@ position_codings:
       objected to two specific paragraphs of the resolution. It did not say
       it opposes a future treaty. Its statement describes the Geneva track
       as working "on a future instrument and other measures". This replaces
-      an earlier reading that had the US opposing any new rules; see the
-      corrections page.
+      an earlier reading, which had the US opposing any new rules.
     evidence:
       # The EOV's decisive passages, quoted as contiguous verbatim excerpts
       # (<=25 words each per the evidence-quote rule); the full text is on file.
@@ -160,6 +159,64 @@ position_codings:
       
           '
 
+  - code: REG-SOFT
+    confidence: EXPLICIT
+    as_of: 2026-11-04
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, Question 1 of the 21 December fix list)
+    scope_note: >
+      "New rules" is not a perfect fit. The paper describes the instrument
+      as codifying existing law and clarifying how it applies to autonomous
+      weapons, and the United States still wants the work done in Geneva, by
+      consensus.
+    rationale: >
+      On 4 November 2026 the United States proposed that the expert group in
+      Geneva write a non-binding instrument on autonomous weapons. It argues
+      against a new treaty protocol as the next step. "New rules" is not a
+      perfect fit: the paper describes the instrument as codifying existing
+      law and clarifying how it applies to these weapons. The United States
+      still wants the work done in Geneva, by consensus.
+    evidence:
+      - source: ccw-conf7-wp2-usa
+        kind: working_paper
+        claim: The United States prefers a non-binding instrument to a new CCW protocol as the next step on autonomous weapons.
+        quote: "the United States continues to believe that a non-binding instrument would best promote a universal approach to LAWS"
+        date: 2026-11-04
+        url: https://docs.un.org/en/CCW/CONF.VII/WP.2
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        note: Paragraph 5. The same sentence sets this against a new CCW protocol as a next step.
+      - source: ccw-conf7-wp2-usa
+        kind: working_paper
+        claim: The United States proposes a mandate for the expert group to write that instrument.
+        quote: "elaborate, by consensus, a non-binding instrument on LAWS"
+        date: 2026-11-04
+        url: https://docs.un.org/en/CCW/CONF.VII/WP.2
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        note: Paragraph 17(b), the proposed mandate language.
+      - source: ccw-conf7-wp2-usa
+        kind: working_paper
+        claim: The paper describes the instrument as codifying existing law.
+        quote: "Although the instrument would be non-binding, it would codify existing, universally applicable rules of IHL, which are binding on all States"
+        date: 2026-11-04
+        url: https://docs.un.org/en/CCW/CONF.VII/WP.2
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        note: "Paragraph 11. The same paragraph leaves open a later consensus decision to draw on the instrument for a CCW protocol."
+      - source: ccw-conf7-wp2-usa
+        kind: working_paper
+        claim: The United States still wants the work done in the CCW.
+        quote: "The CCW remains, in our view, the appropriate forum for international efforts on LAWS"
+        date: 2026-11-04
+        url: https://docs.un.org/en/CCW/CONF.VII/WP.2
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        note: Paragraph 2.
+
 shift_events:
   - state: USA
     date: 2025-11-04
@@ -176,8 +233,8 @@ shift_events:
       UNGA resolution at preambular paragraph 7 and operative paragraph 3.
       The date marks the explanation of vote (First Committee, 4 November
       2025); the plenary recorded its No on resolution 80/57 on 2 December
-      2025. This shift replaces an earlier provisional reading that had the
-      position moving to no new rules; see the corrections page.
+      2025. This shift replaces an earlier provisional reading, which had the
+      position moving to no new rules.
     evidence:
       - source: us-mission-cluster4-2025
         claim: The US framed its No vote as support for the CCW track working toward a future instrument.
@@ -188,7 +245,40 @@ shift_events:
         translation: none
         confidence: EXPLICIT
 
+  - state: USA
+    date: 2026-11-04
+    from: CCW-ONLY
+    to: REG-SOFT
+    approved: true    # ruled + render-approved 2026-12-22
+    rationale: >
+      In 2025 the United States backed the Geneva process without saying what
+      it should produce. Its paper for the Seventh Review Conference says: a
+      non-binding instrument, written by the expert group by consensus. Both
+      statements are equally direct, so the later one governs.
+    evidence:
+      - source: ccw-conf7-wp2-usa
+        kind: working_paper
+        claim: The United States prefers a non-binding instrument to a new CCW protocol as the next step on autonomous weapons.
+        quote: "the United States continues to believe that a non-binding instrument would best promote a universal approach to LAWS"
+        date: 2026-11-04
+        url: https://docs.un.org/en/CCW/CONF.VII/WP.2
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        note: Paragraph 5. The same sentence sets this against a new CCW protocol as a next step.
+      - source: ccw-conf7-wp2-usa
+        kind: working_paper
+        claim: The United States proposes a mandate for the expert group to write that instrument.
+        quote: "elaborate, by consensus, a non-binding instrument on LAWS"
+        date: 2026-11-04
+        url: https://docs.un.org/en/CCW/CONF.VII/WP.2
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        note: Paragraph 17(b), the proposed mandate language.
+
 flags:
+  - "RULED 2026-12-22 (analyst): CCW-ONLY to REG-SOFT, EXPLICIT, from 2026-11-04, on CCW/CONF.VII/WP.2, read in full 2026-12-22 (PDF from documents.un.org). Tie-break: both records are explicit and in the state's own voice, so the later governs. Known weak point: the paper says the instrument would codify existing law, so the REG-SOFT label is not a perfect fit; the rationale says so on the page."
   - "RULED 2026-08-24, NO CHANGE: the US co-authored the draft-articles series (WP.4/Rev.1 and Rev.2 2023, WP.7 September 2025), and the question was whether that authorship bears on its coding. It does not, and this is the clearest case of the tie-break: the November 2025 explanation of vote is both later than the series and explicit in the state's own voice, so it governs outright, and it already points to CCW-ONLY. The series states no instrument preference on its face, which is why states whose only record it is code AMBIG. Per the rubric's tie_break_between_records, directness ranks before recency and an explicit record is not displaced by an inference from another document's silence."
   - "CORRECTION (2026-07-21, corrections policy): this state was initially coded OPPOSE at the PROVISIONAL tier (as_of 2025-12-02) from the UN ASR transcript of the vote and the 79-239 submission, with a countervailing-evidence note flagging that the primary explanation of vote was the decisive open item. On retrieval of that primary (US Mission to International Organizations in Geneva, First Committee Cluster 4, 4 Nov 2025), the analyst ruled Reading B (2026-07-21): the No vote is stated as a defense of the CCW consensus track, including work toward a possible future instrument, not opposition to new instruments as such. Coding corrected to CCW-ONLY at EXPLICIT; the PROVISIONAL tier retires. The superseded OPPOSE reading rested on the ASR 'does not support' line and the 79-239 'resist restrictions' line, both of which read on the primary as objections to the parallel UNGA track."
   - "RENDER-APPROVED 2026-07-21 (approved:true). One integrity follow-up remains: the analyst's in-browser web.archive.org snapshot of the mission-page EOV (robots-blocked to tooling; source us-mission-cluster4-2025) - invariant 11, a warning not a blocker, same status as the France/UK doctrine URLs."

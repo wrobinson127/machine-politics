@@ -2085,11 +2085,22 @@
    "as_of": "2025-11-04",
    "code": "CCW-ONLY",
    "confidence": "EXPLICIT",
-   "current": true,
+   "current": false,
    "iso3": "USA",
    "page": "https://machinepolitics.walker-robinson.com/state/USA.html",
    "position": "Keep it in Geneva",
    "sources": "https://geneva.usmission.gov/2025/11/04/80th-session-of-the-united-nations-general-assembly-first-committee-cluster-4-conventional-weapons/ https://docs-library.unoda.org/General_Assembly_First_Committee_-Eightieth_session_(2025)/79-239-US-EN.pdf https://undocs.org/en/CCW/GGE.1/2025/WP.6 https://transcripts.un.org/en/asset/k1t/k1tjdugbhy https://transcripts.un.org/en/asset/k18/k1856vomjr",
+   "state": "United States"
+  },
+  {
+   "as_of": "2026-11-04",
+   "code": "REG-SOFT",
+   "confidence": "EXPLICIT",
+   "current": true,
+   "iso3": "USA",
+   "page": "https://machinepolitics.walker-robinson.com/state/USA.html",
+   "position": "Wants new rules, not a treaty",
+   "sources": "https://docs.un.org/en/CCW/CONF.VII/WP.2",
    "state": "United States"
   },
   {

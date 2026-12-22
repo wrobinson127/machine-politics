@@ -1587,6 +1587,18 @@
   },
   {
    "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
+   "state": "USA"
+  },
+  {
+   "approved": true,
+   "kind": "shift_events",
+   "rendered": true,
+   "state": "USA"
+  },
+  {
+   "approved": true,
    "kind": "shift_events",
    "rendered": true,
    "state": "USA"

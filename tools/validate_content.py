@@ -721,7 +721,7 @@ FINDINGS_TOKENS = {
     "matrix_caption": {"yes2025", "none"},
     "strands_caption": set(),
     "source_votes": set(),
-    "source_votes_positions": {"updated"},
+    "source_votes_positions": {"reviewed"},
 }
 
 
