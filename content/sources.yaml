@@ -1822,3 +1822,83 @@ sources:
     note: >
       Written national statement, delivered by the Permanent Representative.
       The same text is on norway.no.
+  # Drafted 2026-12-22, country review after the Seventh Review Conference
+  - id: svn-ccw-revcon7-wp19
+    title: "Working paper submitted by Slovenia, CCW/CONF.VII/WP.19"
+    publisher: Government of Slovenia, via UNODA Documents Library
+    date: 2026-11-26
+    url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.19.pdf
+    type: working_paper
+    lang: en
+    accessed: 2026-12-22
+    note: "The conference sat 16 to 20 November 2026; the paper carries its issue date."
+  - id: ccw-revcon7-wp7-seven-states
+    title: "Negotiating a legally binding instrument on LAWS: working paper submitted by Austria, Belgium, Brazil, Ireland, New Zealand, Panama and Mexico, CCW/CONF.VII/WP.7"
+    publisher: Governments of the seven states, via UNODA Documents Library
+    date: 2026-11-18
+    url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf
+    type: working_paper
+    lang: en
+    accessed: 2026-12-22
+    note: "Issued 18 November 2026; the text closes with the date 13 November 2026."
+  - id: lbn-ccw-revcon7-wp20
+    title: "Civilian protection, the humanitarian consequences of conventional weapons, and emerging technologies: working paper submitted by Lebanon, CCW/CONF.VII/WP.20"
+    publisher: Government of Lebanon, via UNODA Documents Library
+    date: 2026-11-25
+    url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.20.pdf
+    type: working_paper
+    lang: en
+    accessed: 2026-12-22
+    note: "The conference sat 16 to 20 November 2026; the paper carries its issue date."
+  - id: nor-c1-81-conventional-2026
+    title: "Statement by Norway, First Committee, 81st session, Cluster 4, Conventional Weapons"
+    publisher: Permanent Mission of Norway to the United Nations, via UNODA Documents Library
+    date: 2026-10-21
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/Norway_C.pdf
+    type: statement
+    lang: en
+    accessed: 2026-12-22
+    note: "Face reads 21.10.26; UNODA lists it under 22 October. Also on norway.no, dated 21 October."
+  - id: mdv-c1-81-conventional-2026
+    title: "Statement by the Maldives, First Committee, 81st session, thematic debate on conventional weapons"
+    publisher: Permanent Mission of the Maldives to the UN, via UNODA Documents Library
+    date: 2026-10-22
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/maldives_c.pdf
+    type: statement
+    lang: en
+    accessed: 2026-12-22
+  - id: jpn-submission-78-241
+    title: "Working paper submitted by Japan to the United Nations on emerging technologies in the area of Lethal Autonomous Weapon Systems (LAWS)"
+    publisher: Government of Japan, via UNODA Documents Library
+    date: 2024-05-24
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Japan-EN.pdf
+    type: submission
+    lang: en
+    accessed: 2026-12-22
+  - id: jpn-c1-81-conventional-2026
+    title: "Statement by Japan, First Committee, 81st session, thematic debate on conventional weapons"
+    publisher: Delegation of Japan to the Conference on Disarmament, via UNODA Documents Library
+    date: 2026-10-22
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/japan_c.pdf
+    type: statement
+    lang: en
+    accessed: 2026-12-22
+    note: "The day is the UNODA listing date."
+  - id: aus-submission-78-241
+    title: "Australia's Submission to the United Nations Secretary-General's Report on Lethal Autonomous Weapons Systems"
+    publisher: Government of Australia, via UNODA Documents Library
+    date: 2024-05-01
+    date_precision: month
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Australia-EN.pdf
+    type: submission
+    lang: en
+    accessed: 2026-12-22
+    note: "Face reads May 2024, with no day."
+  - id: aus-c1-81-conventional-2026
+    title: "Statement by Australia, First Committee, 81st session, thematic debate on conventional weapons"
+    publisher: Government of Australia, via UNODA Documents Library
+    date: 2026-10-22
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/australia_c.pdf
+    type: statement
+    lang: en
+    accessed: 2026-12-22

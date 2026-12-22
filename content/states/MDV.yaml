@@ -27,9 +27,46 @@ position_codings:
         kind: statement
         note: The document is undated; the date is the UNODA listing date for the 81st session general debate.
 
+  # Drafted 2026-12-22, country review after the Seventh Review Conference
+  - code: LBI-BAN
+    confidence: EXPLICIT
+    as_of: 2026-10-22
+    approved: false
+    scope_note: >
+      The binding form and the ban come from two statements nine days
+      apart. Neither statement says both.
+    rationale: >
+      On 22 October 2026 the Maldives told the UN First Committee it
+      supports work toward a legally binding instrument on autonomous
+      weapons. Nine days earlier it had told the same committee that
+      autonomous weapons that cannot comply with international law
+      must be banned and others regulated. Read together, that is a
+      treaty with bans.
+    evidence:
+      - source: mdv-c1-81-conventional-2026
+        claim: The Maldives supports work toward a legally binding instrument.
+        quote: "The Maldives supports ongoing efforts towards a legally binding instrument on lethal autonomous weapons systems."
+        date: 2026-10-22
+        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/maldives_c.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: statement
+      - source: mdv-c1-81-gd-2026
+        claim: The Maldives says non-compliant autonomous weapons must be banned.
+        quote: "Autonomous weapons whose use cannot comply with international law must be banned and other systems must be regulated to ensure meaningful human control"
+        date: 2026-10-13
+        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/Maldives.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: statement
+        note: "The document is undated; the date is the UNODA listing date."
+
 shift_events: []
 
 flags:
+  - "COUNTRY REVIEW 2026-12-22: proposed LBI-BAN EXPLICIT. Blind reader agreed (medium-high); second choice LBI-OPEN. No shift event drafted: two statements in one session, nine days apart, complete a record rather than show a change of mind. If the analyst wants every category change to carry a shift, add one dated 2026-10-22."
   - "Consistency pass 2026-10-19: re-coded from LBI-BAN INFERRED to AMBIG AMBIGUOUS. The evidence never names a binding form, the pattern coded AMBIG for Sweden and Denmark. If two-tier or prohibition wording alone should count, restore LBI-BAN."
   - "Single, very recent document. Earlier Maldives statements (78th, 79th, 80th sessions on UNODA, and the 80th session transcripts) mention autonomous weapons only as a concern, with no instrument preference."
   - "INFERRED because 'banned' and 'regulated' are stated but the form of the rules is not. If the analyst reads 'must be banned' as necessarily a binding instrument, EXPLICIT is arguable."

@@ -78,9 +78,57 @@ position_codings:
           earliest text this state authored.
 
 
+  # Drafted 2026-12-22, country review after the Seventh Review Conference
+  - code: REG-SOFT
+    confidence: EXPLICIT
+    as_of: 2024-05-24
+    approved: false
+    scope_note: >
+      This reading rests on Japan's own submission. The draft articles
+      Japan co-wrote do not state an instrument preference.
+    rationale: >
+      In its May 2024 submission to the UN Secretary-General, Japan
+      said the outcome needs effective rules, not legal bindingness.
+      It named codes of conduct, guidelines, good practices and
+      political declarations as the way to make progress, and backed
+      the Geneva weapons convention's expert group. In October 2026 it
+      again backed work there, without naming an outcome.
+    evidence:
+      - source: jpn-submission-78-241
+        claim: Japan says the outcome does not need to be legally binding.
+        quote: "Japan reiterates that what is required in the outcome is not legal bindingness, but rather effective rules."
+        date: 2024-05-24
+        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Japan-EN.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: submission
+        note: "Section on the future of discussions, paragraph 1."
+      - source: jpn-submission-78-241
+        claim: Japan names codes of conduct and guidelines as the way forward.
+        quote: "the establishment of codes of conduct, guidelines and good practices based on the application of IHL"
+        date: 2024-05-24
+        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Japan-EN.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: submission
+        note: "Paragraph 2 continues with the identification of norms through political declarations and other means."
+      - source: jpn-c1-81-conventional-2026
+        claim: In 2026 Japan backs continued work in the CCW, naming no outcome.
+        quote: "Japan strongly supports the continued consideration of this issue under the CCW"
+        date: 2026-10-22
+        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/japan_c.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: statement
+
 shift_events: []
 
 flags:
+  - "COUNTRY REVIEW 2026-12-22: resolves the retrieval flag below. Proposed REG-SOFT EXPLICIT; blind reader agreed (high). The document is from 2024 and was not read for the earlier reading, so no shift event is drafted: the record caught up, Japan did not move. Against: not legal bindingness could mean the form is secondary, and it also says some systems must not be permitted internationally."
+  - "ON APPROVAL: the AMBIG entry's last sentence says this site has not yet reviewed Japan's own statements. Reword or retire that entry in the same change."
   - "ANALYST RULING 2026-08-24: AMBIG, on the ground that the draft-articles text supports a treaty-shaped reading (they wrote articles) and a process-shaped reading (they filed inside the CCW and asked for nothing new) and refuses to choose between them. Both CCW-ONLY and LBI-OPEN were rejected as readings of the same silence in opposite directions. A face search returning zero occurrences of legally binding, binding instrument, negotiation and forum is a finding about the document, not a gap in retrieval: these states deliberately did not specify. Drafted first as CCW-ONLY at EXPLICIT, corrected to INFERRED in adversarial review, then ruled to AMBIG. Same shape as the China coding, and correct for the same reason"
   - "RESOLVES ON RETRIEVAL: this state's own statements are what would settle the reading. Until they are retrieved the coding stays AMBIG. The coverage asymmetry against the ban camp is real and is the honest cost of not guessing"
   - "CODING NEEDS SOURCE: research pass 5d names LBI-OPEN/REG-SOFT as the candidate range but captured no primary quote; retrieve Japan's UNSG submission and EOVs, then code"

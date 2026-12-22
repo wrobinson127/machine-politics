@@ -29,6 +29,52 @@ position_codings:
         lang: en
         translation: none
         confidence: EXPLICIT
+  # Drafted 2026-12-22, country review after the Seventh Review Conference
+  - code: LBI-BAN
+    confidence: EXPLICIT
+    as_of: 2024-08-26
+    approved: false
+    scope_note: >
+      Two-tier: bans on some systems, rules for the rest. Not a
+      blanket ban.
+    rationale: >
+      Norway told the expert group in August 2024 that it supports a
+      legally binding instrument and the two-tier approach, which bans
+      some autonomous weapons and regulates the rest. The same
+      statement says a prohibition must be binding if it is to be
+      meaningful. In October 2026 it asked the Review Conference for a
+      mandate to negotiate prohibitions and regulations. This replaces
+      an earlier reading, which had Norway leaving the terms open.
+    evidence:
+      - source: no-gge-statement-2024
+        claim: Norway supports a legally binding instrument.
+        quote: "Norway supports the development of a legally binding instrument in order to clarify the application of international humanitarian law to autonomous weapons systems"
+        date: 2024-08-26
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_(2024)/2024-08-26_Norway_CCW_GGE_LAWS_2nd_session_general_statement.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: statement
+      - source: no-gge-statement-2024
+        claim: Norway says a prohibition has to be binding.
+        quote: "A prohibition must be binding if it is to be meaningful."
+        date: 2024-08-26
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_(2024)/2024-08-26_Norway_CCW_GGE_LAWS_2nd_session_general_statement.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: statement
+        note: "Norway quoting its own deputy minister at the April 2024 Vienna conference."
+      - source: nor-c1-81-conventional-2026
+        claim: In 2026 Norway asks for a mandate to negotiate prohibitions and regulations.
+        quote: "We also call on the Review Conference to establish a strong negotiation mandate for prohibitions and regulations of Lethal Autonomous Weapons systems."
+        date: 2026-10-21
+        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/Norway_C.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: statement
+
   # HELD 2026-10-19 (packet item 11): candidate reading kept unapproved. Its shift is not drafted: ruling R1 bars a shift resting on transcripts alone.
   - code: LBI-BAN
     confidence: PROVISIONAL
@@ -136,6 +182,8 @@ position_codings:
 shift_events: []
 
 flags:
+  - "COUNTRY REVIEW 2026-12-22: proposed LBI-BAN EXPLICIT from 2024-08-26 as a correction, not a shift. The 2024 statement already in evidence was re-read in full: beside the quoted sentence it backs the two-tier approach and says a prohibition must be binding if it is to be meaningful. The written statement of 21 October 2026 names prohibitions, so nothing here needs a transcript and R1 is met. Blind reader, given the quotes without the deputy minister line, chose the same code, tier and date (high)."
+  - "ON APPROVAL: remove the approved LBI-OPEN entry and the held PROVISIONAL candidate in the same change; both start dates would otherwise compete. Against: Norway gives clarifying existing law as the purpose of the treaty, which is why the first reading left the terms open."
   - "HELD 2026-10-19 (packet item 11): the candidate LBI-BAN reading below stays approved: false; its evidence is machine transcripts, and ruling R1 bars a shift on transcripts alone, so the shift is not drafted. Revisit when Norway's written statement is posted."
   - "RE-CHECKED 2026-11-12 (pre-conference run): the PrepCom written statement is still not posted (statements tab, meeting 80186; norway.no Geneva CCW page has nothing for 2026). New written evidence added to the candidate: the First Committee national statement of 9 October 2026 (nor-c1-81-general-debate-2026) calls the GGE outcome a sufficient basis to start negotiating an instrument and asks the Review Conference to mandate it. That is written support for a negotiating mandate, which fits the approved LBI-OPEN reading as well as LBI-BAN. The ban element (prohibitions, 'it is prohibited') still rests on machine transcripts alone, so R1 still bars the shift. Recommendation: keep held; no reading change during conference week."
   - "PROVENANCE RESOLVED 2026-08-24: primary retrieved from the UNODA Documents Library and read in full. The document URL is pinned and the quote is now verified verbatim against the primary. The retrieval CORRECTED the quote: the research capture had compressed 'international humanitarian law' to 'IHL', which is not what the statement says. Verified-primary status granted"
