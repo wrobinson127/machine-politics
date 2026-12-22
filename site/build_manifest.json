@@ -1,18 +1,5 @@
 {
- "codings_past_axis": [
-  {
-   "approved": false,
-   "as_of": "2026-11-25",
-   "code": "LBI-BAN",
-   "iso3": "LBN"
-  },
-  {
-   "approved": false,
-   "as_of": "2026-11-26",
-   "code": "LBI-OPEN",
-   "iso3": "SVN"
-  }
- ],
+ "codings_past_axis": [],
  "entries": [
   {
    "approved": true,
@@ -315,12 +302,6 @@
    "state": "AUS"
   },
   {
-   "approved": false,
-   "kind": "position_codings",
-   "rendered": false,
-   "state": "AUS"
-  },
-  {
    "approved": true,
    "kind": "position_codings",
    "rendered": true,
@@ -363,15 +344,15 @@
    "state": "BEL"
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "position_codings",
-   "rendered": false,
+   "rendered": true,
    "state": "BEL"
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "shift_events",
-   "rendered": false,
+   "rendered": true,
    "state": "BEL"
   },
   {
@@ -939,9 +920,9 @@
    "state": "JPN"
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "position_codings",
-   "rendered": false,
+   "rendered": true,
    "state": "JPN"
   },
   {
@@ -1011,9 +992,9 @@
    "state": "LBN"
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "position_codings",
-   "rendered": false,
+   "rendered": true,
    "state": "LBN"
   },
   {
@@ -1119,9 +1100,9 @@
    "state": "MDV"
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "position_codings",
-   "rendered": false,
+   "rendered": true,
    "state": "MDV"
   },
   {
@@ -1248,18 +1229,6 @@
    "approved": true,
    "kind": "position_codings",
    "rendered": true,
-   "state": "NOR"
-  },
-  {
-   "approved": false,
-   "kind": "position_codings",
-   "rendered": false,
-   "state": "NOR"
-  },
-  {
-   "approved": false,
-   "kind": "position_codings",
-   "rendered": false,
    "state": "NOR"
   },
   {
@@ -1509,15 +1478,15 @@
    "state": "SVN"
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "position_codings",
-   "rendered": false,
+   "rendered": true,
    "state": "SVN"
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "shift_events",
-   "rendered": false,
+   "rendered": true,
    "state": "SVN"
   },
   {

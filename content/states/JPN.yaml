@@ -29,9 +29,9 @@ position_codings:
       That points the other way. The text supports both readings and states
       neither. Reading it as "keep it in Geneva" would mean guessing from
       where it was filed; reading it as "wants a treaty" would mean guessing
-      from its format. Both are guesses about a silence, so this site marks
-      the position unclear and shows both. Japan's own statements would
-      settle it; this site has not yet reviewed them.
+      from its format. Both are guesses about a silence, so on this document
+      alone the position is unclear. Japan's own submission of May 2024
+      states a preference, and the reading from that date rests on it.
     evidence:
       - source: ccw-gge1-2023-wp4rev1-draftarticles
         claim: Japan is a named author of CCW/GGE.1/2023/WP.4/Rev.1, and affirms it in the form a treaty takes, as numbered draft articles.
@@ -78,11 +78,10 @@ position_codings:
           earliest text this state authored.
 
 
-  # Drafted 2026-12-22, country review after the Seventh Review Conference
   - code: REG-SOFT
     confidence: EXPLICIT
     as_of: 2024-05-24
-    approved: false
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     scope_note: >
       This reading rests on Japan's own submission. The draft articles
       Japan co-wrote do not state an instrument preference.
@@ -128,7 +127,7 @@ shift_events: []
 
 flags:
   - "COUNTRY REVIEW 2026-12-22: resolves the retrieval flag below. Proposed REG-SOFT EXPLICIT; blind reader agreed (high). The document is from 2024 and was not read for the earlier reading, so no shift event is drafted: the record caught up, Japan did not move. Against: not legal bindingness could mean the form is secondary, and it also says some systems must not be permitted internationally."
-  - "ON APPROVAL: the AMBIG entry's last sentence says this site has not yet reviewed Japan's own statements. Reword or retire that entry in the same change."
+  - "RULED 2026-12-22 (analyst): REG-SOFT EXPLICIT from 2024-05-24. The AMBIG entry stays as the reading of the co-written draft articles alone, reworded so it no longer says Japan's own statements are unreviewed."
   - "ANALYST RULING 2026-08-24: AMBIG, on the ground that the draft-articles text supports a treaty-shaped reading (they wrote articles) and a process-shaped reading (they filed inside the CCW and asked for nothing new) and refuses to choose between them. Both CCW-ONLY and LBI-OPEN were rejected as readings of the same silence in opposite directions. A face search returning zero occurrences of legally binding, binding instrument, negotiation and forum is a finding about the document, not a gap in retrieval: these states deliberately did not specify. Drafted first as CCW-ONLY at EXPLICIT, corrected to INFERRED in adversarial review, then ruled to AMBIG. Same shape as the China coding, and correct for the same reason"
   - "RESOLVES ON RETRIEVAL: this state's own statements are what would settle the reading. Until they are retrieved the coding stays AMBIG. The coverage asymmetry against the ban camp is real and is the honest cost of not guessing"
   - "CODING NEEDS SOURCE: research pass 5d names LBI-OPEN/REG-SOFT as the candidate range but captured no primary quote; retrieve Japan's UNSG submission and EOVs, then code"

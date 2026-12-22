@@ -573,7 +573,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
     <nav class="primary" aria-label="Site">
 {nav}
     </nav>
-    <span class="masthead-date updated-through"><span>Positions reviewed {esc(config.POSITIONS_REVIEWED)}</span> <span>Conference log through {esc(config.UPDATED_THROUGH)}</span></span>
+    <span class="masthead-date updated-through"><span>Positions reviewed {esc(config.POSITIONS_REVIEWED)}</span> <span>Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span></span>
   </div>
 </header>
 <main class="shell">
@@ -582,7 +582,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
 <footer class="colophon">
   <div class="shell">
     <p>Vote data from the UN General Assembly voting dataset. © United Nations, 2026, <a href="https://digitallibrary.un.org">digitallibrary.un.org</a>. Reuse terms in <a href="https://github.com/wrobinson127/machine-politics">the repository</a>.</p>
-    <p><span class="updated-through">Positions reviewed {esc(config.POSITIONS_REVIEWED)} · Conference log through {esc(config.UPDATED_THROUGH)}</span> · Every position links to a dated source · <a href="{prefix}corrections.html">Corrections</a></p>
+    <p><span class="updated-through">Positions reviewed {esc(config.POSITIONS_REVIEWED)} · Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span> · Every position links to a dated source · <a href="{prefix}corrections.html">Corrections</a></p>
     <p>Machine Politics is researched and written by <a href="https://walker-robinson.com">Walker Robinson</a>. <a href="{prefix}about.html">About</a></p>
     <p>Download the positions: <a href="{prefix}data/positions.csv">CSV</a>, <a href="{prefix}data/positions.json">JSON</a>. CC BY 4.0.</p>
   </div>

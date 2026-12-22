@@ -14,8 +14,8 @@ position_codings:
       convention's Review Conference should give the expert group a mandate to
       negotiate a legally binding instrument, possibly a new Protocol VI. In
       2024 it backed the UN Secretary-General's call for a legal framework by
-      2026. In the statements read, Belgium has not said what the treaty should
-      ban, so this is a treaty with terms open.
+      2026. In the statements read up to then, Belgium had not said what the
+      treaty should ban, so this is a treaty with terms open.
     evidence:
       - source: bel-c1-81-general-2026
         claim: Belgium calls for a mandate to negotiate a legally binding instrument, possibly a CCW Protocol VI.
@@ -51,11 +51,10 @@ position_codings:
         confidence: EXPLICIT
         kind: statement
 
-  # Drafted 2026-12-22, country review after the Seventh Review Conference
   - code: LBI-BAN
     confidence: EXPLICIT
     as_of: 2026-11-18
-    approved: false
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     scope_note: >
       The part about prohibitions comes from the seven-state paper,
       not from a statement Belgium made alone. The paper proposes a
@@ -76,6 +75,7 @@ position_codings:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 8. Belgium is a named author."
       - source: ccw-revcon7-wp7-seven-states
         claim: The paper sets out the two-tier approach, bans on some systems and limits on others.
@@ -85,6 +85,7 @@ position_codings:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 17."
 
 shift_events:
@@ -92,7 +93,7 @@ shift_events:
     date: 2026-11-18
     from: LBI-OPEN
     to: LBI-BAN
-    approved: false
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     rationale: >
       The seven-state paper is the first record read here in which
       Belgium says the treaty should contain prohibitions. The date
@@ -106,6 +107,7 @@ shift_events:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 8. Belgium is a named author."
 
 flags:

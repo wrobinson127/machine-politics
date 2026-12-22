@@ -1893,21 +1893,3 @@ sources:
     lang: en
     accessed: 2026-12-22
     note: "The day is the UNODA listing date."
-  - id: aus-submission-78-241
-    title: "Australia's Submission to the United Nations Secretary-General's Report on Lethal Autonomous Weapons Systems"
-    publisher: Government of Australia, via UNODA Documents Library
-    date: 2024-05-01
-    date_precision: month
-    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Australia-EN.pdf
-    type: submission
-    lang: en
-    accessed: 2026-12-22
-    note: "Face reads May 2024, with no day."
-  - id: aus-c1-81-conventional-2026
-    title: "Statement by Australia, First Committee, 81st session, thematic debate on conventional weapons"
-    publisher: Government of Australia, via UNODA Documents Library
-    date: 2026-10-22
-    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/australia_c.pdf
-    type: statement
-    lang: en
-    accessed: 2026-12-22

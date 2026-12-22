@@ -27,11 +27,10 @@ position_codings:
         kind: statement
         note: The document is undated; the date is the UNODA listing date for the 81st session general debate.
 
-  # Drafted 2026-12-22, country review after the Seventh Review Conference
   - code: LBI-BAN
     confidence: EXPLICIT
     as_of: 2026-10-22
-    approved: false
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     scope_note: >
       The binding form and the ban come from two statements nine days
       apart. Neither statement says both.

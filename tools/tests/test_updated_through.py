@@ -78,8 +78,12 @@ def test_the_full_review_date_is_never_ahead_of_the_readings():
 
 
 def test_the_conference_label_names_the_conference_log():
-    """The header calls UPDATED_THROUGH the conference log's date. If another
-    record ever becomes the newest, this fails and the label is reworded."""
+    """The header and footer date the conference log by its own latest entry,
+    not by UPDATED_THROUGH, which a later state paper can move."""
     conf = bs.load_conference()
     latest = max(bs.iso(e["date"]) for e in conf["events"] if bs.is_approved(e))
-    assert config.UPDATED_THROUGH == latest
+    assert config.CONFERENCE_LOG_THROUGH == latest
+    label = f"Conference log through {config.CONFERENCE_LOG_THROUGH}"
+    for path in config.SITE_DIR.rglob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        assert text.count("Conference log through ") == text.count(label) == 2, path.name

@@ -14,7 +14,7 @@ position_codings:
       First Committee in 2023 it backed a stronger mandate for the
       Geneva weapons convention's expert group, one that may lead to
       negotiations on a new international instrument, and in 2025 it
-      welcomed the group's progress. It has not said whether that
+      welcomed the group's progress. It had not then said whether that
       instrument should be binding or what it should ban.
     evidence:
       - source: svn-c1-78-cluster4-2023
@@ -40,11 +40,10 @@ position_codings:
         confidence: INFERRED
         kind: statement
 
-  # Drafted 2026-12-22, country review after the Seventh Review Conference
   - code: LBI-OPEN
     confidence: EXPLICIT
     as_of: 2026-11-26
-    approved: false
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     rationale: >
       In its working paper for the November 2026 Review Conference,
       Slovenia said clear, legally binding rules are needed and backed
@@ -61,6 +60,7 @@ position_codings:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 7."
       - source: svn-ccw-revcon7-wp19
         claim: Slovenia backs a mandate to negotiate a new protocol.
@@ -70,6 +70,7 @@ position_codings:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 8."
 
 shift_events:
@@ -77,7 +78,7 @@ shift_events:
     date: 2026-11-26
     from: AMBIG
     to: LBI-OPEN
-    approved: false
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     rationale: >
       In 2023 Slovenia backed a possible new instrument without saying
       whether it should be binding. Its Review Conference paper is the
@@ -93,6 +94,7 @@ shift_events:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 7."
       - source: svn-ccw-revcon7-wp19
         claim: Slovenia backs a mandate to negotiate a new protocol.
@@ -102,6 +104,7 @@ shift_events:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 8."
 
 flags:

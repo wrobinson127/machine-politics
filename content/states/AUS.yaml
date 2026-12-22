@@ -80,59 +80,12 @@ position_codings:
           earliest text this state authored.
 
 
-  # Drafted 2026-12-22, country review after the Seventh Review Conference
-  - code: CCW-ONLY
-    confidence: INFERRED
-    as_of: 2026-10-22
-    approved: false
-    scope_note: >
-      Dated to the October 2026 statement. The 2024 submission says
-      the same but carries a month and no day.
-    rationale: >
-      In October 2026 Australia told the UN First Committee that the
-      Geneva weapons convention remains the most effective place to
-      advance work on autonomous weapons. Its 2024 submission said the
-      same, opposed a parallel process, and wanted a shared
-      understanding of how existing law applies before any new legal
-      instrument. It has not said what the Geneva work should produce.
-    evidence:
-      - source: aus-c1-81-conventional-2026
-        claim: Australia says the CCW is the most effective forum for this work.
-        quote: "We remain of the view that the Convention on Certain Conventional Weapons remains the most effective forum for the international community to advance this work."
-        date: 2026-10-22
-        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/australia_c.pdf
-        lang: en
-        translation: none
-        confidence: EXPLICIT
-        kind: statement
-      - source: aus-submission-78-241
-        claim: Australia wants a shared reading of existing law before any new legal instrument.
-        quote: "Australia advocates for building a shared understanding of how existing IHL applies to LAWS before pursuing any new legal instrument."
-        date: 2024-05-01
-        date_precision: month
-        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Australia-EN.pdf
-        lang: en
-        translation: none
-        confidence: EXPLICIT
-        kind: submission
-        note: "Paragraph 13."
-      - source: aus-submission-78-241
-        claim: Australia opposes a parallel process outside the expert group.
-        quote: "we do not support the creation of a parallel process on LAWS"
-        date: 2024-05-01
-        date_precision: month
-        url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Australia-EN.pdf
-        lang: en
-        translation: none
-        confidence: EXPLICIT
-        kind: submission
-        note: "Paragraph 13."
-
 shift_events: []
 
 flags:
-  - "COUNTRY REVIEW 2026-12-22: resolves the retrieval flags below. Proposed CCW-ONLY INFERRED. Blind reader agreed on the category (medium-high) but chose EXPLICIT and a May 2024 start; second choice OPPOSE. INFERRED kept because the outcome is read from what Australia leaves out. No shift event: the earlier reading was made before its own statements were read."
-  - "ON APPROVAL: the AMBIG entry's last sentence says this site has not yet reviewed Australia's own statements. Reword or retire that entry in the same change."
+  - "RULED 2026-12-22 (analyst): stays AMBIG. The country review drafted CCW-ONLY INFERRED from 2026-10-22 and it was not adopted: Australia names the place, not the result it wants. A blind reader agreed on the category (medium-high) but chose EXPLICIT and a May 2024 start; second choice OPPOSE. The evidence read is kept in the next two notes."
+  - "EVIDENCE READ 2026-12-22, not used in a reading: statement by Australia, First Committee, 81st session, conventional weapons, 2026-10-22, https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/australia_c.pdf : 'We remain of the view that the Convention on Certain Conventional Weapons remains the most effective forum for the international community to advance this work.'"
+  - "EVIDENCE READ 2026-12-22, not used in a reading: Australia's submission under resolution 78/241, May 2024 (no day on its face), paragraph 13, https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Australia-EN.pdf : 'Australia advocates for building a shared understanding of how existing IHL applies to LAWS before pursuing any new legal instrument.' and 'we do not support the creation of a parallel process on LAWS'."
   - "ANALYST RULING 2026-08-24: AMBIG, on the ground that the draft-articles text supports a treaty-shaped reading (they wrote articles) and a process-shaped reading (they filed inside the CCW and asked for nothing new) and refuses to choose between them. Both CCW-ONLY and LBI-OPEN were rejected as readings of the same silence in opposite directions. A face search returning zero occurrences of legally binding, binding instrument, negotiation and forum is a finding about the document, not a gap in retrieval: these states deliberately did not specify. Drafted first as CCW-ONLY at EXPLICIT, corrected to INFERRED in adversarial review, then ruled to AMBIG. Same shape as the China coding, and correct for the same reason"
   - "RESOLVES ON RETRIEVAL: this state's own statements are what would settle the reading. Until they are retrieved the coding stays AMBIG. The coverage asymmetry against the ban camp is real and is the honest cost of not guessing"
   - "RETRIEVAL TARGET, high value: research pass 5d suggests REG-SOFT (responsible-use, existing frameworks) but the naming source is secondary (RCW). Australia's own submission and EOV are exactly what would resolve the AMBIG above, and this is one of the three states (with JPN and KOR) whose retrieval paths are already known. A yes-vote state coding cautious would be a useful votes-mislead example once grounded"

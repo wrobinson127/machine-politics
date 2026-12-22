@@ -64,11 +64,10 @@ position_codings:
         confidence: INFERRED
         kind: statement
 
-  # Drafted 2026-12-22, country review after the Seventh Review Conference
   - code: LBI-BAN
     confidence: EXPLICIT
     as_of: 2026-11-25
-    approved: false
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     rationale: >
       In its working paper for the November 2026 Review Conference,
       Lebanon said in English that it supports a legally binding
@@ -86,6 +85,7 @@ position_codings:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 8."
       - source: lbn-ccw-revcon7-wp20
         claim: Lebanon says what the instrument should prohibit.
@@ -95,6 +95,7 @@ position_codings:
         lang: en
         translation: none
         confidence: EXPLICIT
+        kind: working_paper
         note: "Paragraph 9."
 
 shift_events: []
