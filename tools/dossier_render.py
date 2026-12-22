@@ -515,8 +515,7 @@ def state_body(iso3, name, un_name, entry, votes, cs, sources,
         # with no stated position, or whose words point both ways, has no place
         # on it, so its page skips the grid rather than leave it unmarked.
         band("What does it want?", _plain_position(cs, preview),
-             review_note(cs, preview)
-             + (spectrum(coded, iso3, name) if on_scale else "")
+             (spectrum(coded, iso3, name) if on_scale else "")
              + own_coding(iso3, name, cs, sources, preview, updated_through),
              "Shown large among its peers &middot; hover a mark for its position" if on_scale else ""),
         band("How did it vote?", esc(_vote_pattern(entry)),
@@ -602,7 +601,6 @@ body{padding-bottom:110px}
 .dossier .sub b{color:var(--ink);font-weight:600}
 .arena{padding:28px 0;border-top:1px solid var(--rule)}
 .band-q{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,3.2vw,28px);margin:0 0 6px}
-.review-note{font-size:14px;line-height:1.55;max-width:66ch;margin:12px 0 4px;padding:2px 0 2px 12px;border-left:2px solid var(--ink-soft);color:var(--ink)}
 .plain{font-family:var(--font-display);font-size:19px;line-height:1.45;max-width:60ch;margin:0 0 4px;color:var(--ink)}
 .hint{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mp-faint);margin:14px 0 0}
 .coverage-note{font-size:13.5px;color:var(--ink-soft);max-width:64ch}
@@ -856,20 +854,6 @@ def _evi(e, sources):
     if d or url or claim:
         return f'{lead}<p class="oc-cite">{esc(d or "")} {cite}{link}</p>'
     return ''
-
-
-def review_note(cs, preview):
-    """One line under the current reading when a newer document is being
-    weighed. It has its own approval; unapproved never renders on deploy."""
-    codings = [c for c in cs.get("position_codings", []) if _shows(c, preview)]
-    if not codings:
-        return ""
-    note = max(codings, key=lambda c: iso(c.get("as_of"))).get("review_note")
-    if not note or not _shows(note, preview):
-        return ""
-    draft = ' <span class="dchip">DRAFT</span>' if (preview and not _approved(note)) else ''
-    return (f'<p class="review-note">{esc(" ".join(note["text"].split()))} '
-            f'<a href="{esc(note["url"])}">Open the paper</a>{draft}</p>')
 
 
 def own_coding(iso3, name, cs, sources, preview, updated_through):

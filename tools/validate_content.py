@@ -243,26 +243,6 @@ WORKING_NOTE_RE = re.compile(
 RENDERED_FIELDS = ("rationale", "scope_note", "provisional_note")
 
 
-def _check_review_note(errors, where, coding):
-    """A review_note tells the reader a newer document is being weighed. It is
-    claim-bearing, so it carries its own approval, a text and a link."""
-    note = coding.get("review_note")
-    if note is None:
-        return
-    if not _check_entry_dict(errors, where, note):
-        return
-    where = f"{where}.review_note"
-    _check_approved(errors, where, note)
-    for key in ("text", "url"):
-        if not isinstance(note.get(key), str) or not note[key].strip():
-            errors.add(where, f"review_note needs a non-empty {key}")
-    text = str(note.get("text") or "")
-    if "\u2014" in text:
-        errors.add(where, "em dash in review_note")
-    if WORKING_NOTE_RE.search(text):
-        errors.add(where, "review_note carries working-note phrasing")
-
-
 def _check_no_working_notes(errors, where, entry):
     if entry.get("approved") is not True:
         return
@@ -275,7 +255,6 @@ def _check_no_working_notes(errors, where, entry):
 
 def check_coding(errors, where, coding, source_ids):
     _check_no_working_notes(errors, where, coding)
-    _check_review_note(errors, where, coding)
     if coding.get("code") not in config.POSITION_CATEGORIES:
         errors.add(where, f"unknown Axis A code {coding.get('code')!r}")
     if coding.get("confidence") not in config.CONFIDENCE_TIERS:
