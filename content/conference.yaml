@@ -453,15 +453,14 @@ events:
     kind: document
     title: More papers from the conference were posted after it closed
     text: >
-      By 22 December UNODA had posted more papers, dated up to 21 December.
-      Cuba proposed "the negotiation and adoption of a legally binding
+      The UN's disarmament office kept posting papers after the conference
+      ended, the latest dated 21 December. Cuba proposed "the negotiation and adoption of a legally binding
       instrument". South Africa asked for negotiations on a legally binding
       instrument, Bulgaria for an instrument, "preferably one with a
       legally-binding character". Türkiye said a mandate to negotiate, "by
       consensus, an instrument without prejudging its nature or outcome",
       would offer common ground. Australia is "open to the negotiation of a
-      Protocol, but also to practical efforts". Australia and the United
-      States called the convention "the appropriate forum".
+      Protocol, but also to practical efforts".
     links:
       - label: "Working paper submitted by Cuba, CCW/CONF.VII/WP.17, title"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.17_(EN).pdf"
@@ -473,8 +472,6 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.28.pdf"
       - label: "Working paper submitted by Australia, CCW/CONF.VII/WP.27, para 6"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.27.pdf"
-      - label: "Working paper submitted by the United States, CCW/CONF.VII/WP.32, para 5"
-        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.32.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
     approved: false
@@ -487,7 +484,7 @@ events:
     kind: document
     title: Austria, the Netherlands, Spain and Sweden set out their views in papers
     text: >
-      Four more papers give national views on what should come next. Austria
+      Four papers from the conference give national views on what comes next. Austria
       asked for "a focused process towards a legally binding instrument". The
       Netherlands wants "a protocol on LAWS within the framework of the CCW"
       and says it "should include legally binding text". Sweden asked for "an

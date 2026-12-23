@@ -55,6 +55,6 @@ def test_votes_page_states_the_gap(monkeypatch):
     votes, states = bs.load_votes(), bs.load_content()[2]
     p = {**_pending()[0], "approved": True}
     html = bs.pending_vote_section(p, votes, states, None, False)
-    assert "leaves out 11 of the 193 member states, and this site does not know which" in html
+    assert "leaves out 11 of the 193 member states, and it doesn't say which" in html
     assert "Non-voting" not in html and "not an official record" in html
-    assert "137 in favor, 5 against and 15 abstained" in html
+    assert "137 states voted in favor, 5 against and 15 abstained" in html

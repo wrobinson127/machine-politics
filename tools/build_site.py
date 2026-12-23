@@ -1188,7 +1188,7 @@ def pending_vote_section(p, votes, content_states, findings, preview):
         yes, no, abstain = p["paragraph_votes"][para["key"]]
         para_html = (
             f'<p>{esc(para["lead"])} “{esc(para["quote"])}”. {esc(para["scope"])} '
-            f'It was voted on separately: {yes} in favor, {no} against and {abstain} abstained. '
+            f'On that paragraph alone, {yes} states voted in favor, {no} against and {abstain} abstained. '
             f'Those three numbers come from the <a href="{esc(p["tally_source"])}">UN\'s automatic '
             'transcript</a> of the meeting, which is not an official record.</p>')
     return f"""
@@ -1198,7 +1198,7 @@ def pending_vote_section(p, votes, content_states, findings, preview):
   <p>{esc(p["title"])}</p>
   <p class="citation">Adopted {esc(iso(p["adopted"]))} · <a href="{esc(p["text_url"])}">Resolution text</a> · Count and names: {release}</p>
   {tally_bar_html(t, rest="Not in the count")}
-  <p>This site does not have every state's vote on this resolution yet. The UN press release names only the states that voted No or abstained. The count also leaves out {outside} of the 193 member states, and this site does not know which ones.</p>
+  <p>This site can't show how every state voted yet. The UN press release names the states that voted No or abstained, but not the ones that voted Yes. Its count also leaves out {outside} of the 193 member states, and it doesn't say which.</p>
   <table class="vote-table">
 {rows}
   </table>
