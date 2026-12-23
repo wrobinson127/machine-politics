@@ -442,3 +442,39 @@ events:
       - label: "Conference document list, UNODA Meetings Place (submit date column)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
     approved: true    # analyst approval 2026-12-04, PR #29; section III clause approved 2026-12-04
+
+  # Drafted 2026-12-22 by the freshness check. Every paper below was read in
+  # full that day from the link given. UNODA posted them after the log closed;
+  # its list dates them 24 November to 21 December. Not on UNODA's list, so not
+  # read: WP.12 to 14, 24 to 26 and 38 to 40. approved: false until the analyst
+  # flips it. Approving it means moving config.CONFERENCE_LOG_THROUGH.
+  - id: revcon-papers-posted-after
+    date: 2026-12-21
+    kind: document
+    title: More papers from the conference were posted after it closed
+    text: >
+      UNODA kept posting papers from the conference until 21 December. Cuba
+      proposed "the negotiation and adoption of a legally binding instrument".
+      South Africa asked for a negotiating process on a legally binding
+      instrument. Bulgaria asked for an instrument, "preferably one with a
+      legally-binding character". Türkiye backed a mandate to negotiate "an
+      instrument without prejudging its nature or outcome". Australia said it
+      is "open to the negotiation of a Protocol, but also to practical
+      efforts". The United States called the convention "the appropriate
+      forum".
+    links:
+      - label: "Working paper submitted by Cuba, CCW/CONF.VII/WP.17, title"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.17_(EN).pdf"
+      - label: "Working paper submitted by South Africa, CCW/CONF.VII/WP.29, paras 14 and 19"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.29.pdf"
+      - label: "Working paper submitted by Bulgaria, CCW/CONF.VII/WP.22, para 4"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.22.pdf"
+      - label: "Working paper submitted by Türkiye, CCW/CONF.VII/WP.28, para 3"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.28.pdf"
+      - label: "Working paper submitted by Australia, CCW/CONF.VII/WP.27, para 6"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.27.pdf"
+      - label: "Working paper submitted by the United States, CCW/CONF.VII/WP.32, para 5"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.32.pdf"
+      - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
+        url: "https://meetings.unoda.org/meeting/79323/documents"
+    approved: false

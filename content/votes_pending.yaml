@@ -1,0 +1,70 @@
+# Resolutions that are adopted but whose full per-state roll call has not been
+# read, so they cannot go through tools/votes_extract.py (which needs all 193
+# rows). The site build does not read this file. It exists so a missing roll
+# call is never mistaken for a missing vote.
+#
+# To finish: download a version of the UN General Assembly voting dataset that
+# covers 3 December 2026 (or later) by hand into .scratch/source/, add the key
+# to config.LAWS_RESOLUTIONS, run the extractor, and delete the entry here.
+pending:
+  - key: 81/59
+    symbol: A/RES/81/59
+    title: Lethal autonomous weapons systems
+    adopted: 2026-12-03
+    meeting: General Assembly, 81st session, 46th plenary meeting
+    draft: A/C.1/81/L.37
+    text_url: https://documents.un.org/api/symbol/access?s=A/RES/81/59&l=en
+    tally: {"yes": 168, "no": 5, abstain: 9}
+    tally_source: https://transcripts.un.org/en/ga/81/46
+    tally_note: >
+      UN automatic transcript, not an official record. The press release
+      GA/12813 gives the same three numbers.
+    # Names as printed in press release GA/12813. The release did not load in
+    # full for the tool that read it; the names came from the text of that page
+    # returned by web search, in several separate searches. Check them against
+    # the page or the roll call before anything here is published.
+    named_votes:
+      "N": [BLR, ISR, PRK, RUS, USA]
+      A: [ARG, CHN, IRN, NIC, POL, SAU, SSD, TUR, UKR]
+    named_votes_source: https://press.un.org/en/2026/ga12813.doc.htm
+    named_votes_read: search_copy   # change to "page" once a person has opened it
+    roll_call: not_read
+    roll_call_note: >
+      Which 168 states voted Yes and which 11 did not vote is not recorded
+      here. When checked on 22 December 2026 the verbatim record A/81/PV.46
+      was not served by the UN document system, and the UN voting page
+      igov.un.org refused automated reading.
+    # Copied from the face of the tabled draft (13 October 2026), 21 states.
+    # Not in sponsorships.yaml yet: state pages draw every record in that file,
+    # approved or not (tools/dossier_render.py, signing and cadence).
+    cosponsors_as_tabled:
+      url: https://documents.un.org/api/symbol/access?s=A/C.1/81/L.37&l=en
+      members: [ARM, AUT, BEL, BRA, COL, CRI, EGY, GTM, IRL, KAZ, LIE, MLT,
+                MEX, NZL, NGA, PHL, SMR, SLE, LKA, CHE, TTO]
+    # Separate votes on paragraphs in the plenary, [yes, no, abstain], from the
+    # same transcript. The other paragraphs were not voted on separately.
+    paragraph_votes:
+      PP1: [148, 2, 12]
+      PP2: [145, 0, 14]
+      PP3: [151, 1, 9]
+      PP4: [151, 1, 8]
+      PP8: [146, 3, 11]
+      PP9: [148, 0, 11]
+      PP10: [140, 4, 16]
+      PP12: [141, 1, 17]
+      OP1: [146, 0, 12]
+      OP3: [137, 5, 15]
+      OP4: [147, 5, 8]
+    committee_vote:
+      date: 2026-10-29
+      meeting: First Committee, 81st session, 26th meeting
+      tally: {"yes": 163, "no": 5, abstain: 9}
+      source: https://transcripts.un.org/en/ga/c1/81/26
+      # From press release GA/DIS/3781, read the same way as named_votes_source.
+      named_votes:
+        "N": [BLR, ISR, PRK, RUS, USA]
+        A: [ARG, BDI, CHN, COG, IRN, NIC, POL, SAU, TUR]
+      named_votes_source: https://press.un.org/en/2026/gadis3781.doc.htm
+      note: >
+        The transcript garbles the committee votes on PP1 and OP3.
+    retrieved: 2026-12-22
