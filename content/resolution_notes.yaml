@@ -1,0 +1,46 @@
+# What the votes page says about one resolution beyond its roll call. The roll
+# call itself is in data/. Gated entry by entry.
+notes:
+  - key: 81/59
+    approved: true
+    text_url: https://documents.un.org/api/symbol/access?s=A/RES/81/59&l=en
+    # UN automatic transcript of the plenary, not an official record.
+    transcript_url: https://transcripts.un.org/en/ga/81/46
+    # Separate votes on paragraphs in the plenary, [yes, no, abstain], from that
+    # transcript. The other paragraphs were not voted on separately.
+    paragraph_votes:
+      PP1: [148, 2, 12]
+      PP2: [145, 0, 14]
+      PP3: [151, 1, 9]
+      PP4: [151, 1, 8]
+      PP8: [146, 3, 11]
+      PP9: [148, 0, 11]
+      PP10: [140, 4, 16]
+      PP12: [141, 1, 17]
+      OP1: [146, 0, 12]
+      OP3: [137, 5, 15]
+      OP4: [147, 5, 8]
+    # The one paragraph vote the votes page shows. The quote is from the
+    # adopted text, A/RES/81/59, operative paragraph 3.
+    paragraph_shown:
+      key: OP3
+      lead: Paragraph 3 of the resolution calls on the parties to the Geneva weapons convention
+      quote: >-
+        to advance to negotiations on an instrument on lethal autonomous
+        weapons systems, building upon the set of elements of an instrument
+        and other possible measures
+      scope: The paragraph does not say whether the instrument should be legally binding.
+    committee_vote:
+      date: 2026-10-29
+      meeting: First Committee, 81st session, 26th meeting
+      tally: {"yes": 163, "no": 5, abstain: 9}
+      source: https://transcripts.un.org/en/ga/c1/81/26
+      # From press release GA/DIS/3781, read on the page on
+      # 22 December 2026.
+      named_votes:
+        "N": [BLR, ISR, PRK, RUS, USA]
+        A: [ARG, BDI, CHN, COG, IRN, NIC, POL, SAU, TUR]
+      named_votes_source: https://press.un.org/en/2026/gadis3781.doc.htm
+      note: >
+        The transcript garbles the committee votes on PP1 and OP3.
+    retrieved: 2026-12-22

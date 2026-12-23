@@ -15,7 +15,7 @@
   var PLAIN = PACK.plain; PLAIN[""] = "Not yet reviewed";
   var VWORD = {Y: "Yes", A: "Abstained", N: "No", X: "Did not vote"};
   var VORDER = ["Y", "A", "N", "X"];
-  var YEARS = PACK.years, RES = PACK.resolutions;
+  var YEARS = PACK.years, RES = PACK.resolutions, NV = YEARS.length, LASTV = NV - 1;
   var CONF = PACK.conf;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Canvas density, capped: past 1.5x a map gains nothing visible, and every
@@ -102,7 +102,7 @@
       function posFill(d) { return !d || !d.p ? null : (pat[d.p] || C.hue[d.p]); }
 
       DATA.forEach(function (d) { d._x = CX; d._y = CY; d._r = 0; d._a = 0; });
-      var view = startMap ? "map" : "globe", year = 2, movers = false, mapA = 1, labels = [], labA = 0, hover = null, found = null, drag = null, tween = null, spinning = !reduce && !startMap, pendingVH = null;
+      var view = startMap ? "map" : "globe", year = LASTV, movers = false, mapA = 1, labels = [], labA = 0, hover = null, found = null, drag = null, tween = null, spinning = !reduce && !startMap, pendingVH = null;
       // Dot layouts are computed for the space the reader actually has. The
       // canvas works in a 1100-unit-wide frame; on a phone that frame is
       // scaled down three times, so every size is scaled up by the same k
@@ -130,13 +130,13 @@
         } else if (view === "matrix") {
           var w2 = NARROW ? {Y: 11, A: 4, N: 4, X: 4} : {Y: 16, A: 4, N: 4, X: 6}, colX = {}, x2 = LW;
           VORDER.forEach(function (k) { colX[k] = x2; x2 += Math.max(w2[k] * PITCH, NARROW ? 0 : 120) + (NARROW ? PITCH : 26); });
-          L.push({x: LW, y: 26 * FS, t: "", s: YEARS[2] + " vote", big: 1});
-          VORDER.forEach(function (k) { L.push({x: colX[k], y: 52 * FS, t: String(count(function (d) { return d.v[2] === k; })), s: NARROW ? {Y: "Yes", A: "Abst.", N: "No", X: "Absent"}[k] : VWORD[k]}); });
+          L.push({x: LW, y: 26 * FS, t: "", s: YEARS[LASTV] + " vote", big: 1});
+          VORDER.forEach(function (k) { L.push({x: colX[k], y: 52 * FS, t: String(count(function (d) { return d.v[LASTV] === k; })), s: NARROW ? {Y: "Yes", A: "Abst.", N: "No", X: "Absent"}[k] : VWORD[k]}); });
           y = 66 * FS;
           ROWS_ALL.forEach(function (r) { if (r === "NONE") { L.push({rule: 1, y: y - 4}); y += 10; }
             if (NARROW) { L.push({x: 20, y: y + line * .8, t: String(count(function (d) { return d.p === r; })), s: PLAIN[r]}); y += line + 4; }
             var h = NARROW ? 0 : 1;
-            VORDER.forEach(function (k) { var list = DATA.filter(function (d) { return d.p === r && d.v[2] === k; }); if (list.length) h = Math.max(h, pack(list, colX[k], y, w2[k], out)); });
+            VORDER.forEach(function (k) { var list = DATA.filter(function (d) { return d.p === r && d.v[LASTV] === k; }); if (list.length) h = Math.max(h, pack(list, colX[k], y, w2[k], out)); });
             if (!NARROW) L.push({x: 20, y: y + 11, t: String(count(function (d) { return d.p === r; })), s: PLAIN[r]});
             y += h * PITCH + (NARROW ? 12 : 8); });
         }
@@ -250,7 +250,7 @@
       function vars() {
         return {year: YEARS[year], res: RES[year], Y: count(function (d) { return d.v[year] === "Y"; }), N: count(function (d) { return d.v[year] === "N"; }),
           A: count(function (d) { return d.v[year] === "A"; }), X: count(function (d) { return d.v[year] === "X"; }), movers: NMOVERS,
-          reviewed: count(function (d) { return d.p; }), stated: count(function (d) { return d.p && d.p !== "NONE"; }), none: count(function (d) { return d.p === "NONE"; }), nr: count(function (d) { return !d.p; }), vote2025: YEARS[2]};
+          reviewed: count(function (d) { return d.p; }), stated: count(function (d) { return d.p && d.p !== "NONE"; }), none: count(function (d) { return d.p === "NONE"; }), nr: count(function (d) { return !d.p; }), votelast: YEARS[LASTV]};
       }
       function describe(now) {
         var t = CAP[view] + (view === "vote" && movers ? " " + CAP.movers : ""), kind = view === "vote" ? "vote" : "pos";
@@ -343,17 +343,17 @@
     }).catch(function () { /* the words stand on their own */ });
   }
 
-  // ---- Strands: each state's three votes and its position ----
+  // ---- Strands: each state's votes and its position ----
   function strands(fig) {
     var wrap = fig.querySelector(".viz-stage"), tip = makeTip(wrap), NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "viz-strands"); svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", "Each state's vote in " + YEARS.join(", ") + " and its position, as one thread per state. The table below has every value.");
     var scroller = document.createElement("div"); scroller.className = "viz-scroll"; scroller.appendChild(svg); wrap.insertBefore(scroller, wrap.firstChild); fig.classList.add("viz-live");
-    var W = 1200, H = 860, TOP = 46, GAP = 12, BW = 16, X = [150, 420, 690, 960];
+    var W = 1200, H = 860, TOP = 46, GAP = 12, BW = 16, X = YEARS.concat("").map(function (_, i) { return 150 + 810 * i / NV; });
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var AX = [YEARS[0] + " vote", YEARS[1] + " vote", YEARS[2] + " vote", "Position"], cats = [VORDER, VORDER, VORDER, ROWS_ALL];
+    var AX = YEARS.map(function (y) { return y + " vote"; }).concat("Position"), cats = YEARS.map(function () { return VORDER; }).concat([ROWS_ALL]);
     var HUE = {"LBI-BAN": "var(--pos-lbiban)", "LBI-OPEN": "var(--pos-lbiopen)", "REG-SOFT": "var(--pos-regsoft)", "CCW-ONLY": "var(--pos-ccwonly)", "OPPOSE": "var(--pos-oppose)", "AMBIG": "var(--ink-soft)", "NONE": "var(--pos-none)"};
-    function keyOf(d, a) { return a < 3 ? d.v[a] : d.p; }
+    function keyOf(d, a) { return a < NV ? d.v[a] : d.p; }
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
     var gS = el("g", {"class": "strands"}, svg), gB = el("g", {}, svg), onlyMovers = false, onlyRev = false, focus = null;
     var caption = fig.querySelector(".viz-caption");
@@ -361,18 +361,18 @@
       gS.innerHTML = ""; gB.innerHTML = ""; tip.hide();
       var set = DATA.filter(function (d) { return (!onlyMovers || mover(d)) && (!onlyRev || d.p); });
       var unit = (H - TOP - 20 - GAP * 9) / set.length;
-      var blocks = cats.map(function (cs, a) { var y = TOP, out = {}; cs.forEach(function (c) { if (a === 3 && c === "NONE") y += GAP * 2; var m = set.filter(function (d) { return keyOf(d, a) === c; }).length; out[c] = {y0: y, n: m}; if (m) y += m * unit + GAP; }); return out; });
+      var blocks = cats.map(function (cs, a) { var y = TOP, out = {}; cs.forEach(function (c) { if (a === NV && c === "NONE") y += GAP * 2; var m = set.filter(function (d) { return keyOf(d, a) === c; }).length; out[c] = {y0: y, n: m}; if (m) y += m * unit + GAP; }); return out; });
       var slot = cats.map(function () { return new Map(); });
       cats.forEach(function (cs, a) { cs.forEach(function (c) {
         set.filter(function (d) { return keyOf(d, a) === c; }).sort(function (p, q) {
-          var order = [a - 1, a + 1, a - 2, a + 2, 3];
-          for (var i = 0; i < order.length; i++) { var b = order[i]; if (b < 0 || b > 3 || b === a) continue; var d1 = cats[b].indexOf(keyOf(p, b)) - cats[b].indexOf(keyOf(q, b)); if (d1) return d1; }
+          var order = [a - 1, a + 1, a - 2, a + 2, NV];
+          for (var i = 0; i < order.length; i++) { var b = order[i]; if (b < 0 || b > NV || b === a) continue; var d1 = cats[b].indexOf(keyOf(p, b)) - cats[b].indexOf(keyOf(q, b)); if (d1) return d1; }
           return p.n.localeCompare(q.n);
         }).forEach(function (d, i) { slot[a].set(d, blocks[a][c].y0 + (i + .5) * unit); });
       }); });
       set.forEach(function (d) {
-        var ys = [0, 1, 2, 3].map(function (a) { return slot[a].get(d); }), p = "M" + (X[0] + BW / 2) + "," + ys[0];
-        for (var a = 1; a < 4; a++) { var x0 = X[a - 1] + BW / 2, x1 = X[a] - BW / 2, mx = (x0 + x1) / 2; p += " L" + x0 + "," + ys[a - 1] + " C" + mx + "," + ys[a - 1] + " " + mx + "," + ys[a] + " " + x1 + "," + ys[a] + " L" + (x1 + BW) + "," + ys[a]; }
+        var ys = cats.map(function (_, a) { return slot[a].get(d); }), p = "M" + (X[0] + BW / 2) + "," + ys[0];
+        for (var a = 1; a <= NV; a++) { var x0 = X[a - 1] + BW / 2, x1 = X[a] - BW / 2, mx = (x0 + x1) / 2; p += " L" + x0 + "," + ys[a - 1] + " C" + mx + "," + ys[a - 1] + " " + mx + "," + ys[a] + " " + x1 + "," + ys[a] + " L" + (x1 + BW) + "," + ys[a]; }
         var path = el("path", {d: p, "class": "strand"}, gS); path._d = d;
         path.style.stroke = d.p ? HUE[d.p] : "var(--strand)"; if (d.p === "AMBIG") path.style.strokeDasharray = "4 3";
         path.style.strokeWidth = d.p ? Math.max(1.2, Math.min(2.4, unit * .8)) : Math.max(.8, Math.min(1.4, unit * .55));
@@ -381,13 +381,13 @@
         el("text", {x: X[a], y: 22, "class": "axis-t"}, gB).textContent = AX[a];
         cs.forEach(function (c) { var b = blocks[a][c]; if (!b.n) return;
           var r = el("rect", {x: X[a] - BW / 2, y: b.y0, width: BW, height: Math.max(2, b.n * unit), "class": "block"}, gB);
-          if (a < 3) r.style.fill = "var(--ink-soft)"; else if (c) r.setAttribute("class", "block p-" + c); else r.style.fill = "var(--rule)"; r._a = a; r._c = c;
+          if (a < NV) r.style.fill = "var(--ink-soft)"; else if (c) r.setAttribute("class", "block p-" + c); else r.style.fill = "var(--rule)"; r._a = a; r._c = c;
           var left = a === 0, t = el("text", {x: left ? X[a] - BW / 2 - 8 : X[a] + BW / 2 + 8, y: b.y0 + Math.max(2, b.n * unit) / 2 + 4, "class": "blk-t", "text-anchor": left ? "end" : "start"}, gB);
-          t.innerHTML = "<tspan class=\"n\">" + b.n + "</tspan> " + esc(a < 3 ? VWORD[c] : PLAIN[c]);
-          if (a > 0 && a < 3 && b.n * unit < 12) t.setAttribute("opacity", "0");
+          t.innerHTML = "<tspan class=\"n\">" + b.n + "</tspan> " + esc(a < NV ? VWORD[c] : PLAIN[c]);
+          if (a > 0 && a < NV && b.n * unit < 12) t.setAttribute("opacity", "0");
         });
       });
-      var v = {n: set.length, straight: set.filter(function (d) { return d.v === "YYY"; }).length, movers: NMOVERS};
+      var v = {n: set.length, straight: set.filter(function (d) { return /^Y+$/.test(d.v); }).length, movers: NMOVERS};
       caption.textContent = fill(onlyMovers ? CAP.strands_movers : CAP.strands, v);
       applyFocus();
     }
@@ -425,7 +425,7 @@
     var g0 = el("g", {}, svg), gL = el("g", {}, svg);
     var hero = el("text", {x: CXa, y: CYa - 26, "class": "hero-n"}, svg), heroL = el("text", {x: CXa, y: CYa + 2, "class": "hero-l"}, svg);
     var marks = DATA.map(function (d) { var g = el("g", {"class": "seat"}, g0); var c = el("circle", {r: 10.5}, g); var t = el("text", {}, g); t.textContent = d.a; g._d = d; g._c = c; g._t = t; return g; });
-    var year = 2, colour = "vote", ord = {Y: 0, A: 1, N: 2, X: 3};
+    var year = LASTV, colour = "vote", ord = {Y: 0, A: 1, N: 2, X: 3};
     function pord(k) { return k ? ROWS_ALL.indexOf(k) : 99; }
     function style(g) {
       var d = g._d, c = g._c, t = g._t; c.removeAttribute("style"); t.removeAttribute("style");

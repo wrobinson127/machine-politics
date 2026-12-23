@@ -6,23 +6,22 @@
 # {braced} words are counts the build computes from the vote data and the
 # approved readings at build time. They are never typed by hand:
 #   lbiban      states whose current reading is "Wants a treaty with bans"
-#   straight    states that voted Yes on all three resolutions
-#   moved2025   states whose 2025 vote differs from their 2024 vote (neither
-#               year a non-vote), the same count the assembly caption uses
+#   straight    states that voted Yes on every resolution
 #   year, yes, no, abstain   one resolution's year and official tally
-#   yes2025     Yes votes on the 2025 resolution
+#   yeslast     Yes votes on the latest resolution
 #   none        reviewed states with no stated position found
 #   reviewed    the date of the last full review of the readings
-# Approved by the analyst of record, 2026-12-12.
+# Approved by the analyst of record, 2026-12-12. The 2026 vote was added on
+# 2026-12-23.
 approved: true
 hero_label: states want a treaty with bans
-strands_heading: "{straight} states voted Yes in 2023, 2024 and 2025. {moved2025} changed their vote in 2025."
+strands_heading: "{straight} states voted Yes in 2023, 2024, 2025 and 2026."
 resolution_heading: "{year}: {yes} Yes, {no} No, {abstain} abstained"
 # Replaces the Strands caption once the heading carries the count.
 strands_caption: One line per state, from its 2023 vote to its position.
-matrix_caption: "{yes2025} states voted Yes in 2025. For {none} reviewed states, no stated position was found."
-source_votes: "Votes: UN General Assembly voting dataset, United Nations."
-source_votes_positions: "Votes: UN General Assembly voting dataset, United Nations. Positions: this site's readings, last reviewed {reviewed}."
+matrix_caption: "{yeslast} states voted Yes in 2026. For {none} reviewed states, no stated position was found."
+source_votes: "Votes: UN General Assembly voting dataset and, for 2026, the UN Digital Library record of the vote, United Nations."
+source_votes_positions: "Votes: UN General Assembly voting dataset and, for 2026, the UN Digital Library record of the vote, United Nations. Positions: this site's readings, last reviewed {reviewed}."
 # Short column heads for the instruments grid. Until approved the grid heads
 # show numbers that match the key under the grid (the full names).
 instrument_labels:

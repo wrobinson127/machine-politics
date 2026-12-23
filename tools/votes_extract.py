@@ -5,12 +5,18 @@ committed) -> committed extract with provenance header
 (data/source/ga_voting_extract.csv.gz) -> derived per-state trajectories
 (data/derived/votes.json.gz), keyed by ISO 3166-1 alpha-3.
 
+A resolution newer than the dataset (config.PAGE_RESOLUTIONS) comes from a
+committed list read on its UN record page. It never enters the dataset
+extract; it joins at the derived step, under the same checks. --from-extract
+rebuilds the derived file from the committed files alone.
+
 The extractor refuses to write anything if the source rows fail the
 reconciliation checks recorded in Phase 0: exactly 193 rows per resolution,
 vote counts matching both the expected plenary tallies and the totals
 embedded in the dataset itself.
 """
 
+import argparse
 import csv
 import gzip
 import io
@@ -22,7 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from config import config
 
-TARGET_RESOLUTIONS = {f"A/RES/{key}": key for key in config.LAWS_RESOLUTIONS}
+DATASET_KEYS = [k for k in config.LAWS_RESOLUTIONS if k not in config.PAGE_RESOLUTIONS]
+TARGET_RESOLUTIONS = {f"A/RES/{key}": key for key in DATASET_KEYS}
 
 EXTRACT_COLUMNS = [
     "undl_id", "ms_code", "ms_name", "ms_vote", "date", "session",
@@ -58,14 +65,49 @@ def find_source_csv():
     return candidates[-1]
 
 
+def read_page_rows(key):
+    """One resolution's rows from the list read on its UN record page. The
+    page prints no letter beside a state that did not vote."""
+    spec = config.PAGE_RESOLUTIONS[key]
+    yes, no, abstain = config.LAWS_RESOLUTIONS[key]["tally"]
+    with open(spec["file"], encoding="utf-8", newline="") as f:
+        listed = list(csv.DictReader(ln for ln in f if not ln.startswith("#")))
+    rows = [{
+        "undl_id": spec["record_id"], "ms_code": r["ms_code"], "ms_name": r["ms_name"],
+        "ms_vote": r["printed_vote"] or "X", "date": spec["date"],
+        "session": spec["session"], "resolution": f"A/RES/{key}",
+        "draft": spec["draft"], "meeting": spec["meeting"], "title": spec["title"],
+        "total_yes": yes, "total_no": no, "total_abstentions": abstain,
+        "total_non_voting": spec["non_voting"], "total_ms": 193,
+        "undl_link": spec["record_url"],
+    } for r in listed]
+    absent = sum(1 for r in rows if r["ms_vote"] == "X")
+    if absent != spec["non_voting"]:
+        raise ExtractionError(
+            f"{key}: {absent} states without a vote, the page prints {spec['non_voting']}")
+    return rows
+
+
+def with_page_rows(rows_by_res):
+    return {**rows_by_res, **{k: read_page_rows(k) for k in config.PAGE_RESOLUTIONS}}
+
+
+def rows_from_extract(path):
+    """Every resolution's rows from the committed files alone."""
+    rows_by_res = {key: [] for key in DATASET_KEYS}
+    for row in read_extract(path):
+        rows_by_res[TARGET_RESOLUTIONS[row["resolution"]]].append(row)
+    return with_page_rows(rows_by_res)
+
+
 def read_laws_rows(source_csv):
-    rows_by_res = {key: [] for key in config.LAWS_RESOLUTIONS}
+    rows_by_res = {key: [] for key in DATASET_KEYS}
     with open(source_csv, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             key = TARGET_RESOLUTIONS.get(row["resolution"])
             if key is not None:
                 rows_by_res[key].append(row)
-    return rows_by_res
+    return with_page_rows(rows_by_res)
 
 
 def reconcile(rows_by_res):
@@ -112,7 +154,7 @@ def write_extract(rows_by_res, out_path):
     )
     writer = csv.DictWriter(buf, fieldnames=EXTRACT_COLUMNS, extrasaction="ignore")
     writer.writeheader()
-    for key in config.LAWS_RESOLUTIONS:
+    for key in DATASET_KEYS:
         for row in sorted(rows_by_res[key], key=lambda r: r["ms_code"]):
             writer.writerow(row)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -143,12 +185,15 @@ def build_derived(rows_by_res):
             },
             "undl_link": first["undl_link"],
         }
+        if key in config.PAGE_RESOLUTIONS:
+            resolutions[key]["read_on_page"] = config.PAGE_RESOLUTIONS[key]["read_on"]
         for row in rows_by_res[key]:
             state = states.setdefault(
                 row["ms_code"], {"un_name": row["ms_name"], "votes": {}}
             )
             state["votes"][key] = row["ms_vote"]
-            state["un_name"] = row["ms_name"]  # most recent name wins
+            if key not in config.PAGE_RESOLUTIONS:
+                state["un_name"] = row["ms_name"]  # the dataset's most recent name
     return {
         "updated_through": config.UPDATED_THROUGH,
         "source": {
@@ -195,20 +240,26 @@ def write_derived(derived, out_path):
 
 
 def main():
-    source = find_source_csv()
-    print(f"source: {source}")
-    rows_by_res = read_laws_rows(source)
-    reconcile(rows_by_res)
-    write_extract(rows_by_res, config.VOTES_EXTRACT_CSV)
-    print(f"wrote {config.VOTES_EXTRACT_CSV}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-extract", action="store_true",
+                        help="rebuild votes.json.gz from the committed files; no dataset needed")
+    args = parser.parse_args()
+    if args.from_extract:
+        rows_by_res = rows_from_extract(config.VOTES_EXTRACT_CSV)
+        reconcile(rows_by_res)
+    else:
+        source = find_source_csv()
+        print(f"source: {source}")
+        rows_by_res = read_laws_rows(source)
+        reconcile(rows_by_res)
+        write_extract(rows_by_res, config.VOTES_EXTRACT_CSV)
+        print(f"wrote {config.VOTES_EXTRACT_CSV}")
     derived = build_derived(rows_by_res)
     check_derived(derived)
     write_derived(derived, config.VOTES_DERIVED_JSON)
     print(f"wrote {config.VOTES_DERIVED_JSON}")
     # round-trip: the committed extract alone must regenerate identical JSON
-    rt_rows = {key: [] for key in config.LAWS_RESOLUTIONS}
-    for row in read_extract(config.VOTES_EXTRACT_CSV):
-        rt_rows[TARGET_RESOLUTIONS[row["resolution"]]].append(row)
+    rt_rows = rows_from_extract(config.VOTES_EXTRACT_CSV)
     reconcile(rt_rows)
     if build_derived(rt_rows) != derived:
         raise ExtractionError("extract round-trip does not reproduce derived JSON")
