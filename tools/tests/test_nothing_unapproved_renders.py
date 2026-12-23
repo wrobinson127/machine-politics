@@ -22,6 +22,7 @@ from tools import build_site as bs
 
 MARK = "ZZUNAPPROVED"
 GATED_WHOLE = ("rubric.yaml", "viz.yaml", "findings.yaml", "landing.yaml", "conference.yaml")
+PENDING_SAMPLE = Path(__file__).parent / "fixtures" / "votes_pending_sample.yaml"
 OUT_OF_SCOPE = {"sources.yaml", "corpus.yaml"}
 
 
@@ -49,7 +50,8 @@ def _build(work, out, monkeypatch):
 
 def test_every_content_file_is_accounted_for():
     known = set(GATED_WHOLE) | OUT_OF_SCOPE | {
-        "endorsements.yaml", "sponsorships.yaml", "votes_pending.yaml"}
+        "endorsements.yaml", "sponsorships.yaml", "votes_pending.yaml",
+        "resolution_notes.yaml"}
     assert {p.name for p in config.CONTENT_DIR.glob("*.yaml")} == known, (
         "a content file was added or removed: give it a sentinel below")
 
@@ -85,7 +87,10 @@ def test_unapproved_entries_never_render(tmp_path, monkeypatch, flag):
     _edit(work, "sponsorships.yaml", lambda d: d["records"].append(
         mark({**d["records"][0], "instrument_id": f"{MARK}-s"}, "name", "note")))
     _edit(work, "votes_pending.yaml", lambda d: d.update(
-        pending=[mark(p, "title", "symbol") for p in d["pending"]]))
+        pending=[mark(p, "title", "symbol") for p in yaml.safe_load(
+            PENDING_SAMPLE.read_text(encoding="utf-8"))["pending"]]))
+    _edit(work, "resolution_notes.yaml", lambda d: d.update(
+        notes=[mark(n, "text_url", "transcript_url") for n in d["notes"]]))
     _edit(work, "conference.yaml", lambda d: d["events"].append(
         mark({**d["events"][0], "id": "zz"}, "title", "text")))
     assert _build(work, tmp_path / "out", monkeypatch) == {}

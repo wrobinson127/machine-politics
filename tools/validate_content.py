@@ -503,7 +503,35 @@ def validate(content_dir=None):
     pending = content_dir / "votes_pending.yaml"
     if pending.exists():
         check_pending_votes(errors, pending, vote_states)
+    notes = content_dir / "resolution_notes.yaml"
+    if notes.exists():
+        check_resolution_notes(errors, notes)
     return errors
+
+
+def _check_paragraph_shown(errors, where, p):
+    para = p.get("paragraph_shown")
+    if para:
+        if para.get("key") not in (p.get("paragraph_votes") or {}):
+            errors.add(where, "paragraph_shown needs a recorded paragraph vote")
+        _check_prose(errors, where, " ".join(
+            [str(para.get("lead")), f'"{para.get("quote")}"', str(para.get("scope"))]))
+
+
+def check_resolution_notes(errors, path):
+    """Extra facts the votes page shows for a resolution in the vote data."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    for i, p in enumerate(data.get("notes") or []):
+        where = f"resolution_notes.yaml[{i}]"
+        if not _check_entry_dict(errors, where, p):
+            continue
+        _check_approved(errors, where, p)
+        if p.get("key") not in config.LAWS_RESOLUTIONS:
+            errors.add(where, f"{p.get('key')!r} is not a resolution in the vote data")
+        for key in ("text_url", "transcript_url"):
+            _check_url(errors, where, p.get(key))
+        _check_paragraph_shown(errors, where, p)
+    scan_prohibited_claims(errors, "resolution_notes.yaml", data)
 
 
 def check_pending_votes(errors, path, vote_states):
@@ -536,12 +564,7 @@ def check_pending_votes(errors, path, vote_states):
                 errors.add(where, f"{m!r} not a UN member state in the vote data")
         if p.get("approved") is True and p.get("named_votes_read") != "page":
             errors.add(where, "names must be read on the press release page before approval")
-        para = p.get("paragraph_shown")
-        if para:
-            if para.get("key") not in (p.get("paragraph_votes") or {}):
-                errors.add(where, "paragraph_shown needs a recorded paragraph vote")
-            _check_prose(errors, where, " ".join(
-                [str(para.get("lead")), f'"{para.get("quote")}"', str(para.get("scope"))]))
+        _check_paragraph_shown(errors, where, p)
     scan_prohibited_claims(errors, "votes_pending.yaml", data)
 
 
@@ -731,7 +754,7 @@ def check_eras(errors, eras_dir, vote_states):
 VIZ_CAPTION_KEYS = ("globe", "map", "vote", "movers", "position", "matrix", "strands",
                     "strands_movers", "assembly", "assembly_moved", "assembly_position")
 VIZ_TOKENS = {"reviewed", "year", "res", "Y", "N", "A", "X", "movers", "stated", "none",
-              "nr", "vote2025", "n", "straight", "moved"}
+              "nr", "votelast", "n", "straight", "moved"}
 
 
 def check_viz(errors, path):
@@ -758,9 +781,9 @@ def check_viz(errors, path):
 
 FINDINGS_TOKENS = {
     "hero_label": set(),
-    "strands_heading": {"straight", "moved2025"},
+    "strands_heading": {"straight"},
     "resolution_heading": {"year", "yes", "no", "abstain"},
-    "matrix_caption": {"yes2025", "none"},
+    "matrix_caption": {"yeslast", "none"},
     "strands_caption": set(),
     "source_votes": set(),
     "source_votes_positions": {"reviewed"},

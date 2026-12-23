@@ -7,7 +7,7 @@
 # counts, the year, the resolution symbol. They are never typed by hand.
 approved: true
 world_heading: The world
-strands_heading: Paths to the 2025 vote
+strands_heading: Paths to the 2026 vote
 strands_intro: ""
 states_heading: Every state
 assembly_intro: ""
@@ -26,18 +26,19 @@ captions:
     One dot per state, grouped by the position this site has read. The order
     is a list, not a ranking.
   matrix: >
-    Each state sits where its position (down) meets its {vote2025} vote
+    Each state sits where its position (down) meets its {votelast} vote
     (across).
   strands: >
     One line per state, from its 2023 vote to its position. {straight} voted
-    Yes in 2023, 2024 and 2025.
+    Yes in 2023, 2024, 2025 and 2026.
   strands_movers: >
-    The {n} states that changed a recorded vote between 2023 and 2025.
+    The {n} states that changed a recorded vote between 2023 and 2026.
   assembly: >
     One seat per member state, filled from the left: Yes, abstain, No, then
     states that did not vote.
   assembly_moved: >
-    {moved} states changed their vote from the year before.
+    States that voted in both years and changed their vote from the year
+    before: {moved}.
   assembly_position: >
     The same seats, colored by position. In every year, the Yes block holds
     every position this site has read except No new rules.

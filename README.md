@@ -10,12 +10,13 @@ Machine Politics is researched and written by [Walker Robinson](https://walker-r
 
 ![Machine Politics: where every country stands on lethal autonomous weapons](site/assets/og-card.png)
 
-Positions are trajectories, not snapshots. This repository builds a static site whose home page is a globe of the 193 member states, colored by position, that flattens into an equal-area world map; the same 193 states then lift off the map as dots to show how they voted and what they want. A second figure traces each state's 2023, 2024 and 2025 votes to its position, and the Votes page seats the General Assembly as a hemicycle. Every coding traces to a dated, linked primary source, quoted where an English text exists. The site takes no position on whether autonomous weapons should be banned or regulated. It records who says what.
+Positions are trajectories, not snapshots. This repository builds a static site whose home page is a globe of the 193 member states, colored by position, that flattens into an equal-area world map; the same 193 states then lift off the map as dots to show how they voted and what they want. A second figure traces each state's 2023, 2024, 2025 and 2026 votes to its position, and the Votes page seats the General Assembly as a hemicycle. Every coding traces to a dated, linked primary source, quoted where an English text exists. The site takes no position on whether autonomous weapons should be banned or regulated. It records who says what.
 
 ## How it fits together
 
 ```
 .scratch/source/          official UN voting dataset (manual download only, never committed)
+data/source/a_res_81_59_page.csv  the 2026 roll call, read on its UN record page
 tools/votes_extract.py    -> data/source/ga_voting_extract.csv.gz  (579 rows + provenance header)
                           -> data/derived/votes.json.gz            (per-state trajectories, ISO alpha-3)
 content/                  the claim-bearing layer: rubric, per-state codings, source registry, page prose
@@ -33,7 +34,7 @@ The analyst of record approves every coded position, shift event, doctrine claim
 - **Readable without color vision.** Six of the position hues collide under simulated color-vision deficiency, and a palette search proved no repalette fixes it, so every category carries a texture as well as a hue. The guarantee is a test, not a design note.
 - **Nothing silently absent.** Content-hashed asset URLs, pinned subresource-integrity hashes checked against the CDN, and a build that warns when a record would render nothing: each exists because an earlier version shipped with every gate green and a feature quietly missing.
 
-As of December 2026: all 193 member states' votes on the 2023, 2024 and 2025 resolutions, 192 states reviewed (109 with a stated position, 83 where none was found; Iceland is held pending its written statements), the national-policy record reviewed for all seven major powers on the coverage list, and a dated log for the Seventh Review Conference of the CCW (16 to 20 November 2026).
+As of December 2026: all 193 member states' votes on the 2023, 2024, 2025 and 2026 resolutions, 192 states reviewed (109 with a stated position, 83 where none was found; Iceland is held pending its written statements), the national-policy record reviewed for all seven major powers on the coverage list, and a dated log for the Seventh Review Conference of the CCW (16 to 20 November 2026).
 
 ## Commands
 
@@ -42,6 +43,7 @@ pip install -r requirements.txt
 python -m pytest tools/tests -q        # full test suite
 python tools/validate_content.py       # content schema + claim rules
 python tools/votes_extract.py          # rebuild extract + derived votes (needs the source CSV)
+python tools/votes_extract.py --from-extract   # rebuild derived votes from the committed files
 python tools/build_site.py             # build the deploy site into site/
 python tools/build_site.py --preview   # draft preview with DRAFT banner, .scratch/preview/, localhost only
 ```

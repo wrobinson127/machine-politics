@@ -105,12 +105,36 @@ VOTE_VALUES = {
     "X": "Non-voting",
 }
 
-# The three LAWS resolutions tracked in v1, with expected plenary tallies
+# The LAWS resolutions tracked, with expected plenary tallies
 # (yes, no, abstain) used as extraction sanity checks.
 LAWS_RESOLUTIONS = {
     "78/241": {"year": 2023, "tally": (152, 4, 11)},
     "79/62": {"year": 2024, "tally": (166, 3, 15)},
     "80/57": {"year": 2025, "tally": (164, 6, 7)},
+    "81/59": {"year": 2026, "tally": (168, 5, 9)},
+}
+
+_YEARS = [str(r["year"]) for r in LAWS_RESOLUTIONS.values()]
+VOTE_YEAR_LAST = _YEARS[-1]
+VOTE_YEARS_TEXT = ", ".join(_YEARS[:-1]) + " and " + _YEARS[-1]
+
+# Resolutions adopted after the dataset version this repo uses, whose roll
+# call was read on its UN Digital Library record page and saved by hand.
+# When a dataset version that covers one is downloaded, delete its entry here
+# and run the extractor.
+PAGE_RESOLUTIONS = {
+    "81/59": {
+        "file": DATA_SOURCE_DIR / "a_res_81_59_page.csv",
+        "record_id": "4134774",
+        "record_url": "https://digitallibrary.un.org/record/4134774",
+        "read_on": "2026-12-23",
+        "date": "2026-12-03",
+        "session": "81",
+        "draft": "A/C.1/81/L.37",
+        "meeting": "A/81/PV.46",
+        "title": "Lethal autonomous weapons systems : resolution / adopted by the General Assembly",
+        "non_voting": 11,
+    },
 }
 
 # ---------------------------------------------------------------------------

@@ -52,7 +52,7 @@ body{padding-bottom:110px}
 .fam-packed .pmark{position:relative;bottom:auto;transform:none;flex:none}
 .fam-packed .pmark.hot{transform:scale(1.15)}
 /* waffles */
-.waffles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:16px 0 0}
+.waffles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:16px 0 0}
 .waffle h4{margin:0 0 2px;font-size:12px}
 .waffle .res{font-size:10.5px;color:var(--mp-faint);margin-bottom:9px}
 .reslink{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--mp-rs)}

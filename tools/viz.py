@@ -134,7 +134,7 @@ def sphere_path():
 
 
 def payload(votes, content_states, preview, current_position, display_name, iso):
-    """Every member state with its three votes and its approved reading
+    """Every member state with its votes and its approved reading
     today. Unapproved readings never enter it (same filter as every page)."""
     labels = json.loads(NE_LABELS.read_text(encoding="utf-8"))["states"]
     shapes = _decode_topology()

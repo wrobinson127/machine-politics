@@ -217,6 +217,19 @@ def load_pending_votes(preview, manifest=None):
     return [p for p in entries if preview or is_approved(p)]
 
 
+def load_resolution_notes(preview, manifest=None):
+    """Facts beyond the roll call (content/resolution_notes.yaml), by key."""
+    path = config.CONTENT_DIR / "resolution_notes.yaml"
+    entries = (load_yaml(path) or {}).get("notes") or [] if path.exists() else []
+    if manifest is not None:
+        for p in entries:
+            manifest["entries"].append({
+                "state": None, "kind": f"resolution_note:{p['key']}",
+                "approved": is_approved(p),
+                "rendered": bool(preview or is_approved(p))})
+    return {p["key"]: p for p in entries if preview or is_approved(p)}
+
+
 def load_pages():
     pages = {}
     pages_dir = config.CONTENT_DIR / "pages"
@@ -781,8 +794,8 @@ VIZ_FALLBACK = {
         "vote": "{year}, resolution {res}: {Y} Yes, {N} No, {A} abstained, {X} did not vote.",
         "movers": "Highlighted: {movers} states that changed a recorded vote.",
         "position": "{stated} with a stated position, {none} reviewed with none found, {nr} not yet reviewed.",
-        "matrix": "Rows: position. Columns: {vote2025} vote.",
-        "strands": "{n} states. Left to right: the 2023, 2024 and 2025 votes, then position.",
+        "matrix": "Rows: position. Columns: {votelast} vote.",
+        "strands": f"{{n}} states. Left to right: the {config.VOTE_YEARS_TEXT} votes, then position.",
         "strands_movers": "{n} states that changed a recorded vote.",
         "assembly": "One seat per member state, ordered by vote.",
         "assembly_moved": "{moved} changed their vote from the year before.",
@@ -845,17 +858,12 @@ def finding_stats(votes, rows):
     and the rendered readings. Nothing here is typed by hand."""
     keys = list(config.LAWS_RESOLUTIONS)
     states = list(votes["states"].values())
-    last, prev = keys[-1], keys[-2]
+    last = keys[-1]
     return {
         "lbiban": sum(1 for r in rows if r["p"] == "LBI-BAN"),
         "none": sum(1 for r in rows if r["p"] == "NONE"),
         "straight": sum(1 for e in states if all(e["votes"][k] == "Y" for k in keys)),
-        # The assembly's "changed their vote" count: a non-vote either year
-        # is not a change of vote.
-        "moved2025": sum(1 for e in states
-                         if e["votes"][last] != e["votes"][prev]
-                         and "X" not in (e["votes"][last], e["votes"][prev])),
-        "yes2025": votes["resolutions"][last]["tally"]["yes"],
+        "yeslast": votes["resolutions"][last]["tally"]["yes"],
         "reviewed": config.POSITIONS_REVIEWED,
     }
 
@@ -972,7 +980,7 @@ def states_table_html(rows, coverage_line, copy, level="h2"):
         since = (f"reviewed {esc(r['s'])}" if r["p"] == "NONE"
                  else esc(r["s"]) if r["p"] else "")
         body.append(
-            f'<tr data-name="{esc(r["n"])}" data-v2025="{"YANX".index(r["v"][2])}" '
+            f'<tr data-name="{esc(r["n"])}" data-vlast="{"YANX".index(r["v"][-1])}" '
             f'data-pos="{order[r["p"]]:02d}">'
             f'<th scope="row"><a href="state/{r["i"]}.html">{esc(r["n"])}</a></th>'
             + "".join(_vote_cell(v) for v in r["v"])
@@ -995,8 +1003,8 @@ def states_table_html(rows, coverage_line, copy, level="h2"):
   <table class="states-table">
     <thead><tr>
       <th scope="col"><button type="button" data-sort="name">State</button></th>
-      <th scope="col">{head[0]}</th><th scope="col">{head[1]}</th>
-      <th scope="col"><button type="button" data-sort="v2025">{head[2]}</button></th>
+      {"".join(f'<th scope="col">{h}</th>' for h in head[:-1])}
+      <th scope="col"><button type="button" data-sort="vlast">{head[-1]}</button></th>
       <th scope="col"><button type="button" data-sort="pos">Position</button></th>
       <th scope="col">As of</th>
     </tr></thead>
@@ -1009,8 +1017,10 @@ def states_table_html(rows, coverage_line, copy, level="h2"):
 
 
 def _res_label(key):
-    """A resolution button reads as its year and symbol: "2025 · 80/57"."""
-    return f"{load_votes()['resolutions'][key]['date'][:4]} · {key}"
+    """A resolution button reads as its year and symbol, "2025 · 80/57"; on a
+    phone the symbol sits under the year so every year fits."""
+    year = load_votes()["resolutions"][key]["date"][:4]
+    return f'{year}<span class="yr-dot"> · </span><span class="yr-res">{esc(key)}</span>'
 
 
 def world_figure_html(rows, copy):
@@ -1032,7 +1042,7 @@ def world_figure_html(rows, copy):
   </div>
   <div class="viz-controls viz-yearbar" hidden>
     <div class="seg" role="group" aria-label="Resolution">
-      {"".join(f'<button type="button" data-year="{i}" aria-pressed="{str(i == 2).lower()}">{esc(_res_label(k))}</button>' for i, k in enumerate(years))}
+      {"".join(f'<button type="button" data-year="{i}" aria-pressed="{str(i == len(keys) - 1).lower()}">{_res_label(k)}</button>' for i, k in enumerate(years))}
     </div>
     <label><input class="viz-movers" type="checkbox"> Only the states that changed a vote</label>
   </div>
@@ -1093,7 +1103,7 @@ def index_page(votes, content_states, preview, manifest=None):
     hero_num = (f'<p class="hero-num"><span class="hero-num-n">{stats["lbiban"]}</span> '
                 f'{esc(findings["hero_label"])}</p>' if findings else "")
     n_reviewed = sum(1 for r in rows if r["p"])
-    coverage_line = (f"Votes through 2025 cover all {len(rows)} member states. "
+    coverage_line = (f"Votes through {config.VOTE_YEAR_LAST} cover all {len(rows)} member states. "
                      f"Positions have been reviewed for {n_reviewed} states so far.")
     conf_link = ('<br><a href="conference.html">The 2026 Review Conference</a>'
                  if _conference_live else "")
@@ -1124,7 +1134,7 @@ def states_page(votes, content_states, preview):
     copy = load_viz_copy(preview)
     rows, data_tag = viz_payload(votes, content_states, preview, copy)
     n_reviewed = sum(1 for r in rows if r["p"])
-    coverage_line = (f"Votes through 2025 cover all {len(rows)} member states. "
+    coverage_line = (f"Votes through {config.VOTE_YEAR_LAST} cover all {len(rows)} member states. "
                      f"Positions have been reviewed for {n_reviewed} states so far.")
     body = f"""
 {states_table_html(rows, coverage_line, copy, level="h1")}
@@ -1133,7 +1143,7 @@ def states_page(votes, content_states, preview):
     return page(
         copy["states_heading"], body, current="", preview=preview,
         extra_scripts=f'<script defer src="{asset("", "js/viz.js")}"></script>',
-        description="Every UN member state: its votes on the 2023, 2024 and 2025 autonomous weapons resolutions and the position this site has read.",
+        description=f"Every UN member state: its votes on the {config.VOTE_YEARS_TEXT} autonomous weapons resolutions and the position this site has read.",
     )
 
 
@@ -1146,7 +1156,7 @@ def assembly_figure_html(copy):
 <figure class="viz" id="viz-assembly">
   <div class="viz-controls">
     <div class="seg" role="group" aria-label="Resolution">
-      {"".join(f'<button type="button" data-year="{i}" aria-pressed="{str(i == 2).lower()}">{esc(_res_label(k))}</button>' for i, k in enumerate(keys))}
+      {"".join(f'<button type="button" data-year="{i}" aria-pressed="{str(i == len(keys) - 1).lower()}">{_res_label(k)}</button>' for i, k in enumerate(keys))}
     </div>
     <div class="seg" role="group" aria-label="Color">
       <button type="button" data-colour="vote" aria-pressed="true">Color by vote</button>
@@ -1165,6 +1175,19 @@ def assembly_figure_html(copy):
 # Votes page
 # ---------------------------------------------------------------------------
 
+def paragraph_html(p, transcript_url):
+    """The one paragraph vote worth showing beside the vote on the whole."""
+    para = p.get("paragraph_shown")
+    if not para:
+        return ""
+    yes, no, abstain = p["paragraph_votes"][para["key"]]
+    return (
+        f'<p>{esc(para["lead"])} “{esc(para["quote"])}”. {esc(para["scope"])} '
+        f'On that paragraph alone, {yes} states voted in favor, {no} against and {abstain} abstained. '
+        f'Those three numbers come from the <a href="{esc(transcript_url)}">UN\'s automatic '
+        'transcript</a> of the meeting, which is not an official record.</p>')
+
+
 def pending_vote_section(p, votes, content_states, findings, preview):
     """One adopted resolution without its roll call: what the UN press release
     names, and what is not known, said as not known."""
@@ -1182,15 +1205,6 @@ def pending_vote_section(p, votes, content_states, findings, preview):
             ("No", t["no"], _named_links(p["named_votes"]["N"], votes, content_states)),
             ("Abstain", t["abstain"], _named_links(p["named_votes"]["A"], votes, content_states)),
             ("Not in the count", outside, "This site does not have these names yet")))
-    para = p.get("paragraph_shown")
-    para_html = ""
-    if para:
-        yes, no, abstain = p["paragraph_votes"][para["key"]]
-        para_html = (
-            f'<p>{esc(para["lead"])} “{esc(para["quote"])}”. {esc(para["scope"])} '
-            f'On that paragraph alone, {yes} states voted in favor, {no} against and {abstain} abstained. '
-            f'Those three numbers come from the <a href="{esc(p["tally_source"])}">UN\'s automatic '
-            'transcript</a> of the meeting, which is not an official record.</p>')
     return f"""
 <section class="signal" id="{esc(dossier_render.pending_anchor(p))}">
   <h2>{esc(title)}{chip}</h2>
@@ -1202,13 +1216,14 @@ def pending_vote_section(p, votes, content_states, findings, preview):
   <table class="vote-table">
 {rows}
   </table>
-  {para_html}
+  {paragraph_html(p, p["tally_source"])}
 </section>
 """
 
 
 def votes_page(votes, content_states, preview, manifest=None):
     pending = load_pending_votes(preview, manifest)
+    notes = load_resolution_notes(preview, manifest)
     copy = load_viz_copy(preview)
     rows, _ = viz_payload(votes, content_states, preview, copy)
     findings = load_findings(preview)
@@ -1231,6 +1246,11 @@ def votes_page(votes, content_states, preview, manifest=None):
                        f'<p class="res-symbol">{esc(res["symbol"])}</p>')
         else:
             heading = f'<h2>{esc(res["symbol"])}</h2>'
+        note = notes.get(key)
+        read_on = (f', read on {dossier_render.long_date(res["read_on_page"])}'
+                   if res.get("read_on_page") else "")
+        text_link = (f' · <a href="{esc(note["text_url"])}">Resolution text</a>'
+                     if note else "")
         # With the finding title carrying the tally, the citation keeps only
         # the date and the record link, so the counts are not said twice.
         counts = ("" if findings else
@@ -1253,30 +1273,33 @@ def votes_page(votes, content_states, preview, manifest=None):
                 f"<tr><th scope=\"row\">{label} ({len(groups[vote])})</th><td>{names}</td></tr>"
             )
         sections.append(f"""
-<section class="signal">
-  {heading}
+<section class="signal" id="{esc(dossier_render.resolution_anchor(key))}">
+  {heading}{draft_chip(preview, note) if note else ""}
   <p>{esc(res["title"])}</p>
   <p class="citation">Adopted {esc(res["date"])}{counts} ·
-  <a href="{esc(res["undl_link"])}">UN Digital Library record</a></p>
+  <a href="{esc(res["undl_link"])}">UN Digital Library record</a>{read_on}{text_link}</p>
   {tally_bar}
   <table class="vote-table">
 {chr(10).join(rows)}
   </table>
+  {paragraph_html(note, note["transcript_url"]) if note else ""}
 </section>
 """)
     later = "".join(
-        f'<p>The General Assembly adopted a fourth resolution, {esc(p["symbol"])}, on '
+        f'<p>The General Assembly adopted a later resolution, {esc(p["symbol"])}, on '
         f'{dossier_render.long_date(p["adopted"])}. This site does not have every '
-        "state's vote on it yet, so the chart below stops at 2025. "
+        f"state's vote on it yet, so the chart below stops at {config.VOTE_YEAR_LAST}. "
         f'<a href="#{esc(dossier_render.pending_anchor(p))}">The count and the votes '
         'known so far</a> are at the end of this page.</p>\n' for p in pending)
     sections += [pending_vote_section(p, votes, content_states, findings, preview)
                  for p in pending]
     body = f"""
 <h1>Recorded votes</h1>
-<p>Three UN General Assembly resolutions on lethal autonomous weapons, 2023 to
-2025, with every member state's vote. Taken from the official UN voting
-dataset. The extraction and the checks are in the open repository.</p>
+<p>Four UN General Assembly resolutions on lethal autonomous weapons, 2023 to
+2026, with every member state's vote. The first three come from the official UN
+voting dataset. The version this site uses ends before the December 2026 vote,
+so those votes were read from the UN Digital Library's page for the resolution.
+The extraction and the checks are in the open repository.</p>
 {later}{assembly_figure_html(copy)}
 {chr(10).join(sections)}
 {data_tag}
@@ -1628,7 +1651,9 @@ DECLARATION_ID = "us-political-declaration"
 # Quadrant geometry (SVG viewBox units). Two unlabeled y rows, four x
 # columns; regions carry no names, colors, or icons (DESIGN v2 rule 9).
 QUAD_W, QUAD_H = 772, 340
-QUAD_COLS = (210.0, 375.0, 540.0, 705.0)
+# One column per possible count of Yes votes, none to all.
+QUAD_COLS = tuple(210.0 + 495.0 * i / len(config.LAWS_RESOLUTIONS)
+                  for i in range(len(config.LAWS_RESOLUTIONS) + 1))
 QUAD_ROW_ENDORSED = 108.0
 QUAD_ROW_NOT = 244.0
 QUAD_JITTER_X = 55.0
@@ -1864,7 +1889,7 @@ def _quadrant_svg(states, declaration, step_date):
     parts = [
         f'<svg id="quadrant-svg" class="quadrant-svg" viewBox="0 0 {QUAD_W} {QUAD_H}" '
         'role="img" aria-label="Scatter of all 193 member states: Yes votes on the '
-        '2023, 2024 and 2025 UNGA resolutions against Political Declaration endorsement. The '
+        f'{config.VOTE_YEARS_TEXT} UNGA resolutions against Political Declaration endorsement. The '
         'table below carries the same data.">'
     ]
     for row_y in (QUAD_ROW_ENDORSED, QUAD_ROW_NOT):
@@ -1886,10 +1911,12 @@ def _quadrant_svg(states, declaration, step_date):
         parts.append(
             f'<text x="{x}" y="308" text-anchor="middle" class="q-axis">{count}</text>'
         )
+    keys = list(config.LAWS_RESOLUTIONS)
+    res_names = ", ".join(keys[:-1]) + " and " + keys[-1]
     mid_x = (QUAD_COLS[0] + QUAD_COLS[-1]) / 2
     parts.append(
         f'<text x="{mid_x}" y="330" text-anchor="middle" class="q-axis">'
-        "Yes votes on UNGA resolutions 78/241, 79/62 and 80/57</text>"
+        f"Yes votes on UNGA resolutions {res_names}</text>"
     )
     for st in states:
         yes = len([d for d in st["yes"] if d <= step_date])
@@ -1953,8 +1980,8 @@ def quadrant_block(votes, content_states, declaration, instruments):
     return f"""
 <section class="signal" id="quadrant">
 <h2>The quadrant view</h2>
-<p>Each dot is a member state. Left to right: how many of the 2023,
-2024 and 2025 UN resolutions on autonomous weapons the state voted Yes on. Bottom to top:
+<p>Each dot is a member state. Left to right: how many of the
+{config.VOTE_YEARS_TEXT} UN resolutions on autonomous weapons the state voted Yes on. Bottom to top:
 whether the state signed the US Political Declaration on Responsible Military
 Use of AI and Autonomy. The two axes are the two documents. The four regions
 have no names on purpose.</p>
@@ -1966,7 +1993,7 @@ have no names on purpose.</p>
   <output id="quadrant-step" for="quadrant-time">{esc(last["date"])} · {esc(last["label"])}</output>
 </div>
 <p class="citation">Type a state's name to ring its dot and filter the table
-below. Drag the timeline to step through the three vote dates and the four
+below. Drag the timeline to step through the four vote dates and the four
 signing dates. Both need JavaScript. Without it, the chart shows all of them
 and the table lists every state.</p>
 <div class="quadrant-scroll">
@@ -1976,7 +2003,7 @@ and the table lists every state.</p>
 <details class="quadrant-details">
 <summary>The same data as a table</summary>
 <table class="vote-table quadrant-table" id="quadrant-table">
-<tr><th>State</th><th>Yes votes (of 3)</th><th>{esc(declaration["name"].split(" on ")[0])}</th></tr>
+<tr><th>State</th><th>Yes votes (of {len(config.LAWS_RESOLUTIONS)})</th><th>{esc(declaration["name"].split(" on ")[0])}</th></tr>
 {chr(10).join(table_rows)}
 </table>
 </details>

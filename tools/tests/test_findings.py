@@ -20,10 +20,10 @@ def test_stats_are_computed_from_the_data():
     votes, rows = _rows()
     s = bs.finding_stats(votes, rows)
     keys = list(config.LAWS_RESOLUTIONS)
-    assert s["yes2025"] == votes["resolutions"][keys[-1]]["tally"]["yes"]
+    assert s["yeslast"] == votes["resolutions"][keys[-1]]["tally"]["yes"]
     assert s["lbiban"] == sum(1 for r in rows if r["p"] == "LBI-BAN")
     assert s["none"] == sum(1 for r in rows if r["p"] == "NONE")
-    assert 0 < s["straight"] <= s["yes2025"]
+    assert 0 < s["straight"] <= s["yeslast"]
     assert s["reviewed"] == config.POSITIONS_REVIEWED
 
 
@@ -31,8 +31,8 @@ def test_numbers_are_placeholders_not_typed():
     copy = bs.load_yaml(config.CONTENT_DIR / "findings.yaml")
     for key in ("strands_heading", "resolution_heading", "matrix_caption"):
         text = re.sub(r"[{]\w+[}]", "", copy[key])
-        # The years of the three resolutions are names, not counts.
-        assert not re.search(r"\d", re.sub(r"\b202[345]\b", "", text)), key
+        # The years of the resolutions are names, not counts.
+        assert not re.search(r"\d", re.sub(r"\b202[3456]\b", "", text)), key
 
 
 def test_deploy_follows_the_gate():
@@ -47,11 +47,10 @@ def test_approved_findings_fill_from_stats():
     findings = bs.load_findings(preview=True)
     copy = bs.apply_findings(bs.load_viz_copy(False), findings, stats)
     assert str(stats["straight"]) in copy["strands_heading"]
-    assert str(stats["moved2025"]) in copy["strands_heading"]
-    # the finding is filled at build time; only the figure's own {vote2025}
+    # the finding is filled at build time; only the figure's own {votelast}
     # (filled by viz.js) may remain in the caption after it
-    assert str(stats["yes2025"]) in copy["captions"]["matrix"]
-    assert set(re.findall(r"[{](\w+)[}]", copy["captions"]["matrix"])) <= {"vote2025"}
+    assert str(stats["yeslast"]) in copy["captions"]["matrix"]
+    assert set(re.findall(r"[{](\w+)[}]", copy["captions"]["matrix"])) <= {"votelast"}
     assert f"last reviewed {config.POSITIONS_REVIEWED}" in copy["source_vp"]
 
 

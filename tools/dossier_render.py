@@ -190,8 +190,12 @@ def later_votes(iso3, name, pending, preview):
     return "".join(out)
 
 
+def resolution_anchor(key):
+    return "res-" + key.replace("/", "-")
+
+
 def pending_anchor(p):
-    return "res-" + p["key"].replace("/", "-")
+    return resolution_anchor(p["key"])
 
 
 def waffles(iso3, name, entry, votes):
@@ -547,8 +551,8 @@ def _vote_pattern(entry):
     seq = [entry["votes"][k] for k in config.LAWS_RESOLUTIONS]
     words = {"Y": "Yes", "N": "No", "A": "Abstain", "X": "did not vote"}
     if all(v == "Y" for v in seq):
-        return "Yes on the 2023, 2024 and 2025 UN votes on autonomous weapons."
-    return ", ".join(words[v] for v in seq) + " across the 2023, 2024 and 2025 resolutions."
+        return f"Yes on the {config.VOTE_YEARS_TEXT} UN votes on autonomous weapons."
+    return ", ".join(words[v] for v in seq) + f" across the {config.VOTE_YEARS_TEXT} resolutions."
 
 
 def state_body(iso3, name, un_name, entry, votes, cs, sources,
@@ -581,7 +585,7 @@ def state_body(iso3, name, un_name, entry, votes, cs, sources,
              signing(iso3, name, endorsements, sponsorships, preview),
              "Hover a column heading to light its signings &middot; click a seal to open the document"),
         band("When has it spoken?", "Every time it went on the record, dated."
-             + "".join(f" This site does not have its vote on the December 2026 resolution yet."
+             + "".join(f" This site does not have its vote on resolution {esc(p['symbol'])} yet."
                        for p in pending if _shows(p, preview) and not named_vote(p, iso3)),
              cadence(iso3, name, entry, votes, cs, endorsements, sponsorships, preview, pending),
              "Hover a mark for what it was &middot; a legend chip lights that type"),
@@ -692,7 +696,7 @@ body{padding-bottom:110px}
 .fam-packed .pmark{position:relative;bottom:auto;transform:none;flex:none}
 .fam-packed .pmark.hot{transform:scale(1.15)}
 /* waffles */
-.waffles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:16px 0 0}
+.waffles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:16px 0 0}
 .waffle h4{margin:0 0 2px;font-size:12px}
 .waffle .res{font-size:10.5px;color:var(--mp-faint);margin-bottom:9px}
 .reslink{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--mp-rs)}
@@ -927,7 +931,7 @@ def own_coding(iso3, name, cs, sources, preview, updated_through):
     if not codings and not shifts:
         return ('<div class="coverage"><p class="cv-b">This site has not yet reviewed this '
                 f"state's statements, as of {esc(updated_through)}. Its votes "
-                'through 2025 are complete.</p></div>')
+                f'through {config.VOTE_YEAR_LAST} are complete.</p></div>')
     parts = []
     ordered = sorted(codings, key=lambda c: iso(c.get("as_of")))
     for c in ordered:

@@ -1252,6 +1252,11 @@ footer.colophon p { margin: 0.3rem 0; }
   .seat, .strand { transition: none; }
 }
 
+@media (max-width: 600px) {
+  .seg .yr-dot { display: none; }
+  .seg .yr-res { display: block; font-size: .76rem; }
+}
+
 /* Strands and the assembly hold a legible size on phones and scroll sideways
    inside their own box; the page itself never scrolls horizontally. */
 @media (max-width: 700px) {
