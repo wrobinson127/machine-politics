@@ -78,11 +78,19 @@ sources:
     type: policy
     lang: en
     accessed: 2026-07-16
+  - id: us-nspm-11-2026
+    title: "National Security Presidential Memorandum/NSPM-11"
+    publisher: The White House
+    date: 2026-06-05
+    url: https://www.whitehouse.gov/presidential-actions/2026/06/national-security-presidential-memorandum-nspm-11/
+    type: policy
+    lang: en
+    accessed: 2026-12-23
   - id: us-political-declaration-2023
     title: "Political Declaration on Responsible Military Use of Artificial Intelligence and Autonomy"
     publisher: United States Department of State
     date: 2023-02-16
-    url: https://www.state.gov/bureau-of-arms-control-deterrence-and-stability/political-declaration-on-responsible-military-use-of-artificial-intelligence-and-autonomy
+    url: https://www.state.gov/political-declaration-on-responsible-military-use-of-artificial-intelligence-and-autonomy-2/
     # a diplomatic instrument the US authored: statement-class for coding
     # purposes; the endorsement LIST built on it is the endorsement signal
     type: statement

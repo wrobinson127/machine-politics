@@ -16,7 +16,7 @@
 # Approved by the analyst of record, 2026-12-12.
 approved: true
 hero_label: states want a treaty with bans
-strands_heading: "{straight} states voted Yes all three years. {moved2025} changed their vote in 2025."
+strands_heading: "{straight} states voted Yes in 2023, 2024 and 2025. {moved2025} changed their vote in 2025."
 resolution_heading: "{year}: {yes} Yes, {no} No, {abstain} abstained"
 # Replaces the Strands caption once the heading carries the count.
 strands_caption: One line per state, from its 2023 vote to its position.
@@ -32,6 +32,7 @@ instrument_labels:
   cosponsors-78-241-as-tabled: Co-sponsor, 78/241
   cosponsors-79-62-as-tabled: Co-sponsor, 79/62
   cosponsors-80-57-as-tabled: Co-sponsor, 80/57
+  cosponsors-81-59-as-tabled: Co-sponsor, 81/59
   gge-2025-wp7-draft-articles: Draft articles, WP.7
   gge-2025-wp8-joint-statement: GGE joint statement, WP.8
   joint-statement-gge-sept-2025: Joint statement, Sept 2025

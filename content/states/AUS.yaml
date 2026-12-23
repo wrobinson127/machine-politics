@@ -15,13 +15,10 @@ position_codings:
     as_of: 2023-03-13
     approved: true   # render-approved 2026-09-14
     scope_note: >
-      Coded from co-authorship of a substantive draft instrument, the same
-      rule the ban camp is coded under. Australia is a named author of CCW/GGE.1/2023/WP.4/Rev.1, CCW/GGE.1/2023/WP.4/Rev.2, CCW/GGE.1/2025/WP.7.
-      The rule reads the text, and this text declines to state an instrument
-      preference: searched on its face, it contains no occurrence of legally
-      binding, binding instrument, negotiation, or forum. That is a property
-      of the document, not a gap in this project's retrieval, so the rubric
-      yields AMBIG rather than a category picked out of the silence.
+      This reading rests on three draft-articles papers Australia wrote with
+      other states. This site counts co-writing a draft as a state's own
+      position. The papers name no preferred kind of agreement: the words
+      "legally binding", "negotiation" and "forum" do not appear in them.
     rationale: >
       Australia co-wrote a set of draft articles on autonomous weapons at
       the Geneva talks. The document is written like the start of a treaty,
@@ -32,8 +29,9 @@ position_codings:
       neither. Reading it as "keep it in Geneva" would mean guessing from
       where it was filed; reading it as "wants a treaty" would mean guessing
       from its format. Both are guesses about a silence, so this site marks
-      the position unclear and shows both. Australia's own statements would
-      settle it; this site has not yet reviewed them.
+      the position unclear and shows both. Australia's own statements,
+      read in December 2026, name the Geneva convention as the place for
+      this work but do not settle on one result.
     evidence:
       - source: ccw-gge1-2023-wp4rev1-draftarticles
         claim: Australia is a named author of CCW/GGE.1/2023/WP.4/Rev.1, and affirms it in the form a treaty takes, as numbered draft articles.

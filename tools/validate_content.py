@@ -500,7 +500,49 @@ def validate(content_dir=None):
     conference = content_dir / "conference.yaml"
     if conference.exists():
         check_conference(errors, conference, vote_states)
+    pending = content_dir / "votes_pending.yaml"
+    if pending.exists():
+        check_pending_votes(errors, pending, vote_states)
     return errors
+
+
+def check_pending_votes(errors, path, vote_states):
+    """Resolutions shown without their roll call. Only No votes and
+    abstentions may be named: a Yes or an absence cannot be known until the
+    roll call is read, so neither can be entered here."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    for i, p in enumerate(data.get("pending") or []):
+        where = f"votes_pending.yaml[{i}]"
+        if not _check_entry_dict(errors, where, p):
+            continue
+        _check_approved(errors, where, p)
+        missing = [f for f in ("key", "symbol", "title", "adopted", "text_url", "tally",
+                               "tally_source", "named_votes", "named_votes_source",
+                               "named_votes_symbol") if not p.get(f)]
+        if missing:
+            errors.add(where, f"needs {missing}")
+            continue
+        _check_date(errors, where, p["adopted"], "adopted")
+        for key in ("text_url", "tally_source", "named_votes_source"):
+            _check_url(errors, where, p[key])
+        named, tally = p["named_votes"], p["tally"]
+        if set(named) != {"N", "A"}:
+            errors.add(where, "named_votes holds N and A only")
+            continue
+        if len(named["N"]) != tally["no"] or len(named["A"]) != tally["abstain"]:
+            errors.add(where, "named votes do not match the count")
+        for m in named["N"] + named["A"]:
+            if vote_states is not None and m not in vote_states:
+                errors.add(where, f"{m!r} not a UN member state in the vote data")
+        if p.get("approved") is True and p.get("named_votes_read") != "page":
+            errors.add(where, "names must be read on the press release page before approval")
+        para = p.get("paragraph_shown")
+        if para:
+            if para.get("key") not in (p.get("paragraph_votes") or {}):
+                errors.add(where, "paragraph_shown needs a recorded paragraph vote")
+            _check_prose(errors, where, " ".join(
+                [str(para.get("lead")), f'"{para.get("quote")}"', str(para.get("scope"))]))
+    scan_prohibited_claims(errors, "votes_pending.yaml", data)
 
 
 CONFERENCE_EVENT_KINDS = ("background", "decision", "statement", "vote", "document")

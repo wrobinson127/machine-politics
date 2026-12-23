@@ -1,13 +1,15 @@
 # Resolutions that are adopted but whose full per-state roll call has not been
 # read, so they cannot go through tools/votes_extract.py (which needs all 193
-# rows). The site build does not read this file. It exists so a missing roll
-# call is never mistaken for a missing vote.
+# rows). The votes page and the state pages show an approved entry with its gap
+# stated; no figure and no vote count uses it. A state the press release does
+# not name has no vote on record here: it may have voted Yes or not voted.
 #
 # To finish: download a version of the UN General Assembly voting dataset that
 # covers 3 December 2026 (or later) by hand into .scratch/source/, add the key
 # to config.LAWS_RESOLUTIONS, run the extractor, and delete the entry here.
 pending:
   - key: 81/59
+    approved: false
     symbol: A/RES/81/59
     title: Lethal autonomous weapons systems
     adopted: 2026-12-03
@@ -19,28 +21,20 @@ pending:
     tally_note: >
       UN automatic transcript, not an official record. The press release
       GA/12813 gives the same three numbers.
-    # Names as printed in press release GA/12813. The release did not load in
-    # full for the tool that read it; the names came from the text of that page
-    # returned by web search, in several separate searches. Check them against
-    # the page or the roll call before anything here is published.
+    # Names as printed in press release GA/12813, read on the page in a browser
+    # on 22 December 2026, US Eastern time.
     named_votes:
       "N": [BLR, ISR, PRK, RUS, USA]
       A: [ARG, CHN, IRN, NIC, POL, SAU, SSD, TUR, UKR]
     named_votes_source: https://press.un.org/en/2026/ga12813.doc.htm
-    named_votes_read: search_copy   # change to "page" once a person has opened it
+    named_votes_symbol: GA/12813
+    named_votes_read: page
     roll_call: not_read
     roll_call_note: >
       Which 168 states voted Yes and which 11 did not vote is not recorded
       here. When checked on 22 December 2026 the verbatim record A/81/PV.46
       was not served by the UN document system, and the UN voting page
       igov.un.org refused automated reading.
-    # Copied from the face of the tabled draft (13 October 2026), 21 states.
-    # Not in sponsorships.yaml yet: state pages draw every record in that file,
-    # approved or not (tools/dossier_render.py, signing and cadence).
-    cosponsors_as_tabled:
-      url: https://documents.un.org/api/symbol/access?s=A/C.1/81/L.37&l=en
-      members: [ARM, AUT, BEL, BRA, COL, CRI, EGY, GTM, IRL, KAZ, LIE, MLT,
-                MEX, NZL, NGA, PHL, SMR, SLE, LKA, CHE, TTO]
     # Separate votes on paragraphs in the plenary, [yes, no, abstain], from the
     # same transcript. The other paragraphs were not voted on separately.
     paragraph_votes:
@@ -55,12 +49,22 @@ pending:
       OP1: [146, 0, 12]
       OP3: [137, 5, 15]
       OP4: [147, 5, 8]
+    # The one paragraph vote the votes page shows. The quote is from the
+    # adopted text, A/RES/81/59, operative paragraph 3.
+    paragraph_shown:
+      key: OP3
+      lead: Operative paragraph 3 calls on the parties to the Geneva weapons convention
+      quote: >-
+        to advance to negotiations on an instrument on lethal autonomous
+        weapons systems, building upon the set of elements of an instrument
+        and other possible measures
+      scope: The paragraph does not say whether the instrument should be legally binding.
     committee_vote:
       date: 2026-10-29
       meeting: First Committee, 81st session, 26th meeting
       tally: {"yes": 163, "no": 5, abstain: 9}
       source: https://transcripts.un.org/en/ga/c1/81/26
-      # From press release GA/DIS/3781, read the same way as named_votes_source.
+      # From press release GA/DIS/3781, read on the page the same day.
       named_votes:
         "N": [BLR, ISR, PRK, RUS, USA]
         A: [ARG, BDI, CHN, COG, IRN, NIC, POL, SAU, TUR]

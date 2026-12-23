@@ -453,15 +453,15 @@ events:
     kind: document
     title: More papers from the conference were posted after it closed
     text: >
-      UNODA kept posting papers from the conference until 21 December. Cuba
-      proposed "the negotiation and adoption of a legally binding instrument".
-      South Africa asked for a negotiating process on a legally binding
-      instrument. Bulgaria asked for an instrument, "preferably one with a
-      legally-binding character". Türkiye backed a mandate to negotiate "an
-      instrument without prejudging its nature or outcome". Australia said it
-      is "open to the negotiation of a Protocol, but also to practical
-      efforts". The United States called the convention "the appropriate
-      forum".
+      By 22 December UNODA had posted more papers, dated up to 21 December.
+      Cuba proposed "the negotiation and adoption of a legally binding
+      instrument". South Africa asked for negotiations on a legally binding
+      instrument, Bulgaria for an instrument, "preferably one with a
+      legally-binding character". Türkiye said a mandate to negotiate, "by
+      consensus, an instrument without prejudging its nature or outcome",
+      would offer common ground. Australia is "open to the negotiation of a
+      Protocol, but also to practical efforts". Australia and the United
+      States called the convention "the appropriate forum".
     links:
       - label: "Working paper submitted by Cuba, CCW/CONF.VII/WP.17, title"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.17_(EN).pdf"
@@ -476,5 +476,34 @@ events:
       - label: "Working paper submitted by the United States, CCW/CONF.VII/WP.32, para 5"
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.32.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
+        url: "https://meetings.unoda.org/meeting/79323/documents"
+    approved: false
+
+  # Drafted 2026-12-23. Read in full from the links given. WP.30, 33, 41 and 42
+  # carry no issue date on the face; WP.34 is dated 15 December 2026 and is in
+  # Spanish only. approved: false until the analyst flips it.
+  - id: revcon-papers-national-views
+    date: 2026-12-21
+    kind: document
+    title: Austria, the Netherlands, Spain and Sweden set out their views in papers
+    text: >
+      Four more papers give national views on what should come next. Austria
+      asked for "a focused process towards a legally binding instrument". The
+      Netherlands wants "a protocol on LAWS within the framework of the CCW"
+      and says it "should include legally binding text". Sweden asked for "an
+      ambitious negotiating mandate" for the expert group. Spain's paper, in
+      Spanish, says its goal is an instrument within the Geneva convention,
+      without deciding in advance what kind, and that it should include
+      prohibitions and regulations.
+    links:
+      - label: "Submission by Austria, CCW/CONF.VII/WP.30"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.30.pdf"
+      - label: "General statement of the Netherlands, CCW/CONF.VII/WP.42"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.42.pdf"
+      - label: "Working paper submitted by Spain, CCW/CONF.VII/WP.34, paras 13 and 14 (Spanish)"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.34_3.pdf"
+      - label: "Main Committee II statement by Sweden, CCW/CONF.VII/WP.33"
+        url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.33.pdf"
+      - label: "Conference document list, UNODA Meetings Place"
         url: "https://meetings.unoda.org/meeting/79323/documents"
     approved: false

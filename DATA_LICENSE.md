@@ -16,6 +16,8 @@ The files `data/source/ga_voting_extract.csv.gz`, `data/derived/votes.json.gz`, 
 
 © United Nations, 2026, https://digitallibrary.un.org, downloaded on 2026-07-16.
 
+The count and the named votes for resolution 81/59 in `content/votes_pending.yaml` are not from that download. They come from UN press releases GA/12813 and GA/DIS/3781 and the UN's automatic transcripts of the two meetings.
+
 Per the UN Digital Library terms of use, this material is made available for non-commercial use with attribution. The CC BY 4.0 grant in section 1 does NOT apply to these files. If you reuse the vote extracts, you take them under the UN's terms, not ours.
 
 ## 3. Basemap boundaries (public domain)
