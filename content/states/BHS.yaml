@@ -35,8 +35,9 @@ position_codings:
     approved: true    # ruled 2026-12-23 (Walker, positions sheet); render follows approval of the PR text
     scope_note: >
       This reading rests only on the UN's automatic transcript of the
-      meeting, which is not an official record. The written statement the UN
-      has posted for the Bahamas from October 2026 does not mention
+      meeting, which is not an official record. This site has not found a
+      written version. The UN has posted a separate statement by the Bahamas
+      on conventional weapons from that month, which does not mention
       autonomous weapons.
     rationale: >
       In October 2026 the Bahamas told the UN First Committee that it

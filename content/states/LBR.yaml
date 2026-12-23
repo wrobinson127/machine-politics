@@ -21,14 +21,16 @@ position_codings:
     approved: true    # ruled 2026-12-23 (Walker, positions sheet); render follows approval of the PR text
     scope_note: >
       This reading rests only on the UN's automatic transcript of the
-      meeting, which is not an official record. The written statement the UN
-      has posted for Liberia from October 2026 does not mention
+      meeting, which is not an official record. This site has not found a
+      written version. The UN has posted a separate statement by Liberia
+      on conventional weapons from that month, which does not mention
       autonomous weapons.
     rationale: >
-      In October 2026 Liberia told the UN First Committee that the laws of
-      war fully apply to autonomous weapons and that accountability cannot
-      be handed to machines. It said a legally binding instrument is the best
-      way to secure those principles. It did not say what the instrument
+      In October 2026 Liberia told the UN First Committee that it welcomed
+      an expert group's report affirming that the laws of war fully apply to
+      autonomous weapons and that accountability cannot be handed to
+      machines. It said a legally binding instrument is the best way to
+      secure those principles. It did not say what the instrument
       should ban, so on this site's scale it wants a treaty with the terms
       left open.
     evidence:
