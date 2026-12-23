@@ -10,9 +10,13 @@ The site went live on 14 September 2026, and its first fixes came on 19 October.
 
 ## Corrections
 
-### 23 December 2026: Notes nobody had approved
+### Fixed when this list went up: Two claims on the Methodology page
 
-The About page says a person approves everything before it goes live. Nine background notes on military policy, on the pages for France, the United Kingdom and the United States, had been online since launch without being marked as approved. They were taken down for that reason, not because a mistake was found in them, and the check that blocks unapproved text now covers notes like these. [The nine notes and the fix](https://github.com/wrobinson127/machine-politics/pull/37)
+The Methodology page said the site had read every country's own statements. When it first said so, on 19 October, nine countries' pages said theirs had not been read. Four still did when this was fixed: Czechia, Estonia, Latvia and Poland. Some other statements could not be opened. The page also said every signing list had an archived copy. From 23 December one did not, the list of countries that first sponsored that month's UN resolution. The page now names those four countries and that list, and it lists every country whose position rests only on papers written with others. [The fix](https://github.com/wrobinson127/machine-politics/pull/40)
+
+### 23 December 2026: Notes published without approval
+
+The About page says a person reads and approves every sentence of analysis before it goes live. Nine background notes on military policy, on the pages for France, the United Kingdom and the United States, had been online since launch without being marked as approved. They were taken down for that reason, not because a mistake was found in them, and the check that blocks unapproved text now covers notes like these. [The nine notes and the fix](https://github.com/wrobinson127/machine-politics/pull/37)
 
 ### 23 December 2026: A label that said too much about what countries signed
 
@@ -48,7 +52,7 @@ For about 20 minutes, the conference page said the November conference on conven
 
 ### 19 October 2026: Brunei, Cameroon, Slovenia and Zimbabwe
 
-That evening the site added positions for 150 countries at once. These four were wrong for about an hour and a half. [What changed and why](https://github.com/wrobinson127/machine-politics/pull/15)
+That evening the site added its reviews of 150 countries at once. These four were wrong for about an hour and a half. [What changed and why](https://github.com/wrobinson127/machine-politics/pull/15)
 
 - **Brunei:** the site said it wants a treaty with bans. Brunei took note of the UN Secretary-General's call for one, but did not say it wants one. Changed to unclear.
 - **Cameroon:** the site said "Keep it in Geneva", its label for countries that back the existing talks there without saying what should come out of them. But in 2025 Cameroon had called for an immediate moratorium, which points toward a ban. Changed to unclear, from 28 October 2025.

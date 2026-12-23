@@ -22,7 +22,7 @@ Signatures and co-sponsorships are copied from each document's own list, so ther
 
 **Votes:** complete for the 2023, 2024 and 2025 resolutions. All 193 member states, from the official UN voting dataset. This site does not have every state's vote on the December 2026 resolution yet. The extraction code and its checks are public in the repository. Nothing is scraped.
 
-**Statements:** every member state has been read, in two passes. The first went deep on states chosen by published criteria: states that changed their vote, states that voted No or abstained on the 2025 resolution, states that co-sponsored a resolution, states with a published military policy, and states that sent their own submission to the UN Secretary-General. The second, in October 2026, read every other state's submissions to the Secretary-General, its national statements at the UN and in Geneva, and the official meeting records. Where that search found nothing, the state shows "No stated position" with the date of the review. A reading held back for a document not yet posted shows "Not yet reviewed" until it is read.
+**Statements:** {{statements-read}} Some other statements were listed by the UN without a file or could not be opened, so they have not been read either. The review was done in two passes. The first covered states chosen by published criteria: states that changed their vote, states that voted No or abstained on the 2025 resolution, states that co-sponsored a resolution, states with a published military policy, and states that sent their own submission to the UN Secretary-General. The second, in October 2026, searched every other state's submissions to the Secretary-General, its national statements at the UN and in Geneva, and the official meeting records. Where that search found nothing, the state shows "No stated position" with the date of the review. A state with no approved reading shows "Not yet reviewed".
 
 **National policy:** narrow scope, major military powers only. A national policy here means a document that specifically governs autonomy in weapons, like the US Department of Defense directive on the subject. Military AI strategies, responsible-AI principles, and draft laws are shown as context, never as evidence.
 
@@ -68,7 +68,7 @@ Translations by research institutes are quoted as unofficial, with the original 
 
 ## Links that outlive governments
 
-Government web addresses die when governments change. Every policy and signing source carries both its live link and an archived copy, and the build warns on any that is missing one. Where a live page blocks automated access, the archived copy is the verified record and the page says so.
+Government web addresses die when governments change. {{archived-copies}} The build warns on any source that is missing its archived copy. Where a live page blocks automated access, the archived copy is the verified record and the page says so.
 
 ## Who decides, and how
 
