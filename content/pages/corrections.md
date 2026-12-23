@@ -1,68 +1,92 @@
 ---
-approved: false   # corrections backfill drafted 2026-11-18; analyst approval flips this back
+approved: false   # list drafted 2026-12-23 for the analyst; approval flips this
 title: Corrections
 ---
-This site will make mistakes. Reading a position is interpretation, diplomatic statements are ambiguous on purpose, and documents arrive in many languages. The policy is to fix errors fast and in the open.
+Machine Politics reads what governments say about autonomous weapons and sorts each country by what it wants, from "Wants a treaty with bans" to "No new rules". Sometimes it gets a country wrong, or a date, a source or a sentence. This page lists those mistakes and what was done about them.
 
-## The policy
+A country changing its position is not a correction, and neither is a new vote or a new paper. Those go on the country's own page. Typos and layout fixes are not listed. Dates are US Eastern time.
 
-A correction never erases history. When a position is replaced, the old one stays visible with a correction notice and the date. Red on this site means exactly two things: that notice, and the thin seam marking the day a position changed. Red never marks a state's position, and it never means approval or disapproval of one.
+The site went live on 14 September 2026, and its first fixes came on 19 October. For another month this page still said there was nothing to correct. After that it was blank except for a placeholder, until this list went up. The site also promised a notice on the page of any country whose position was replaced. That notice was never built, so replaced positions are recorded here instead.
 
-Corrections are listed on this page as they happen, newest first, with what changed, why, and the evidence that forced it.
+## Corrections
 
-## Report an error
+### 23 December 2026: Notes nobody had approved
 
-If a quote is wrong, a date is off, a link is dead, or you read a position differently, say so. Open an issue in the repository. Include the state, the page, and the source you are reading. Real disagreements about a position get answered with evidence on this page, whether or not the position changes.
+The About page says a person approves everything before it goes live. Nine background notes on military policy, on the pages for France, the United Kingdom and the United States, had been online since launch without being marked as approved. They were taken down for that reason, not because a mistake was found in them, and the check that blocks unapproved text now covers notes like these. [The nine notes and the fix](https://github.com/wrobinson127/machine-politics/pull/37)
 
-## Corrections to date
+### 23 December 2026: A label that said too much about what countries signed
 
-Until 18 November 2026 this section said "None yet". That was wrong: the corrections below were made between 19 and 20 October 2026 and were not listed here. They were added on 18 November 2026 from the site's public change history. The state pages do not yet show their own correction notices, so the previous readings are recorded here.
+Every country's page has a column listing the UN resolutions it co-sponsored and the joint papers and statements it put its name to. The site described all of them as "seeking a binding instrument". Some do not. One is a 2025 paper, written by the United States, Japan and others, that never says what kind of agreement it wants. The label now only says what the list contains. [The fix](https://github.com/wrobinson127/machine-politics/pull/37)
 
-### 20 October 2026: twelve readings from the review of every member state
+### 23 December 2026: Marks in the wrong place on timelines
 
-The review of all member states went live at 00:17 UTC on 20 October. A check of those readings against their sources found twelve that said more than the evidence shows. They were corrected at 01:42 UTC the same day.
+Each country's page has a timeline of its votes, papers and statements. The line ended at June 2026, so a statement from September, say, was drawn as if it came from June. By the time it was fixed, that affected 30 countries' pages. The dates in the labels were right. The timeline now runs to the end of 2026. [The fix](https://github.com/wrobinson127/machine-politics/pull/37)
 
-- **Brunei** changed from "Wants a treaty with bans" to "Unclear or shifting". Its statement calls for strict regulation and only takes note of the UN Secretary-General's call for a ban treaty. A sentence saying it urged other states had no source and was removed.
-- **Cameroon** changed from "Keep it in Geneva" to "Unclear or shifting", dated from 28 October 2025. It called for an immediate moratorium in 2025 and backed the Geneva process in 2026.
-- **Slovenia** changed from "Keep it in Geneva" to "Unclear or shifting". It names a new international instrument but leaves its form open.
-- **Zimbabwe** stays "Wants a treaty with bans", but is now dated from 14 October 2024 instead of 12 November 2015. Its 2015 statement called for a ban but named no binding form.
-- **Dominican Republic, Ghana, Trinidad and Tobago, Nicaragua and Fiji:** sentences with no source behind them were removed. Fiji's explanation was rewritten to say only what its quoted statements show.
-- **Vanuatu, Spain and Chile:** wording fixes. Vanuatu's reading is now called "an interpretation" instead of "a careful one". Spain's explanation now separates its 2023 wording, "a legally binding instrument", from its 2024 wording, "a legal instrument". A sentence on Chile's page about other states' readings was removed.
+### 23 December 2026: Two dead links
 
-Evidence: [pull request 15](https://github.com/wrobinson127/machine-politics/pull/15), which lists each change and the source behind it.
+The links to the official lists of who joined two pledges on military AI, the US Political Declaration and the 2023 REAIM Call to Action, had stopped working, because both pages had moved. They now go to the new addresses. The names on the lists are the same. [The fix](https://github.com/wrobinson127/machine-politics/pull/37)
 
-### 20 October 2026: the peer grid on pages of states with no position
+### 22 December 2026: Norway
 
-State pages showed a grid headed "among the states with a position so far" even for states that have no place on the position scale: those with no stated position, those whose position is unclear, and those not yet reviewed. That was 112 pages at the time of the fix. The grid now shows only for states on the scale.
+The site said Norway wanted a treaty but had not said the treaty should ban anything. It now says Norway wants a treaty with bans, from the same date, August 2024. The site was already using the right statement and misread it. In it, Norway backs the "two-tier approach", which this site reads as banning some autonomous weapons and regulating the rest. It also quotes its own deputy minister: "A prohibition must be binding if it is to be meaningful." Norway did not change its position. [Norway's statement](https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_%282024%29/2024-08-26_Norway_CCW_GGE_LAWS_2nd_session_general_statement.pdf), [the fix](https://github.com/wrobinson127/machine-politics/pull/36)
 
-Evidence: [pull request 14](https://github.com/wrobinson127/machine-politics/pull/14).
+### 22 December 2026: Japan
 
-### 20 October 2026: earlier start dates for eight readings
+The site said Japan's position was unclear. It had read only papers Japan wrote with other countries, not Japan's own statements. In May 2024 Japan told the UN that "what is required in the outcome is not legal bindingness, but rather effective rules." So the site now says that since then Japan has wanted new rules, but not a treaty. [Japan's submission](https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_%282024%29/78-241-Japan-EN.pdf), [the fix](https://github.com/wrobinson127/machine-politics/pull/36)
 
-Argentina, Costa Rica, Ecuador, El Salvador, Panama, the Philippines, Sierra Leone and Uruguay read as "Wants a treaty with bans" from 9 August 2022. All eight co-wrote an earlier joint paper, dated 27 September 2021, that already calls for a legally binding instrument and prohibitions. Their readings now start from that date. The position itself did not change.
+### 22 December 2026: A date that made the positions look newer than they were
 
-Evidence: [pull request 13](https://github.com/wrobinson127/machine-politics/pull/13).
+By December every page said "Updated through 2026-11-20", and notes under some charts said that about the positions themselves. But 20 November was only the date of the latest conference news on the site. The last full review of positions was on 19 October. The site now gives the two dates separately. [The fix](https://github.com/wrobinson127/machine-politics/pull/35)
 
-### 19 October 2026: evidence for the 2023 United States reading
+### 17 December 2026: Not every source is quoted
 
-The United States' 2023 reading, "Wants new rules, not a treaty", was marked as explicit but rested on a quote that does not mention a treaty. The official UN record of the US explanation of vote on 1 November 2023 (A/C.1/78/PV.28) was added as evidence. The reading and its confidence did not change.
+The site said every position links to a quoted source. Some documents have no English text, so the site describes them instead of quoting them. It now says "a dated source". [The fix](https://github.com/wrobinson127/machine-politics/pull/34)
 
-Evidence: [pull request 7](https://github.com/wrobinson127/machine-politics/pull/7).
+### 4 December 2026: What the Review Conference adopted
 
-### 19 October 2026: a doubled resolution symbol
+For about 20 minutes, the conference page said the November conference on conventional weapons in Geneva had adopted its final declaration. It adopted only one part of it, section III. There was no consensus on the preamble or the declaratory part. [The final document, paragraph 17](https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_%282026%29/CCW-CONF.VII-CRP.1-Rev.3.pdf), [the fix](https://github.com/wrobinson127/machine-politics/pull/30)
 
-Every state page cited "A/RES/A/RES/78/241" instead of "A/RES/78/241". The symbol is fixed.
+### 19 October 2026: Brunei, Cameroon, Slovenia and Zimbabwe
 
-Evidence: [pull request 6](https://github.com/wrobinson127/machine-politics/pull/6).
+That evening the site added positions for 150 countries at once. These four were wrong for about an hour and a half. [What changed and why](https://github.com/wrobinson127/machine-politics/pull/15)
 
-### 19 October 2026: archived copies of sources
+- **Brunei:** the site said it wants a treaty with bans. Brunei took note of the UN Secretary-General's call for one, but did not say it wants one. Changed to unclear.
+- **Cameroon:** the site said "Keep it in Geneva", its label for countries that back the existing talks there without saying what should come out of them. But in 2025 Cameroon had called for an immediate moratorium, which points toward a ban. Changed to unclear, from 28 October 2025.
+- **Slovenia:** the site also said "Keep it in Geneva". But Slovenia had raised the idea of a new international agreement, without saying what kind. Changed to unclear. In a November 2026 paper Slovenia asked for binding rules, and its page now says so.
+- **Zimbabwe:** the site said it had wanted a treaty with bans since November 2015. In 2015 it called for a ban but did not say the ban should be a treaty. It asked for a treaty on 14 October 2024, so its position now starts there.
 
-The methodology page said every policy and signing source has an archived copy. At launch, nine did not: the French, British and US doctrine entries, the 2024 REAIM Blueprint, the three co-sponsor lists for the General Assembly resolutions, and two 2025 expert group working papers. All nine now have archived copies, so the methodology's statement is true. The wording did not change.
+### 19 October 2026: Sentences the sources did not support
 
-Evidence: [pull request 4](https://github.com/wrobinson127/machine-politics/pull/4).
+The pages for the Dominican Republic, Fiji, Ghana, Nicaragua, and Trinidad and Tobago each said something their listed sources did not show. Those sentences were removed. Spain's page ran together two statements made in Spanish about what the Geneva talks should produce. It now says that Spain named a legally binding instrument in 2023 and a legal instrument in 2024. No position changed. [Each sentence](https://github.com/wrobinson127/machine-politics/pull/15)
 
-### 19 October 2026: state count in the repository README
+### 19 October 2026: A chart on pages where it did not belong
 
-The project's README said 33 states had "a coded position". Five of those 33 had no stated position, which this site treats as a finding about coverage, not a position. The README now counts states reviewed and states with a stated position separately.
+Each country's page had a chart lining up the countries by position, with a heading that said this country was one of them. That was untrue for countries whose position was unclear, not stated or not yet reviewed. When it was fixed, that was 113 pages, and they no longer show the chart. [The fix](https://github.com/wrobinson127/machine-politics/pull/14)
 
-Evidence: [pull request 5](https://github.com/wrobinson127/machine-politics/pull/5).
+### 19 October 2026: Eight start dates that were too late
+
+The site said Argentina, Costa Rica, Ecuador, El Salvador, Panama, the Philippines, Sierra Leone and Uruguay had wanted a treaty with bans since August 2022. They had already asked for one in a joint paper dated 27 September 2021, so their positions now start there. [The 2021 paper](https://documents.un.org/api/symbol/access?s=CCW/GGE.1/2021/WP.7&l=E), [the fix](https://github.com/wrobinson127/machine-politics/pull/13)
+
+### 19 October 2026: Weak evidence for the 2023 US position
+
+The site said that in 2023 the United States wanted new rules, not a treaty, but the quote it gave did not mention a treaty. The site added one that does. On 1 November 2023 the US delegate told a UN committee that "the time is not right to begin negotiating a legally binding instrument". The position did not change. [The UN record](https://documents.un.org/api/symbol/access?s=A/C.1/78/PV.28&l=E), [the fix](https://github.com/wrobinson127/machine-politics/pull/7)
+
+### 19 October 2026: Garbled resolution numbers
+
+All 193 country pages garbled the numbers of the three UN resolutions. A/RES/78/241, for example, appeared as "A/RES/A/RES/78/241". [The fix](https://github.com/wrobinson127/machine-politics/pull/6)
+
+### 19 October 2026: Missing archived copies
+
+The Methodology page said every policy document and signing list had an archived copy. Nine did not. Copies were added for all nine. [The fix](https://github.com/wrobinson127/machine-politics/pull/4)
+
+## Before the site went live
+
+The United States page mentions an earlier reading that had the US opposing any new rules. That was a draft from July 2026, never on the live site. The US statement explaining its 2025 vote showed it wanted the work kept in Geneva and had not said it opposed a future treaty, so the reading was changed before launch. Until 22 December the United States page sent readers here for the details, and they were not here. [The US statement](https://geneva.usmission.gov/2025/11/04/80th-session-of-the-united-nations-general-assembly-first-committee-cluster-4-conventional-weapons/)
+
+## How corrections work
+
+When the site misreads a country, that country's page gets the right reading and the old one is recorded here. When a country changes its position, its page shows both the old position and the new one.
+
+## Report a mistake
+
+If a quote is wrong, a date is off, a link is dead, or you read a position differently, [open an issue on GitHub](https://github.com/wrobinson127/machine-politics/issues). Say which page it is and which source you are reading. Disagreements get answered there in public, whether or not the position changes.

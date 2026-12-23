@@ -20,8 +20,8 @@ axis_a:
       label: Wants a treaty with bans
       description: >
         The state supports a legally binding treaty that prohibits some
-        autonomous weapons. This covers a full ban, and it covers the two-
-        tier approach: ban some systems, regulate the rest.
+        autonomous weapons. This covers a full ban, and it covers the
+        two-tier approach: ban some systems, regulate the rest.
     LBI-OPEN:
       label: Wants a treaty, terms open
       description: >
@@ -68,8 +68,8 @@ axis_b:
       words a careful reader cannot mistake. Co-writing a draft treaty
       counts; see below.
     INFERRED: >
-      The reading rests on interpretation: how the state voted, what it co-
-      sponsored, who it aligned with, or a document in a language this site
+      The reading rests on interpretation: how the state voted, what it
+      co-sponsored, who it aligned with, or a document in a language this site
       could describe but not quote.
     AMBIGUOUS: >
       The state's words point in more than one direction, and the reading
@@ -184,8 +184,8 @@ worked_examples:
       is not evidence. In 2018 Austria co-wrote a paper calling for a treaty
       without saying what it should ban. By 2024 its own submission said it
       would push for a treaty of prohibitions and regulations. That is a
-      move from "treaty, terms open" to "treaty with bans". Austria also co-
-      sponsored the 2023, 2024 and 2025 UN resolutions, and none of that counts toward
+      move from "treaty, terms open" to "treaty with bans". Austria also
+      co-sponsored the 2023, 2024 and 2025 UN resolutions, and none of that counts toward
       either reading. Only its statements do.
   - state: CHN
     why: >

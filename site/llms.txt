@@ -1,6 +1,6 @@
 # Machine Politics
 
-> Where every country stands on autonomous weapons: recorded votes, official statements, and national policy, tracked as they shift over time. Every position links to a quoted, dated source.
+> Where every country stands on autonomous weapons: recorded votes, official statements, and national policy, tracked as they shift over time. Every position links to a dated source.
 
 The site takes no position on whether autonomous weapons should be banned or regulated. It records who says what.
 

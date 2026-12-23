@@ -596,7 +596,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
     <nav class="primary" aria-label="Site">
 {nav}
     </nav>
-    <span class="masthead-date updated-through"><span>Positions reviewed {esc(config.POSITIONS_REVIEWED)}</span> <span>Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span></span>
+    <span class="masthead-date updated-through"><span>Last full review of positions {esc(config.POSITIONS_REVIEWED)}</span> <span>Latest position update {esc(config.POSITIONS_UPDATED)}</span> <span>Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span></span>
   </div>
 </header>
 <main class="shell">
@@ -605,7 +605,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
 <footer class="colophon">
   <div class="shell">
     <p>Vote data from the UN General Assembly voting dataset. © United Nations, 2026, <a href="https://digitallibrary.un.org">digitallibrary.un.org</a>. Reuse terms in <a href="https://github.com/wrobinson127/machine-politics">the repository</a>.</p>
-    <p><span class="updated-through">Positions reviewed {esc(config.POSITIONS_REVIEWED)} · Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span> · Every position links to a dated source · <a href="{prefix}corrections.html">Corrections</a></p>
+    <p><span class="updated-through">Last full review of positions {esc(config.POSITIONS_REVIEWED)} · Latest position update {esc(config.POSITIONS_UPDATED)} · Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span> · Every position links to a dated source · <a href="{prefix}corrections.html">Corrections</a></p>
     <p>Machine Politics is researched and written by <a href="https://walker-robinson.com">Walker Robinson</a>. <a href="{prefix}about.html">About</a></p>
     <p>Download the positions: <a href="{prefix}data/positions.csv">CSV</a>, <a href="{prefix}data/positions.json">JSON</a>. CC BY 4.0.</p>
   </div>
@@ -857,6 +857,7 @@ def finding_stats(votes, rows):
                          and "X" not in (e["votes"][last], e["votes"][prev])),
         "yes2025": votes["resolutions"][last]["tally"]["yes"],
         "reviewed": config.POSITIONS_REVIEWED,
+        "changed": config.POSITIONS_UPDATED,
     }
 
 
@@ -2177,9 +2178,7 @@ def rubric_page(rubric, preview, states=None):
     if examples:
         examples_html = (
             '<section class="signal"><h2>Worked examples</h2><p>Each of these is a reading you can check yourself. Follow the link and read the documents it rests on.</p>'
-            "<p>Each of these is a coding you can check against its own "
-            "evidence. Follow the link and read the documents the coding "
-            "rests on.</p>" + chr(10).join(examples) + "</section>"
+            + chr(10).join(examples) + "</section>"
         )
 
     chip = '<span class="draft-chip">DRAFT</span>' if preview and not is_approved(rubric) else ""
@@ -2763,7 +2762,7 @@ def write_discovery_files(out, votes, content_states, preview):
         f"# {config.SITE_NAME}\n\n"
         "> Where every country stands on autonomous weapons: recorded votes, "
         "official statements, and national policy, tracked as they shift over "
-        "time. Every position links to a quoted, dated source.\n\n"
+        "time. Every position links to a dated source.\n\n"
         "The site takes no position on whether autonomous weapons should be "
         "banned or regulated. It records who says what.\n\n"
         f"## Pages\n\n- [Home: world map and vote paths]({SITE_URL})\n"

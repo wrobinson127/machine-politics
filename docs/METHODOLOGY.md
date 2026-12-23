@@ -82,7 +82,7 @@ There is no automated or model-assisted position classification. The publishing 
 
 ## Corrections
 
-Corrections are public, dated, and permanent. A superseded coding stays visible under a data-integrity notice. The corrections page starts at zero entries and every entry after that is on the record.
+Corrections are public and dated. The corrections page lists what the site got wrong, when it was fixed and why, including any reading that was replaced.
 
 ## Related work
 

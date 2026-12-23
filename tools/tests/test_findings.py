@@ -52,7 +52,8 @@ def test_approved_findings_fill_from_stats():
     # (filled by viz.js) may remain in the caption after it
     assert str(stats["yes2025"]) in copy["captions"]["matrix"]
     assert set(re.findall(r"[{](\w+)[}]", copy["captions"]["matrix"])) <= {"vote2025"}
-    assert f"last reviewed {config.POSITIONS_REVIEWED}" in copy["source_vp"]
+    assert (f"last full review {config.POSITIONS_REVIEWED}, latest update "
+            f"{config.POSITIONS_UPDATED}") in copy["source_vp"]
 
 
 def test_validator_rejects_unknown_placeholders(tmp_path):

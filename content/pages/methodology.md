@@ -76,7 +76,7 @@ Walker Robinson makes every judgment call. Software drafts, checks, and formats.
 
 ## Corrections
 
-Errors get fixed in the open. A replaced position stays visible with a correction notice. Red on this site means exactly two things: that notice, and the thin seam marking the day a position changed. A dated list of corrections has been drafted but is not published yet. Found an error? Open an issue in the repository. The [about page](about.html) says who runs this.
+Errors get fixed in the open. The [corrections page](corrections.html) lists what this site got wrong, when it was fixed and why. Found an error? Open an issue in the repository. The [about page](about.html) says who runs this.
 
 ## Related work
 
