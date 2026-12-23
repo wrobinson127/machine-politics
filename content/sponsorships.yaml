@@ -125,3 +125,16 @@ records:
         note: >
           CCW High Contracting Party and UN non-member observer state;
           counted among the 39 parties to the statement, no board row.
+
+  - instrument_id: cosponsors-81-59-as-tabled
+    roster_verified: 2026-12-22   # 21 names on the face of A/C.1/81/L.37
+    class: commitment
+    name: Co-sponsors of A/C.1/81/L.37 as tabled (became resolution 81/59)
+    date: 2026-10-13
+    url: https://documents.un.org/api/symbol/access?s=A/C.1/81/L.37&l=en
+    approved: true
+    note: >
+      Sponsors as printed on the face of the tabled draft. States that joined
+      later are not listed here.
+    members: [ARM, AUT, BEL, BRA, COL, CRI, EGY, GTM, IRL, KAZ, LIE, MLT,
+              MEX, NZL, NGA, PHL, SMR, SLE, LKA, CHE, TTO]

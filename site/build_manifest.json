@@ -21,6 +21,12 @@
   },
   {
    "approved": true,
+   "kind": "pending_vote:81/59",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
    "kind": "conference_page",
    "rendered": true,
    "state": null
@@ -153,6 +159,18 @@
   },
   {
    "approved": true,
+   "kind": "conference:revcon-papers-posted-after",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
+   "kind": "conference:revcon-papers-national-views",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
    "kind": "endorsement_instrument:us-political-declaration",
    "rendered": true,
    "state": null
@@ -208,6 +226,12 @@
   {
    "approved": true,
    "kind": "sponsorship_record:joint-statement-gge-sept-2025",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
+   "kind": "sponsorship_record:cosponsors-81-59-as-tabled",
    "rendered": true,
    "state": null
   },

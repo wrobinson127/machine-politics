@@ -31,7 +31,8 @@ def test_numbers_are_placeholders_not_typed():
     copy = bs.load_yaml(config.CONTENT_DIR / "findings.yaml")
     for key in ("strands_heading", "resolution_heading", "matrix_caption"):
         text = re.sub(r"[{]\w+[}]", "", copy[key])
-        assert not re.search(r"\d", text.replace("2025", "")), key
+        # The years of the three resolutions are names, not counts.
+        assert not re.search(r"\d", re.sub(r"\b202[345]\b", "", text)), key
 
 
 def test_deploy_follows_the_gate():

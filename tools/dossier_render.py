@@ -149,7 +149,49 @@ def spectrum(coded, self_iso, self_name):
 # Arena 2: the voting floor (locate-pattern waffle, exactly 193 per grid)
 # ---------------------------------------------------------------------------
 
-VOTE_WORD = {"Y": "in favor", "N": "against", "A": "abstained", "X": "did not vote"}
+VOTE_WORD = {"Y": "voted in favor", "N": "voted against", "A": "abstained",
+             "X": "did not vote"}
+
+VOTE_ON = {"Y": "voted in favor of", "N": "voted against", "A": "abstained on",
+           "X": "did not vote on"}
+
+
+def named_vote(p, iso3):
+    """N or A when the press release names the state; None when it does not.
+    None is never a vote: the state may have voted Yes or not voted."""
+    return next((v for v, states in p["named_votes"].items() if iso3 in states), None)
+
+
+def long_date(d):
+    y, m, day = iso(d).split("-")
+    return f"{int(day)} {_MONTHS[int(m)]} {y}"
+
+
+def later_votes(iso3, name, pending, preview):
+    """A resolution whose full roll call is not on record yet. A state the
+    press release names shows its vote; every other state is told plainly that
+    its vote is not on record, never that it did not vote or voted Yes."""
+    out = []
+    for p in pending:
+        if not _shows(p, preview):
+            continue
+        t = p["tally"]
+        v = named_vote(p, iso3)
+        said = (f'{esc(name)} {VOTE_WORD[v]}.' if v else
+                "This site does not have this state's vote on this resolution yet. The UN press "
+                "release names only the states that voted No or abstained, so it does not "
+                "settle how this state voted.")
+        out.append(
+            f'<div class="coverage later-vote"><p class="cv-h">Resolution {esc(p["symbol"])}, '
+            f'{long_date(p["adopted"])}</p><p class="cv-b">{said} The count was '
+            f'{t["yes"]} in favor, {t["no"]} against and {t["abstain"]} abstained. '
+            f'<a href="{esc(p["named_votes_source"])}">UN press release {esc(p["named_votes_symbol"])}</a> · '
+            f'<a href="../votes.html#{esc(pending_anchor(p))}">The votes known so far</a></p></div>')
+    return "".join(out)
+
+
+def pending_anchor(p):
+    return "res-" + p["key"].replace("/", "-")
 
 
 def waffles(iso3, name, entry, votes):
@@ -172,8 +214,8 @@ def waffles(iso3, name, entry, votes):
             if not placed and v == self_class:
                 cells.append(
                     f'<div class="cell {v} me mk" tabindex="0" data-tags="v:{v}" '
-                    f'data-info="<b>{esc(name)}</b> voted {esc(VOTE_WORD[self_vote])} '
-                    f'on resolution {esc(res["symbol"])}."></div>'
+                    f'data-info="<b>{esc(name)}</b> {esc(VOTE_ON[self_vote])} '
+                    f'resolution {esc(res["symbol"])}."></div>'
                 )
                 placed = True
             else:
@@ -222,7 +264,9 @@ def _sign_row(cls, check, nm, meta, info, src):
             f'{_seal(check)}{body}</div>')
 
 
-def signing(iso3, name, endorsements, sponsorships):
+def signing(iso3, name, endorsements, sponsorships, preview=False):
+    endorsements = [i for i in endorsements if _shows(i, preview)]
+    sponsorships = [r for r in sponsorships if _shows(r, preview)]
     use_rows, treaty_rows = [], []
     n_use = 0
     for inst in endorsements:
@@ -272,7 +316,7 @@ def signing(iso3, name, endorsements, sponsorships):
         f'<span class="nm">Responsible-use track</span>'
         f'<span class="ct">Endorsed {n_use}</span></div>{"".join(use_rows)}</div>'
         f'<div class="camp"><div class="camp-h mk" tabindex="0" data-hi="c:treaty" '
-        f'data-info="The <b>treaty / governance track</b>: statements and papers seeking a binding instrument.">'
+        f'data-info="The <b>treaty / governance track</b>: resolutions co-sponsored, papers co-written and joint statements signed on autonomous weapons.">'
         f'<span class="cdot cdot-treaty"></span>'
         f'<span class="nm">Treaty / governance track</span>'
         f'<span class="ct">Member {n_treaty}</span></div>{"".join(treaty_rows)}</div>'
@@ -286,7 +330,7 @@ def signing(iso3, name, endorsements, sponsorships):
 from datetime import date as _date
 
 CAD_START = _date(2013, 1, 1)
-CAD_END = _date(2026, 6, 1)
+CAD_END = _date(2027, 1, 1)  # after UPDATED_THROUGH, so no mark is drawn at a false date
 
 
 def _xp(d):
@@ -302,9 +346,12 @@ def _pdate(s):
         return None
 
 
-def cadence(iso3, name, entry, votes, cs, endorsements, sponsorships, preview):
+def cadence(iso3, name, entry, votes, cs, endorsements, sponsorships, preview,
+            pending=()):
     """One rug of dated acts in four type-lanes plus a cumulative 'record to
     date' strip. Sparse states honestly show few marks."""
+    endorsements = [i for i in endorsements if _shows(i, preview)]
+    sponsorships = [r for r in sponsorships if _shows(r, preview)]
     acts = []
     res = votes["resolutions"]
     for key in config.LAWS_RESOLUTIONS:
@@ -314,9 +361,16 @@ def cadence(iso3, name, entry, votes, cs, endorsements, sponsorships, preview):
         d = _pdate(res[key]["date"])
         if d:
             acts.append((3, "vote", d,
-                         f"<b>{esc(name)}</b> voted {esc(VOTE_WORD[v])} on resolution "
+                         f"<b>{esc(name)}</b> {esc(VOTE_ON[v])} resolution "
                          f"{esc(res[key]['symbol'])}, {esc(res[key]['date'])}.",
                          res[key]["undl_link"]))
+    for p in pending:
+        v = named_vote(p, iso3)
+        if v and _shows(p, preview):
+            acts.append((3, "vote", _pdate(p["adopted"]),
+                         f"<b>{esc(name)}</b> {esc(VOTE_ON[v])} resolution "
+                         f"{esc(p['symbol'])}, {esc(iso(p['adopted']))}.",
+                         p["named_votes_source"]))
     for inst in endorsements:
         states = {r.get("iso3"): r for r in (inst.get("states") or []) if isinstance(r, dict)}
         row = states.get(iso3)
@@ -422,7 +476,7 @@ def doctrine(cs, sources, preview, updated_through):
         parts.append(f'<div class="coverage mk" tabindex="0" data-info="{esc(entry.get("title",""))}">'
                      f'<p class="cv-h">{esc(entry.get("title",""))}{draft}</p>{note}{ev}</div>')
     for n in d.get("context") or []:
-        if n.get("note"):
+        if n.get("note") and _shows(n, preview):
             parts.append('<div class="timeline"><div class="tl-item mk" tabindex="0" '
                          f'data-info="{esc(n["note"])}"><div class="t-h">Context on record</div></div></div>')
     return "".join(parts) if parts else doctrine({}, sources, preview, updated_through)
@@ -493,13 +547,13 @@ def _vote_pattern(entry):
     seq = [entry["votes"][k] for k in config.LAWS_RESOLUTIONS]
     words = {"Y": "Yes", "N": "No", "A": "Abstain", "X": "did not vote"}
     if all(v == "Y" for v in seq):
-        return "Yes on all three UN votes on autonomous weapons."
-    return ", ".join(words[v] for v in seq) + " across the three resolutions."
+        return "Yes on the 2023, 2024 and 2025 UN votes on autonomous weapons."
+    return ", ".join(words[v] for v in seq) + " across the 2023, 2024 and 2025 resolutions."
 
 
 def state_body(iso3, name, un_name, entry, votes, cs, sources,
                endorsements, sponsorships, coded, preview, updated_through,
-               doctrine_timeline="", vote_source=""):
+               doctrine_timeline="", vote_source="", pending=()):
     on_scale = any(c["iso3"] == iso3 and c["code"] in FAMILY_ORDER for c in coded)
 
     def band(q, plain, arena, hint=""):
@@ -520,13 +574,16 @@ def state_body(iso3, name, un_name, entry, votes, cs, sources,
              "Shown large among its peers &middot; hover a mark for its position" if on_scale else ""),
         band("How did it vote?", esc(_vote_pattern(entry)),
              waffles(iso3, name, entry, votes)
-             + (f'<p class="viz-source">{esc(vote_source)}</p>' if vote_source else ""),
+             + (f'<p class="viz-source">{esc(vote_source)}</p>' if vote_source else "")
+             + later_votes(iso3, name, pending, preview),
              "Hover a legend chip to light those votes &middot; each resolution links to its record"),
         band("What has it signed?", "Being on a list is a fact. Not being on one is not opposition.",
-             signing(iso3, name, endorsements, sponsorships),
+             signing(iso3, name, endorsements, sponsorships, preview),
              "Hover a column heading to light its signings &middot; click a seal to open the document"),
-        band("When has it spoken?", "Every time it went on the record, dated.",
-             cadence(iso3, name, entry, votes, cs, endorsements, sponsorships, preview),
+        band("When has it spoken?", "Every time it went on the record, dated."
+             + "".join(f" This site does not have its vote on the December 2026 resolution yet."
+                       for p in pending if _shows(p, preview) and not named_vote(p, iso3)),
+             cadence(iso3, name, entry, votes, cs, endorsements, sponsorships, preview, pending),
              "Hover a mark for what it was &middot; a legend chip lights that type"),
         band("What rules has it written at home?", "Its own military policy.",
              doctrine_timeline + doctrine(cs, sources, preview, updated_through)),
@@ -856,6 +913,12 @@ def _evi(e, sources):
     return ''
 
 
+def _para(text):
+    """A reader-facing note of an approved entry; empty when there is none."""
+    text = " ".join(str(text or "").split())
+    return f'<p class="cv-b">{esc(text)}</p>' if text else ""
+
+
 def own_coding(iso3, name, cs, sources, preview, updated_through):
     """The page-state's own coding detail: category, rationale, and evidence
     with source links. Gated; unapproved never renders on deploy."""
@@ -863,8 +926,8 @@ def own_coding(iso3, name, cs, sources, preview, updated_through):
     shifts = [s for s in cs.get("shift_events", []) if _shows(s, preview)]
     if not codings and not shifts:
         return ('<div class="coverage"><p class="cv-b">This site has not yet reviewed this '
-                f"state's statements, as of {esc(updated_through)}. Its votes above are "
-                'complete.</p></div>')
+                f"state's statements, as of {esc(updated_through)}. Its votes "
+                'through 2025 are complete.</p></div>')
     parts = []
     ordered = sorted(codings, key=lambda c: iso(c.get("as_of")))
     for c in ordered:
@@ -874,6 +937,7 @@ def own_coding(iso3, name, cs, sources, preview, updated_through):
         cat_html = f'<p class="oc-cat">{esc(cat)}.</p>' if cat else ""
         draft = ' <span class="dchip">DRAFT</span>' if (preview and not _approved(c)) else ''
         rat = f'<p class="cv-b">{esc(c.get("rationale", ""))}</p>' if c.get("rationale") else ''
+        rat += _para(c.get("scope_note")) + _para(c.get("provisional_note"))
         ev = "".join(_evi(e, sources) for e in c.get("evidence") or [])
         parts.append(
             f'<div class="own-coding"><h3 class="oc-h">{esc(_coding_heading(c))}'
@@ -884,5 +948,5 @@ def own_coding(iso3, name, cs, sources, preview, updated_through):
         parts.append(
             f'<div class="own-coding"><h3 class="oc-h">Shift: {esc(_lower(config.POSITION_PLAIN.get(s.get("from", ""), s.get("from", ""))))} '
             f'&rarr; {esc(_lower(config.POSITION_PLAIN.get(s.get("to", ""), s.get("to", ""))))} <span class="oc-c">{esc(iso(s.get("date")))}</span>'
-            f'{draft}</h3>{ev}</div>')
+            f'{draft}</h3>{_para(s.get("rationale"))}{ev}</div>')
     return '<div class="codings">' + "".join(parts) + '</div>'

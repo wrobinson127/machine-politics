@@ -232,7 +232,7 @@ shift_events:
       track "on a future instrument and other measures," objecting to the
       UNGA resolution at preambular paragraph 7 and operative paragraph 3.
       The date marks the explanation of vote (First Committee, 4 November
-      2025); the plenary recorded its No on resolution 80/57 on 2 December
+      2025); the plenary recorded its No on resolution 80/57 on 1 December
       2025. This shift replaces an earlier provisional reading, which had the
       position moving to no new rules.
     evidence:
@@ -294,9 +294,13 @@ doctrine:
       url: https://www.esd.whs.mil/portals/54/documents/dd/issuances/dodd/300009p.pdf
       archived: http://web.archive.org/web/20260725110040/https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodd/300009p.pdf   # pre-NSPM-11-deadline capture of the 2023 text
       note: >
-        Current version issued 25 January 2023; first issued November 2012.
-        Quotes checked against official reproductions in the US submission
-        to the UN Secretary-General and the ICRC casebook.
+        First issued in November 2012. The current version is dated
+        25 January 2023. In June 2026 the president ordered the department to
+        update it within 90 days. When this site checked on 23 December 2026,
+        the department's public list of directives still showed the 2023
+        version. Quotes from the directive were checked against official
+        reproductions in the US submission to the UN Secretary-General and the
+        ICRC casebook.
       evidence:
         - source: dodd-3000-09
           claim: US doctrine requires design for appropriate levels of human judgment over the use of force.
@@ -311,6 +315,14 @@ doctrine:
           quote: "issuing DoD Directive 3000.09, titled Autonomy in Weapon Systems, in November 2012 and updating it in January 2023"
           date: 2024-05-25
           url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-US-EN.pdf
+          lang: en
+          translation: none
+          confidence: EXPLICIT
+        - source: us-nspm-11-2026
+          claim: A June 2026 presidential memorandum orders the directive updated within 90 days.
+          quote: "the Secretary of War shall issue an update to DOD Directive 3000.09 on Autonomy in Weapon Systems"
+          date: 2026-06-05
+          url: https://www.whitehouse.gov/presidential-actions/2026/06/national-security-presidential-memorandum-nspm-11/
           lang: en
           translation: none
           confidence: EXPLICIT

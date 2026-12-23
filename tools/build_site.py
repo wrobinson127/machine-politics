@@ -178,14 +178,16 @@ def state_display_name(iso3, votes, content_states):
     return cs.get("display_name") or display_from_un_name(entry["un_name"])
 
 
-def tally_bar_html(tally):
+def tally_bar_html(tally, rest="Non-voting"):
+    """`rest` names the states outside the count: "Non-voting" only where the
+    roll call says so."""
     non_voting = 193 - tally["yes"] - tally["no"] - tally["abstain"]
     segments = []
     for count, label, opacity in (
         (tally["yes"], "Yes", "0.9"),
         (tally["no"], "No", "0.65"),
         (tally["abstain"], "Abstain", "0.45"),
-        (non_voting, "Non-voting", "0.22"),
+        (non_voting, rest, "0.22"),
     ):
         if count:
             segments.append(
@@ -195,9 +197,24 @@ def tally_bar_html(tally):
     return (
         '<div class="tally-bar" role="img" '
         f'aria-label="{tally["yes"]} yes, {tally["no"]} no, '
-        f'{tally["abstain"]} abstain, {non_voting} non-voting">'
+        f'{tally["abstain"]} abstain, {non_voting} {rest.lower()}">'
         + "".join(segments) + "</div>"
     )
+
+
+def load_pending_votes(preview, manifest=None):
+    """Resolutions adopted after the UN dataset was downloaded, whose full
+    roll call is not on record (content/votes_pending.yaml). Gated entry by
+    entry; they never enter the vote data or any figure drawn from it."""
+    path = config.CONTENT_DIR / "votes_pending.yaml"
+    entries = (load_yaml(path) or {}).get("pending") or [] if path.exists() else []
+    if manifest is not None:
+        for p in entries:
+            manifest["entries"].append({
+                "state": None, "kind": f"pending_vote:{p['key']}",
+                "approved": is_approved(p),
+                "rendered": bool(preview or is_approved(p))})
+    return [p for p in entries if preview or is_approved(p)]
 
 
 def load_pages():
@@ -395,6 +412,12 @@ def conference_page(conference, content_states, votes, preview, manifest):
             '<p class="cf-empty">This site has not added entries for this day yet.</p>')
         sections.append(f'<section class="cf-day" id="day-{day.isoformat()}">'
                         f"<h3>{esc(label)}</h3>{body}</section>")
+    after = [e for e in events if iso(e["date"]) > end]
+    if after:
+        sections.append(
+            f'<h2>{esc(conference.get("after_heading", "After the conference"))}</h2>'
+            '<ol class="cf-list">' + "".join(_conference_entry_html(e, preview) for e in after)
+            + "</ol>")
     body = (
         f'<h1>{esc(conference.get("title", "The Review Conference"))}{chip}</h1>\n'
         + md_to_html(str(conference.get("intro", "")).strip())
@@ -1070,7 +1093,7 @@ def index_page(votes, content_states, preview, manifest=None):
     hero_num = (f'<p class="hero-num"><span class="hero-num-n">{stats["lbiban"]}</span> '
                 f'{esc(findings["hero_label"])}</p>' if findings else "")
     n_reviewed = sum(1 for r in rows if r["p"])
-    coverage_line = (f"Votes cover all {len(rows)} member states. "
+    coverage_line = (f"Votes through 2025 cover all {len(rows)} member states. "
                      f"Positions have been reviewed for {n_reviewed} states so far.")
     conf_link = ('<br><a href="conference.html">The 2026 Review Conference</a>'
                  if _conference_live else "")
@@ -1101,7 +1124,7 @@ def states_page(votes, content_states, preview):
     copy = load_viz_copy(preview)
     rows, data_tag = viz_payload(votes, content_states, preview, copy)
     n_reviewed = sum(1 for r in rows if r["p"])
-    coverage_line = (f"Votes cover all {len(rows)} member states. "
+    coverage_line = (f"Votes through 2025 cover all {len(rows)} member states. "
                      f"Positions have been reviewed for {n_reviewed} states so far.")
     body = f"""
 {states_table_html(rows, coverage_line, copy, level="h1")}
@@ -1110,7 +1133,7 @@ def states_page(votes, content_states, preview):
     return page(
         copy["states_heading"], body, current="", preview=preview,
         extra_scripts=f'<script defer src="{asset("", "js/viz.js")}"></script>',
-        description="Every UN member state: its three recorded votes on autonomous weapons and the position this site has read.",
+        description="Every UN member state: its votes on the 2023, 2024 and 2025 autonomous weapons resolutions and the position this site has read.",
     )
 
 
@@ -1142,7 +1165,50 @@ def assembly_figure_html(copy):
 # Votes page
 # ---------------------------------------------------------------------------
 
-def votes_page(votes, content_states, preview):
+def pending_vote_section(p, votes, content_states, findings, preview):
+    """One adopted resolution without its roll call: what the UN press release
+    names, and what is not known, said as not known."""
+    t = p["tally"]
+    outside = 193 - sum(t.values())
+    chip = draft_chip(preview, p)
+    title = (findings["resolution_heading"].format_map(
+        {"year": iso(p["adopted"])[:4], **t}) if findings else p["symbol"])
+    release = (f'<a href="{esc(p["named_votes_source"])}">UN press release '
+               f'{esc(p["named_votes_symbol"])}</a>')
+    rows = "\n".join(
+        f'<tr><th scope="row">{label} ({n})</th><td>{names}</td></tr>'
+        for label, n, names in (
+            ("Yes", t["yes"], "This site does not have these names yet"),
+            ("No", t["no"], _named_links(p["named_votes"]["N"], votes, content_states)),
+            ("Abstain", t["abstain"], _named_links(p["named_votes"]["A"], votes, content_states)),
+            ("Not in the count", outside, "This site does not have these names yet")))
+    para = p.get("paragraph_shown")
+    para_html = ""
+    if para:
+        yes, no, abstain = p["paragraph_votes"][para["key"]]
+        para_html = (
+            f'<p>{esc(para["lead"])} “{esc(para["quote"])}”. {esc(para["scope"])} '
+            f'On that paragraph alone, {yes} states voted in favor, {no} against and {abstain} abstained. '
+            f'Those three numbers come from the <a href="{esc(p["tally_source"])}">UN\'s automatic '
+            'transcript</a> of the meeting, which is not an official record.</p>')
+    return f"""
+<section class="signal" id="{esc(dossier_render.pending_anchor(p))}">
+  <h2>{esc(title)}{chip}</h2>
+  <p class="res-symbol">{esc(p["symbol"])}</p>
+  <p>{esc(p["title"])}</p>
+  <p class="citation">Adopted {esc(iso(p["adopted"]))} · <a href="{esc(p["text_url"])}">Resolution text</a> · Count and names: {release}</p>
+  {tally_bar_html(t, rest="Not in the count")}
+  <p>This site can't show how every state voted yet. The UN press release names the states that voted No or abstained, but not the ones that voted Yes. Its count also leaves out {outside} of the 193 member states, and it doesn't say which.</p>
+  <table class="vote-table">
+{rows}
+  </table>
+  {para_html}
+</section>
+"""
+
+
+def votes_page(votes, content_states, preview, manifest=None):
+    pending = load_pending_votes(preview, manifest)
     copy = load_viz_copy(preview)
     rows, _ = viz_payload(votes, content_states, preview, copy)
     findings = load_findings(preview)
@@ -1198,12 +1264,20 @@ def votes_page(votes, content_states, preview):
   </table>
 </section>
 """)
+    later = "".join(
+        f'<p>The General Assembly adopted a fourth resolution, {esc(p["symbol"])}, on '
+        f'{dossier_render.long_date(p["adopted"])}. This site does not have every '
+        "state's vote on it yet, so the chart below stops at 2025. "
+        f'<a href="#{esc(dossier_render.pending_anchor(p))}">The count and the votes '
+        'known so far</a> are at the end of this page.</p>\n' for p in pending)
+    sections += [pending_vote_section(p, votes, content_states, findings, preview)
+                 for p in pending]
     body = f"""
 <h1>Recorded votes</h1>
-<p>The three UN General Assembly resolutions on lethal autonomous weapons, with
-every member state's vote. Taken from the official UN voting dataset. The
-extraction and the checks are in the open repository.</p>
-{assembly_figure_html(copy)}
+<p>Three UN General Assembly resolutions on lethal autonomous weapons, 2023 to
+2025, with every member state's vote. Taken from the official UN voting
+dataset. The extraction and the checks are in the open repository.</p>
+{later}{assembly_figure_html(copy)}
 {chr(10).join(sections)}
 {data_tag}
 """
@@ -1309,7 +1383,7 @@ def doctrine_signal(cs, sources, preview):
         note = "".join(
             f"<p class=\"citation\">{esc(n['note'])}</p>"
             for n in doctrine.get("context", [])
-            if n.get("note")
+            if n.get("note") and (preview or is_approved(n))
         )
         return f"""
 <div class="coverage-card">
@@ -1329,7 +1403,7 @@ def doctrine_signal(cs, sources, preview):
 </ul>
 """)
     for n in doctrine.get("context", []):
-        if n.get("note"):
+        if n.get("note") and (preview or is_approved(n)):
             parts.append(f'<p class="citation">Context: {esc(n["note"])}</p>')
     return "\n".join(parts) if parts else doctrine_signal({}, sources, preview)
 
@@ -1500,7 +1574,8 @@ def doctrine_timeline_html(name, cs, eras, preview):
 
 
 def state_page(iso3, entry, votes, cs, sources, preview, manifest, eras=None,
-               endorsements=None, sponsorships=None, coded=None, vote_source=""):
+               endorsements=None, sponsorships=None, coded=None, vote_source="",
+               pending=()):
     """The country dossier: the signature artifact (DESIGN v3). Five arena
     bands plus the corpus, server-rendered from the content YAML behind the
     approval gate; tools/dossier_render.py holds the render, this wires the
@@ -1525,7 +1600,7 @@ def state_page(iso3, entry, votes, cs, sources, preview, manifest, eras=None,
         iso3, name, entry["un_name"], entry, votes, cs, sources,
         endorsements, sponsorships, coded, preview, config.UPDATED_THROUGH,
         doctrine_timeline=doctrine_timeline_html(name, cs, eras, preview),
-        vote_source=vote_source,
+        vote_source=vote_source, pending=pending,
     )
     return page(
         name, body, current="", depth=1, preview=preview,
@@ -1789,7 +1864,7 @@ def _quadrant_svg(states, declaration, step_date):
     parts = [
         f'<svg id="quadrant-svg" class="quadrant-svg" viewBox="0 0 {QUAD_W} {QUAD_H}" '
         'role="img" aria-label="Scatter of all 193 member states: Yes votes on the '
-        'three UNGA resolutions against Political Declaration endorsement. The '
+        '2023, 2024 and 2025 UNGA resolutions against Political Declaration endorsement. The '
         'table below carries the same data.">'
     ]
     for row_y in (QUAD_ROW_ENDORSED, QUAD_ROW_NOT):
@@ -1878,8 +1953,8 @@ def quadrant_block(votes, content_states, declaration, instruments):
     return f"""
 <section class="signal" id="quadrant">
 <h2>The quadrant view</h2>
-<p>Each dot is a member state. Left to right: how many of the three UN
-resolutions on autonomous weapons the state voted Yes on. Bottom to top:
+<p>Each dot is a member state. Left to right: how many of the 2023,
+2024 and 2025 UN resolutions on autonomous weapons the state voted Yes on. Bottom to top:
 whether the state signed the US Political Declaration on Responsible Military
 Use of AI and Autonomy. The two axes are the two documents. The four regions
 have no names on purpose.</p>
@@ -1892,8 +1967,8 @@ have no names on purpose.</p>
 </div>
 <p class="citation">Type a state's name to ring its dot and filter the table
 below. Drag the timeline to step through the three vote dates and the four
-signing dates. Both need JavaScript. Without it, the chart shows the record
-as of {esc(config.UPDATED_THROUGH)} and the table lists every state.</p>
+signing dates. Both need JavaScript. Without it, the chart shows all of them
+and the table lists every state.</p>
 <div class="quadrant-scroll">
 {_quadrant_svg(states, declaration, last["date"])}
 </div>
@@ -2433,7 +2508,7 @@ def build(out_dir, preview=False):
         encoding="utf-8", newline="\n",
     )
     (out / "votes.html").write_text(
-        votes_page(votes, content_states, preview), encoding="utf-8", newline="\n"
+        votes_page(votes, content_states, preview, manifest), encoding="utf-8", newline="\n"
     )
     (out / "states.html").write_text(
         states_page(votes, content_states, preview), encoding="utf-8", newline="\n"
@@ -2512,8 +2587,11 @@ def build(out_dir, preview=False):
         encoding="utf-8", newline="\n",
     )
 
-    endorsements = load_endorsements()
-    sponsorships = load_sponsorships()
+    # Same gate as the instruments page: an unapproved list never reaches a
+    # state page (found 2026-12-22; the manifest had said "not rendered").
+    endorsements = [i for i in load_endorsements() if preview or is_approved(i)]
+    sponsorships = [r for r in load_sponsorships() if preview or is_approved(r)]
+    pending = load_pending_votes(preview)
     coded = dossier_render.coded_states(content_states, votes, preview)
     findings = load_findings(preview, manifest)
     vote_source = findings["source_votes"] if findings else ""
@@ -2523,7 +2601,7 @@ def build(out_dir, preview=False):
             state_page(iso3, entry, votes, cs, sources, preview, manifest,
                        eras=load_eras(iso3), endorsements=endorsements,
                        sponsorships=sponsorships, coded=coded,
-                       vote_source=vote_source),
+                       vote_source=vote_source, pending=pending),
             encoding="utf-8", newline="\n",
         )
 

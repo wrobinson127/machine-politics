@@ -39,6 +39,8 @@ def _approved_dates():
         for ev in conf.get("events") or []:
             if bs.is_approved(ev):
                 out.append((f"conference {ev['id']}", bs.iso(ev["date"])))
+    for p in bs.load_pending_votes(preview=False):
+        out.append((f"vote {p['key']}", bs.iso(p["adopted"])))
     return out
 
 
@@ -87,3 +89,10 @@ def test_the_conference_label_names_the_conference_log():
     for path in config.SITE_DIR.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
         assert text.count("Conference log through ") == text.count(label) == 2, path.name
+
+
+def test_state_timeline_axis_reaches_the_record():
+    """Marks past the end of the axis are drawn at its edge, on a wrong date.
+    Found 2026-12-22: the axis stopped at June 2026."""
+    from tools import dossier_render
+    assert dossier_render.CAD_END.isoformat() >= config.UPDATED_THROUGH

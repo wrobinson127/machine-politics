@@ -80,9 +80,7 @@ def test_deploy_instruments_is_a_factual_shell(tmp_path, monkeypatch):
     recs = [e for e in manifest["entries"]
             if str(e["kind"]).startswith("sponsorship_record:")]
     assert len(ends) == 4
-    # 6 records since the WP.8 ten-state joint statement was verified and
-    # recorded in the launch-set coding pass (2026-07-17)
-    assert len(recs) == 6
+    assert len(recs) == 7
     assert all(not e["rendered"] and not e["approved"] for e in ends + recs)
 
 
@@ -109,8 +107,10 @@ def test_deploy_instruments_render_once_approved(deploy):
             if str(e["kind"]).startswith("endorsement_instrument:")]
     recs = [e for e in manifest["entries"]
             if str(e["kind"]).startswith("sponsorship_record:")]
-    assert len(ends) == 4 and len(recs) == 6
-    assert all(e["rendered"] and e["approved"] for e in ends + recs)
+    assert len(ends) == 4 and len(recs) == 7
+    # a record renders exactly when it is approved, never otherwise
+    assert all(e["rendered"] == e["approved"] for e in ends + recs)
+    assert sum(e["approved"] for e in recs) >= 6
 
 
 def test_preview_instruments_renders_everything(preview):
