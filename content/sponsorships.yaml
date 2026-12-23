@@ -132,7 +132,7 @@ records:
     name: Co-sponsors of A/C.1/81/L.37 as tabled (became resolution 81/59)
     date: 2026-10-13
     url: https://documents.un.org/api/symbol/access?s=A/C.1/81/L.37&l=en
-    approved: false
+    approved: true
     note: >
       Sponsors as printed on the face of the tabled draft. States that joined
       later are not listed here.

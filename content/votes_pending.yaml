@@ -9,7 +9,7 @@
 # to config.LAWS_RESOLUTIONS, run the extractor, and delete the entry here.
 pending:
   - key: 81/59
-    approved: false
+    approved: true
     symbol: A/RES/81/59
     title: Lethal autonomous weapons systems
     adopted: 2026-12-03

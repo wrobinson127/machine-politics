@@ -474,7 +474,7 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.27.pdf"
       - label: "Conference document list, UNODA Meetings Place (submit date and author columns)"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true
 
   # Drafted 2026-12-23. Read in full from the links given. WP.30, 33, 41 and 42
   # carry no issue date on the face; WP.34 is dated 15 December 2026 and is in
@@ -504,4 +504,4 @@ events:
         url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.33.pdf"
       - label: "Conference document list, UNODA Meetings Place"
         url: "https://meetings.unoda.org/meeting/79323/documents"
-    approved: false
+    approved: true
