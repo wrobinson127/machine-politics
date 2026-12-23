@@ -419,6 +419,12 @@
    "approved": true,
    "kind": "position_codings",
    "rendered": true,
+   "state": "BHS"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
    "state": "BIH"
   },
   {
@@ -875,6 +881,18 @@
    "approved": true,
    "kind": "position_codings",
    "rendered": true,
+   "state": "IDN"
+  },
+  {
+   "approved": true,
+   "kind": "shift_events",
+   "rendered": true,
+   "state": "IDN"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
    "state": "IND"
   },
   {
@@ -1020,6 +1038,12 @@
    "kind": "position_codings",
    "rendered": true,
    "state": "LBN"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
+   "state": "LBR"
   },
   {
    "approved": true,

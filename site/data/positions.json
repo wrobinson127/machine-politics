@@ -237,11 +237,22 @@
    "as_of": "2026-10-19",
    "code": "NONE",
    "confidence": "INFERRED",
-   "current": true,
+   "current": false,
    "iso3": "BHS",
    "page": "https://machinepolitics.walker-robinson.com/state/BHS.html",
    "position": "No stated position",
    "sources": "",
+   "state": "Bahamas"
+  },
+  {
+   "as_of": "2026-10-23",
+   "code": "LBI-OPEN",
+   "confidence": "INFERRED",
+   "current": true,
+   "iso3": "BHS",
+   "page": "https://machinepolitics.walker-robinson.com/state/BHS.html",
+   "position": "Wants a treaty, terms open",
+   "sources": "https://transcripts.un.org/en/ga/c1/81/19",
    "state": "Bahamas"
   },
   {
@@ -930,11 +941,22 @@
    "as_of": "2024-10-24",
    "code": "LBI-OPEN",
    "confidence": "EXPLICIT",
-   "current": true,
+   "current": false,
    "iso3": "IDN",
    "page": "https://machinepolitics.walker-robinson.com/state/IDN.html",
    "position": "Wants a treaty, terms open",
    "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/Statement_by_Indonesia.pdf",
+   "state": "Indonesia"
+  },
+  {
+   "as_of": "2026-10-23",
+   "code": "LBI-BAN",
+   "confidence": "EXPLICIT",
+   "current": true,
+   "iso3": "IDN",
+   "page": "https://machinepolitics.walker-robinson.com/state/IDN.html",
+   "position": "Wants a treaty with bans",
+   "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/indonesia_5.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/indonesia_x.pdf",
    "state": "Indonesia"
   },
   {
@@ -1066,7 +1088,7 @@
    "iso3": "KEN",
    "page": "https://machinepolitics.walker-robinson.com/state/KEN.html",
    "position": "Wants a treaty with bans",
-   "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Eightieth_session_(2025)/Statement_Kenya_English.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/Statement_by_Kenya_UNGA79_1C.pdf",
+   "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Eightieth_session_(2025)/Statement_Kenya_English.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/Statement_by_Kenya_UNGA79_1C.pdf https://transcripts.un.org/en/ga/c1/81/17",
    "state": "Kenya"
   },
   {
@@ -1172,11 +1194,22 @@
    "as_of": "2026-10-19",
    "code": "NONE",
    "confidence": "INFERRED",
-   "current": true,
+   "current": false,
    "iso3": "LBR",
    "page": "https://machinepolitics.walker-robinson.com/state/LBR.html",
    "position": "No stated position",
    "sources": "",
+   "state": "Liberia"
+  },
+  {
+   "as_of": "2026-10-23",
+   "code": "LBI-OPEN",
+   "confidence": "INFERRED",
+   "current": true,
+   "iso3": "LBR",
+   "page": "https://machinepolitics.walker-robinson.com/state/LBR.html",
+   "position": "Wants a treaty, terms open",
+   "sources": "https://transcripts.un.org/en/ga/c1/81/19",
    "state": "Liberia"
   },
   {

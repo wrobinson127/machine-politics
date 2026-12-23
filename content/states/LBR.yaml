@@ -2,7 +2,7 @@
 iso3: LBR
 un_name: LIBERIA
 display_name: Liberia
-coverage_tier: votes_only
+coverage_tier: anchor
 
 position_codings:
   - code: NONE
@@ -15,8 +15,37 @@ position_codings:
     search_note: >
       Reviewed 2026-10-19: SG submissions under 78/241 (not among the replies in A/79/88) and 79/239 (no national file at the UNODA Eightieth session paths); First Committee official records A/C.1/78/PV.2 to PV.12 and PV.18 to PV.31 (2023); the 79th session records issued so far; UN machine transcripts of every 80th (2025) and 81st (2026) session First Committee meeting that has one; national statements posted on the UNODA documents library for the 78th to 81st sessions; transcripts of the 2026 CCW GGE sessions; the Vienna 2024 conference statements page. Liberia's 2024 First Committee conventional weapons statement (English) does not mention autonomous weapons. In 2026 Security Council debates (10228th meeting on AI, 23 Sept 2026, and an Arria-formula meeting, 16 Sept 2026; machine transcripts) Liberia said decisions on lethal force must never be left to autonomous algorithms and backed a Council working group on AI, but named no instrument on autonomous weapons. Liberia is a CCW High Contracting Party named in the 2026 African CCW states statement delivered by Sierra Leone, and an ECOWAS member (Freetown Communique); both are context only.
 
+  - code: LBI-OPEN
+    confidence: INFERRED
+    as_of: 2026-10-23
+    approved: true    # ruled 2026-12-23 (Walker, positions sheet); render follows approval of the PR text
+    scope_note: >
+      This reading rests only on the UN's automatic transcript of the
+      meeting, which is not an official record. The written statement the UN
+      has posted for Liberia from October 2026 does not mention
+      autonomous weapons.
+    rationale: >
+      In October 2026 Liberia told the UN First Committee that the laws of
+      war fully apply to autonomous weapons and that accountability cannot
+      be handed to machines. It said a legally binding instrument is the best
+      way to secure those principles. It did not say what the instrument
+      should ban, so on this site's scale it wants a treaty with the terms
+      left open.
+    evidence:
+      - source: un-c1-81-transcript-19
+        claim: Liberia says its principles on autonomous weapons are best secured by a binding instrument.
+        quote: "Liberia believes these principles are best secured through a legally binding instrument."
+        date: 2026-10-23
+        url: https://transcripts.un.org/en/ga/c1/81/19
+        lang: en
+        translation: none
+        confidence: INFERRED
+        kind: statement
+        note: "From the UN automatic transcript, speaker Liberia, 2:40:51. Not an official record."
+
 shift_events: []
 
 flags:
+  - "FIRST READING 2026-12-23: rests on a machine transcript alone. Ruling R1 bars that for a change of position; no stated position is a finding of absence, not a position, so no shift is recorded. It also asked the Review Conference to agree by consensus on future work. Replace with the written text or the official record (A/C.1/81/PV.19) when issued."
   - "Closest statement: Security Council transcript, 23 Sept 2026: 'Decisions involving the use of lethal force, the deprivation of human life, and the escalation of conflict must never be abdicated to autonomous algorithms.' A principle, not an instrument preference."
   - "Did not vote on 78/241; Yes on 79/62 and 80/57."

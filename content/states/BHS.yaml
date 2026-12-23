@@ -2,7 +2,7 @@
 iso3: BHS
 un_name: BAHAMAS
 display_name: Bahamas
-coverage_tier: votes_only
+coverage_tier: anchor
 
 position_codings:
   - code: NONE
@@ -29,7 +29,34 @@ position_codings:
       searched. Per a secondary tracker it joined the 70-state UNGA joint
       statement (Oct 2022) and the CARICOM Declaration (2023): context only.
 
+  - code: LBI-OPEN
+    confidence: INFERRED
+    as_of: 2026-10-23
+    approved: true    # ruled 2026-12-23 (Walker, positions sheet); render follows approval of the PR text
+    scope_note: >
+      This reading rests only on the UN's automatic transcript of the
+      meeting, which is not an official record. The written statement the UN
+      has posted for the Bahamas from October 2026 does not mention
+      autonomous weapons.
+    rationale: >
+      In October 2026 the Bahamas told the UN First Committee that it
+      supports efforts towards an international, legally binding instrument
+      on autonomous weapons. It did not say what the instrument should ban,
+      so on this site's scale it wants a treaty with the terms left open.
+    evidence:
+      - source: un-c1-81-transcript-19
+        claim: The Bahamas supports efforts towards a legally binding instrument on autonomous weapons.
+        quote: "My delegation therefore supports continued efforts towards an international, legally binding instrument that addresses the risks associated with autonomous weapons systems"
+        date: 2026-10-23
+        url: https://transcripts.un.org/en/ga/c1/81/19
+        lang: en
+        translation: none
+        confidence: INFERRED
+        kind: statement
+        note: "From the UN automatic transcript, speaker Bahamas, 2:34:45. Not an official record."
+
 shift_events: []
 
 flags:
+  - "FIRST READING 2026-12-23: rests on a machine transcript alone. Ruling R1 bars that for a change of position; no stated position is a finding of absence, not a position, so no shift is recorded. The speaker added that this is consistent with the CARICOM position. Replace with the written text or the official record (A/C.1/81/PV.19) when issued."
   - "Did not vote on 78/241."
