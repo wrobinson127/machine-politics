@@ -14,8 +14,8 @@ position_codings:
       convention's Review Conference should give the expert group a mandate to
       negotiate a legally binding instrument, possibly a new Protocol VI. In
       2024 it backed the UN Secretary-General's call for a legal framework by
-      2026. In the statements read, Belgium has not said what the treaty should
-      ban, so this is a treaty with terms open.
+      2026. In the statements read up to then, Belgium had not said what the
+      treaty should ban, so this is a treaty with terms open.
     evidence:
       - source: bel-c1-81-general-2026
         claim: Belgium calls for a mandate to negotiate a legally binding instrument, possibly a CCW Protocol VI.
@@ -51,9 +51,67 @@ position_codings:
         confidence: EXPLICIT
         kind: statement
 
-shift_events: []
+  - code: LBI-BAN
+    confidence: EXPLICIT
+    as_of: 2026-11-18
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
+    scope_note: >
+      The part about prohibitions comes from the seven-state paper,
+      not from a statement Belgium made alone. The paper proposes a
+      negotiating mandate; it is not a draft treaty text.
+    rationale: >
+      In November 2026 Belgium and six other states filed a paper
+      asking to negotiate a legally binding protocol that sets clear
+      prohibitions on some autonomous weapons and restrictions on
+      others. A month earlier Belgium had asked for a binding
+      instrument in its own statement, without saying what it should
+      ban. Together that is a treaty with bans.
+    evidence:
+      - source: ccw-revcon7-wp7-seven-states
+        claim: Belgium and six other states ask for a binding protocol with prohibitions.
+        quote: "the negotiation of a legally binding instrument, in the form of new Protocol, establishing clear prohibitions and restrictions applicable to LAWS"
+        date: 2026-11-18
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 8. Belgium is a named author."
+      - source: ccw-revcon7-wp7-seven-states
+        claim: The paper sets out the two-tier approach, bans on some systems and limits on others.
+        quote: "the negotiations should aim at establishing clear prohibitions on certain LAWS and restrictions on the development and use of other LAWS"
+        date: 2026-11-18
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 17."
+
+shift_events:
+  - state: BEL
+    date: 2026-11-18
+    from: LBI-OPEN
+    to: LBI-BAN
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
+    rationale: >
+      The seven-state paper is the first record read here in which
+      Belgium says the treaty should contain prohibitions. The date
+      marks that paper, not necessarily the day the position changed.
+    evidence:
+      - source: ccw-revcon7-wp7-seven-states
+        claim: Belgium and six other states ask for a binding protocol with prohibitions.
+        quote: "the negotiation of a legally binding instrument, in the form of new Protocol, establishing clear prohibitions and restrictions applicable to LAWS"
+        date: 2026-11-18
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 8. Belgium is a named author."
 
 flags:
+  - "COUNTRY REVIEW 2026-12-22: proposed LBI-BAN under ruling R2 (a co-written paper counts when it states an instrument preference). Blind reader agreed (medium) but notes the rules do not settle whether R2 covers a mandate proposal, or whether the tier is EXPLICIT or INFERRED."
   - "as_of is the first statement read that says 'legally binding' in Belgium's own words (October 2026). The October 2024 statement backs a 'legal framework' by 2026, which the analyst may judge enough to date the reading to 2024-10-14."
   - "Possible LBI-BAN: Belgium aligns with EU statements that back the two-tier approach, and it associated with the Vienna 2024 chair's summary (prohibitions plus regulations). Both corroborate only (R3, endorsement rule). No Belgian national text stating prohibitions was found."
   - "Belgium did not file a national reply under 78/241 (not in A/79/88's list; the EU replied). Co-author of CCW/GGE.1/2024/WP.5 (bias paper, no instrument preference) and co-submitter of CCW/MSP/2025/WP.5 (rolling text is a sufficient basis); context only."

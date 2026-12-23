@@ -14,7 +14,7 @@ position_codings:
       First Committee in 2023 it backed a stronger mandate for the
       Geneva weapons convention's expert group, one that may lead to
       negotiations on a new international instrument, and in 2025 it
-      welcomed the group's progress. It has not said whether that
+      welcomed the group's progress. It had not then said whether that
       instrument should be binding or what it should ban.
     evidence:
       - source: svn-c1-78-cluster4-2023
@@ -40,9 +40,75 @@ position_codings:
         confidence: INFERRED
         kind: statement
 
-shift_events: []
+  - code: LBI-OPEN
+    confidence: EXPLICIT
+    as_of: 2026-11-26
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
+    rationale: >
+      In its working paper for the November 2026 Review Conference,
+      Slovenia said clear, legally binding rules are needed and backed
+      a two-year mandate to negotiate a new protocol. The paper says
+      the protocol must safeguard human control and accountability. It
+      does not say what the protocol should ban, so this is a treaty
+      with terms open.
+    evidence:
+      - source: svn-ccw-revcon7-wp19
+        claim: Slovenia says clear, legally binding rules are needed.
+        quote: "we now need clear, legally binding rules for LAWS that complement existing IHL"
+        date: 2026-11-26
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.19.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 7."
+      - source: svn-ccw-revcon7-wp19
+        claim: Slovenia backs a mandate to negotiate a new protocol.
+        quote: "to task the GGE with negotiating a new Protocol over the next two years"
+        date: 2026-11-26
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.19.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 8."
+
+shift_events:
+  - state: SVN
+    date: 2026-11-26
+    from: AMBIG
+    to: LBI-OPEN
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
+    rationale: >
+      In 2023 Slovenia backed a possible new instrument without saying
+      whether it should be binding. Its Review Conference paper is the
+      first record read here that says legally binding. The date is
+      the paper's issue date; the conference sat from 16 to 20
+      November.
+    evidence:
+      - source: svn-ccw-revcon7-wp19
+        claim: Slovenia says clear, legally binding rules are needed.
+        quote: "we now need clear, legally binding rules for LAWS that complement existing IHL"
+        date: 2026-11-26
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.19.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 7."
+      - source: svn-ccw-revcon7-wp19
+        claim: Slovenia backs a mandate to negotiate a new protocol.
+        quote: "to task the GGE with negotiating a new Protocol over the next two years"
+        date: 2026-11-26
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.19.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 8."
 
 flags:
+  - "COUNTRY REVIEW 2026-12-22: proposed LBI-OPEN EXPLICIT with a shift. Blind reader agreed (high). Against: the paper cites the landmine and blinding-laser protocols, which hints at bans, but never says prohibit about autonomous weapons."
   - "Audit correction 2026-10-19: was CCW-ONLY. Naming a new instrument with its form open reads AMBIG, as for Croatia, Bangladesh and Greece."
   - "Weighing: CCW-ONLY vs AMBIG vs LBI-OPEN. Slovenia supports negotiating 'a new international instrument' under a stronger CCW mandate, form unstated. Chose CCW-ONLY because every statement is framed around the Geneva mandate; AMBIG ('instrument, nature open', as drafted for HRV) is the close alternative. Not LBI-OPEN: the word binding never appears in a document opened here."
   - "Not opened: a secondary tracker cites a Slovenian statement at the 2021 CCW Sixth Review Conference hoping for 'a legal instrument to prohibit or regulate'. Its only source is an unofficial speech-to-text page. If an official record exists it could move Slovenia to LBI-BAN or AMBIG; that reading would be PROVISIONAL until the document is obtained."

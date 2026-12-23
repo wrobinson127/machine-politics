@@ -347,6 +347,18 @@
    "approved": true,
    "kind": "position_codings",
    "rendered": true,
+   "state": "BEL"
+  },
+  {
+   "approved": true,
+   "kind": "shift_events",
+   "rendered": true,
+   "state": "BEL"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
    "state": "BEN"
   },
   {
@@ -911,6 +923,12 @@
    "approved": true,
    "kind": "position_codings",
    "rendered": true,
+   "state": "JPN"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
    "state": "KAZ"
   },
   {
@@ -966,6 +984,12 @@
    "kind": "position_codings",
    "rendered": true,
    "state": "LAO"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
+   "state": "LBN"
   },
   {
    "approved": true,
@@ -1068,6 +1092,12 @@
    "kind": "doctrine",
    "rendered": false,
    "state": "MDG"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
+   "state": "MDV"
   },
   {
    "approved": true,
@@ -1199,12 +1229,6 @@
    "approved": true,
    "kind": "position_codings",
    "rendered": true,
-   "state": "NOR"
-  },
-  {
-   "approved": false,
-   "kind": "position_codings",
-   "rendered": false,
    "state": "NOR"
   },
   {
@@ -1450,6 +1474,18 @@
   {
    "approved": true,
    "kind": "position_codings",
+   "rendered": true,
+   "state": "SVN"
+  },
+  {
+   "approved": true,
+   "kind": "position_codings",
+   "rendered": true,
+   "state": "SVN"
+  },
+  {
+   "approved": true,
+   "kind": "shift_events",
    "rendered": true,
    "state": "SVN"
   },

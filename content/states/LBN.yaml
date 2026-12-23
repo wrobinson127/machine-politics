@@ -64,9 +64,44 @@ position_codings:
         confidence: INFERRED
         kind: statement
 
+  - code: LBI-BAN
+    confidence: EXPLICIT
+    as_of: 2026-11-25
+    approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
+    rationale: >
+      In its working paper for the November 2026 Review Conference,
+      Lebanon said in English that it supports a legally binding
+      instrument under the Geneva weapons convention containing
+      prohibitions and regulations. It said systems that cannot be
+      used within the laws of war should be prohibited and all others
+      regulated. This is the position its Arabic submission of 2024
+      pointed to, now stated directly.
+    evidence:
+      - source: lbn-ccw-revcon7-wp20
+        claim: Lebanon supports a binding instrument with prohibitions and regulations.
+        quote: "Lebanon supports a strengthened mandate to pursue a legally binding instrument under the Convention, containing prohibitions and regulations"
+        date: 2026-11-25
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.20.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 8."
+      - source: lbn-ccw-revcon7-wp20
+        claim: Lebanon says what the instrument should prohibit.
+        quote: "Such an instrument should prohibit systems that cannot be used in compliance with international humanitarian law and regulate all others"
+        date: 2026-11-25
+        url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.20.pdf
+        lang: en
+        translation: none
+        confidence: EXPLICIT
+        kind: working_paper
+        note: "Paragraph 9."
+
 shift_events: []
 
 flags:
+  - "COUNTRY REVIEW 2026-12-22: category unchanged, confidence INFERRED to EXPLICIT, so no shift event. Blind reader agreed (high). Against: paragraph 8 leans on the NAM and Arab Group position, but paragraph 9 is Lebanon's own text."
   - "The submission is scanned and stored upside down in the PDF; it was read from the page images. It is not in the A/79/88 annex (posted 1 July 2024, after the report closed). The Arabic text is undated; 24 June 2024 is the date on the signed English cover note."
   - "The ban Lebanon names is interim ('for now, until regulated through an international agreement'), joined to a call for a binding CCW protocol. LBI-BAN fits the rubric; the analyst may prefer to note that the ban is framed as a stopgap rather than a permanent prohibition."
   - "UNODA indexes the 2025 statement on 16 October; the text is dated 15 October 2025 on its face. The UN transcript of the 2025 general debate (meeting 8) carries the same passage in English interpretation. The 2023 English statement uses 'insure' as in the original."

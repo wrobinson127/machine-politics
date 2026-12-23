@@ -160,11 +160,22 @@
    "as_of": "2026-10-09",
    "code": "LBI-OPEN",
    "confidence": "EXPLICIT",
-   "current": true,
+   "current": false,
    "iso3": "BEL",
    "page": "https://machinepolitics.walker-robinson.com/state/BEL.html",
    "position": "Wants a treaty, terms open",
    "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/Belgium.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/Statement_by_Belgium_UNGA79_1C.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Eightieth_session_(2025)/Belgium_4.pdf",
+   "state": "Belgium"
+  },
+  {
+   "as_of": "2026-11-18",
+   "code": "LBI-BAN",
+   "confidence": "EXPLICIT",
+   "current": true,
+   "iso3": "BEL",
+   "page": "https://machinepolitics.walker-robinson.com/state/BEL.html",
+   "position": "Wants a treaty with bans",
+   "sources": "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf",
    "state": "Belgium"
   },
   {
@@ -1018,11 +1029,22 @@
    "as_of": "2023-03-13",
    "code": "AMBIG",
    "confidence": "AMBIGUOUS",
-   "current": true,
+   "current": false,
    "iso3": "JPN",
    "page": "https://machinepolitics.walker-robinson.com/state/JPN.html",
    "position": "Unclear or shifting",
    "sources": "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_(2023)/CCW_GGE1_2023_WP.4_Rev1.pdf https://documents.un.org/api/symbol/access?s=CCW/GGE.1/2023/WP.4/Rev.2&l=en https://documents.un.org/api/symbol/access?s=CCW/GGE.1/2025/WP.7&l=en",
+   "state": "Japan"
+  },
+  {
+   "as_of": "2024-05-24",
+   "code": "REG-SOFT",
+   "confidence": "EXPLICIT",
+   "current": true,
+   "iso3": "JPN",
+   "page": "https://machinepolitics.walker-robinson.com/state/JPN.html",
+   "position": "Wants new rules, not a treaty",
+   "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Japan-EN.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/japan_c.pdf",
    "state": "Japan"
   },
   {
@@ -1128,11 +1150,22 @@
    "as_of": "2024-06-24",
    "code": "LBI-BAN",
    "confidence": "INFERRED",
-   "current": true,
+   "current": false,
    "iso3": "LBN",
    "page": "https://machinepolitics.walker-robinson.com/state/LBN.html",
    "position": "Wants a treaty with bans",
    "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Ninth_session_(2024)/78-241-Lebanon-AR.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Eighth_session_(2023)/lebanon.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Eightieth_session_(2025)/lebanon_16.10.pdf",
+   "state": "Lebanon"
+  },
+  {
+   "as_of": "2026-11-25",
+   "code": "LBI-BAN",
+   "confidence": "EXPLICIT",
+   "current": true,
+   "iso3": "LBN",
+   "page": "https://machinepolitics.walker-robinson.com/state/LBN.html",
+   "position": "Wants a treaty with bans",
+   "sources": "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.20.pdf",
    "state": "Lebanon"
   },
   {
@@ -1282,11 +1315,22 @@
    "as_of": "2026-10-13",
    "code": "AMBIG",
    "confidence": "AMBIGUOUS",
-   "current": true,
+   "current": false,
    "iso3": "MDV",
    "page": "https://machinepolitics.walker-robinson.com/state/MDV.html",
    "position": "Unclear or shifting",
    "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/Maldives.pdf",
+   "state": "Maldives"
+  },
+  {
+   "as_of": "2026-10-22",
+   "code": "LBI-BAN",
+   "confidence": "EXPLICIT",
+   "current": true,
+   "iso3": "MDV",
+   "page": "https://machinepolitics.walker-robinson.com/state/MDV.html",
+   "position": "Wants a treaty with bans",
+   "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/maldives_c.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/Maldives.pdf",
    "state": "Maldives"
   },
   {
@@ -1489,13 +1533,13 @@
   },
   {
    "as_of": "2024-08-26",
-   "code": "LBI-OPEN",
+   "code": "LBI-BAN",
    "confidence": "EXPLICIT",
    "current": true,
    "iso3": "NOR",
    "page": "https://machinepolitics.walker-robinson.com/state/NOR.html",
-   "position": "Wants a treaty, terms open",
-   "sources": "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_(2024)/2024-08-26_Norway_CCW_GGE_LAWS_2nd_session_general_statement.pdf",
+   "position": "Wants a treaty with bans",
+   "sources": "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_(2024)/2024-08-26_Norway_CCW_GGE_LAWS_2nd_session_general_statement.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/Norway_C.pdf",
    "state": "Norway"
   },
   {
@@ -1854,11 +1898,22 @@
    "as_of": "2023-10-23",
    "code": "AMBIG",
    "confidence": "AMBIGUOUS",
-   "current": true,
+   "current": false,
    "iso3": "SVN",
    "page": "https://machinepolitics.walker-robinson.com/state/SVN.html",
    "position": "Unclear or shifting",
    "sources": "https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Eighth_session_(2023)/Slovenia_en.pdf https://docs-library.unoda.org/General_Assembly_First_Committee_-Eightieth_session_(2025)/slovenia_eng.pdf",
+   "state": "Slovenia"
+  },
+  {
+   "as_of": "2026-11-26",
+   "code": "LBI-OPEN",
+   "confidence": "EXPLICIT",
+   "current": true,
+   "iso3": "SVN",
+   "page": "https://machinepolitics.walker-robinson.com/state/SVN.html",
+   "position": "Wants a treaty, terms open",
+   "sources": "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.19.pdf",
    "state": "Slovenia"
   },
   {
@@ -2214,5 +2269,5 @@
    "state": "Zimbabwe"
   }
  ],
- "updated_through": "2026-11-20"
+ "updated_through": "2026-11-26"
 }

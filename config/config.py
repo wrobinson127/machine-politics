@@ -197,7 +197,11 @@ TIMELINE_START_YEAR = 2013
 # It is not the vote-dataset snapshot date; that is UN_DATASET_DOWNLOADED_ON
 # and the dataset version named on the methodology page. A test holds this
 # at or after every approved as_of, so it cannot quietly fall behind.
-UPDATED_THROUGH = "2026-11-20"
+UPDATED_THROUGH = "2026-11-26"
+# The date of the latest approved entry in the conference log. The header and
+# footer show it. State papers issued after the conference can make
+# UPDATED_THROUGH later than this. A test holds it to the log.
+CONFERENCE_LOG_THROUGH = "2026-11-20"
 # The date of the last full review of every state's reading. The header, footer
 # and figure captions show it. Set it by hand after a full review only: a new
 # reading for one state carries its own date on that state's page and in the
