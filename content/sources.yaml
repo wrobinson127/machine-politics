@@ -1711,6 +1711,40 @@ sources:
     type: statement
     lang: en
     accessed: 2026-10-19
+  - id: idn-c1-81-cluster5-2026
+    title: Statement by Indonesia, First Committee, other disarmament measures and international security (cluster 5), 81st session
+    publisher: Permanent Mission of Indonesia to the United Nations, via UNODA Meetings Place
+    date: 2026-10-23
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/indonesia_5.pdf
+    type: statement
+    lang: en
+    accessed: 2026-12-23
+  - id: idn-c1-81-cluster4-2026
+    title: Statement by Indonesia, First Committee, thematic debate on conventional weapons (cluster 4), 81st session
+    publisher: Permanent Mission of Indonesia to the United Nations, via UNODA Meetings Place
+    date: 2026-10-22
+    url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/indonesia_x.pdf
+    type: statement
+    lang: en
+    accessed: 2026-12-23
+  - id: un-c1-81-transcript-17
+    title: General Assembly First Committee, 81st session, 17th meeting, automatic
+      speech recognition transcript
+    publisher: United Nations (transcripts.un.org)
+    date: 2026-10-22
+    url: https://transcripts.un.org/en/ga/c1/81/17
+    type: transcript
+    lang: en
+    accessed: 2026-12-23
+  - id: un-c1-81-transcript-19
+    title: General Assembly First Committee, 81st session, 19th meeting, automatic
+      speech recognition transcript
+    publisher: United Nations (transcripts.un.org)
+    date: 2026-10-23
+    url: https://transcripts.un.org/en/ga/c1/81/19
+    type: transcript
+    lang: en
+    accessed: 2026-12-23
   - id: zaf-ccw-revcon6-2021
     title: South African statement to the Sixth Review Conference of the High Contracting Parties to the CCW
     publisher: Government of South Africa, via UNODA

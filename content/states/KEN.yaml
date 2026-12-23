@@ -14,7 +14,10 @@ position_codings:
       negotiate a legally binding instrument with clear prohibitions and
       robust regulations on autonomous weapons. A year earlier it had called
       for a robust international regulatory framework. On this site's scale
-      that is a treaty with bans.
+      that is a treaty with bans. In October 2026, according to the UN's
+      automatic transcript, Kenya still called for prohibitions but said it
+      does not advocate negotiating a new treaty. This site has not found a
+      written version, so the reading has not changed.
     evidence:
       - source: ken-c1-80-general-debate-2025
         claim: Kenya calls for negotiating a legally binding instrument containing prohibitions and regulations.
@@ -34,10 +37,31 @@ position_codings:
         translation: none
         confidence: EXPLICIT
         kind: statement
+      - source: un-c1-81-transcript-17
+        claim: In October 2026 Kenya still called for prohibitions.
+        quote: "Kenya, therefore, calls for prohibitions on systems that operate without meaningful human control"
+        date: 2026-10-22
+        url: https://transcripts.un.org/en/ga/c1/81/17
+        lang: en
+        translation: none
+        confidence: INFERRED
+        kind: statement
+        note: "From the UN automatic transcript, speaker Kenya, 44:19. Not an official record."
+      - source: un-c1-81-transcript-17
+        claim: In October 2026 Kenya said it does not advocate negotiating a new treaty.
+        quote: "Kenya supports multilateral cooperation on military artificial intelligence and autonomy, but do not advocate negotiating a new treaty."
+        date: 2026-10-22
+        url: https://transcripts.un.org/en/ga/c1/81/17
+        lang: en
+        translation: none
+        confidence: INFERRED
+        kind: statement
+        note: "From the UN automatic transcript, speaker Kenya, 44:19. Not an official record."
 
 shift_events: []
 
 flags:
+  - "RULED 2026-12-23 (analyst): keep LBI-BAN and state the October 2026 transcript on the page. Ruling R1 bars a change on a transcript alone. Retrieval target: the written statement or A/C.1/81/PV.17."
   - "The 2025 statement's face is dated 13 October 2025; the UNODA listing shows 14 October 2025. as_of uses the face date."
   - "The brief said Kenya has spoken at the CCW. I could not find any Kenyan CCW statement: Kenya appears in none of the meetings.unoda.org statement listings for the GGE on LAWS 2023 to 2026 or the 2026 PrepCom, nor in the eight 2025 to 2026 GGE and PrepCom machine transcripts I checked. Secondary sources say Kenya is not a CCW High Contracting Party. If the analyst knows of a Kenyan CCW statement, it is the retrieval target."
   - "The 2024 wording ('robust international regulatory framework') does not say binding. I did not treat 2024 to 2025 as a shift, because 2024 states no instrument type; the analyst could alternatively date an LBI-BAN reading only from 2025 and leave 2024 as context, which is what this draft does."
