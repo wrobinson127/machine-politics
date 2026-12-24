@@ -10,13 +10,17 @@ The site went live on 14 September 2026, and its first fixes came on 19 October.
 
 ## Corrections
 
+### 24 December 2026: Who proposes the positions
+
+The About and Methodology pages said that no software classifies positions and that every judgment was Walker Robinson's own. That was wrong. AI tools find the statements, propose a position for each country and draft the text, and he approves or changes each position. Both pages now say so. No country's position changed. [The fix](https://github.com/wrobinson127/machine-politics/pull/42)
+
 ### Fixed when this list went up: Two claims on the Methodology page
 
 The Methodology page said the site had read every country's own statements. When it first said so, on 19 October, nine countries' pages said theirs had not been read. Four still did when this was fixed: Czechia, Estonia, Latvia and Poland. Some other statements could not be opened. The page also said every signing list had an archived copy. From 23 December one did not, the list of countries that first sponsored that month's UN resolution. The page now names those four countries and that list, and it lists every country whose position rests only on papers written with others. [The fix](https://github.com/wrobinson127/machine-politics/pull/40)
 
 ### 23 December 2026: Notes published without approval
 
-The About page says a person reads and approves every sentence of analysis before it goes live. Nine background notes on military policy, on the pages for France, the United Kingdom and the United States, had been online since launch without being marked as approved. They were taken down for that reason, not because a mistake was found in them, and the check that blocks unapproved text now covers notes like these. [The nine notes and the fix](https://github.com/wrobinson127/machine-politics/pull/37)
+The About page said a person reads and approves every sentence of analysis before it goes live. Nine background notes on military policy, on the pages for France, the United Kingdom and the United States, had been online since launch without being marked as approved. They were taken down for that reason, not because a mistake was found in them, and the check that blocks unapproved text now covers notes like these. [The nine notes and the fix](https://github.com/wrobinson127/machine-politics/pull/37)
 
 ### 23 December 2026: A label that said too much about what countries signed
 

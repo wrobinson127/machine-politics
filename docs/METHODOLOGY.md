@@ -67,9 +67,9 @@ Rules that hold the model honest, all validator-enforced:
 
 ## The approval gate
 
-The analyst of record is Walker Robinson. Tooling drafts and checks; it does not decide. Every claim-bearing entry carries an explicit `approved` flag, authored false. The site build hard-excludes unapproved entries from the deploy artifact, writes a manifest of what rendered, refuses to build if any unapproved entry slipped through, and CI asserts the artifact is byte-identical to a fresh rebuild. A separate preview mode renders drafts behind an unmistakable banner, on localhost only, and never deploys.
+The analyst of record is Walker Robinson. AI tools find statements, propose a position for each state and draft the text. He approves or changes each position. Every claim-bearing entry carries an explicit `approved` flag, authored false. The site build hard-excludes unapproved entries from the deploy artifact, writes a manifest of what rendered, refuses to build if any unapproved entry slipped through, and CI asserts the artifact is byte-identical to a fresh rebuild. A separate preview mode renders drafts behind an unmistakable banner, on localhost only, and never deploys.
 
-There is no automated or model-assisted position classification. The publishing pipeline makes no model calls. The site runs on $0 infrastructure.
+Position classification is model-assisted. The publishing pipeline makes no model calls. The site runs on $0 infrastructure.
 
 ## Design rules that carry meaning
 

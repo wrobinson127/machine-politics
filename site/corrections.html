@@ -19,7 +19,7 @@
 <script>document.documentElement.className = "js";</script>
 <link rel="preload" href="assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=b411cddf35">
-<link rel="stylesheet" href="css/site.css?v=2845ee2820">
+<link rel="stylesheet" href="css/site.css?v=a8d330866b">
 <link rel="icon" href="assets/favicon.svg?v=45271e5daa" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
@@ -27,7 +27,10 @@
 <body>
 <header class="masthead">
   <div class="shell masthead-inner">
-    <a class="wordmark" href="index.html">Machine Politics</a>
+    <div class="title-block">
+      <a class="wordmark" href="index.html">Machine Politics</a>
+      <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>
+    </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="primary" id="site-nav" aria-label="Site">
       <a href="index.html">Map</a>
@@ -35,6 +38,7 @@
       <a href="states.html">Countries</a>
       <a href="conference.html">Conference</a>
       <a href="methodology.html" aria-current="true">Method</a>
+      <a class="menu-byline" href="https://www.walker-robinson.com">By Walker Robinson</a>
     </nav>
   </div>
 </header>
@@ -45,10 +49,12 @@
 <p>A country changing its position is not a correction, and neither is a new vote or a new paper. Those go on the country&#x27;s own page. Typos and layout fixes are not listed. Dates are US Eastern time.</p>
 <p>The site went live on 14 September 2026, and its first fixes came on 19 October. For another month this page still said there was nothing to correct. After that it was blank except for a placeholder, until this list went up. The site also promised a notice on the page of any country whose position was replaced. That notice was never built, so replaced positions are recorded here instead.</p>
 <h2>Corrections</h2>
+<h3>24 December 2026: Who proposes the positions</h3>
+<p>The About and Methodology pages said that no software classifies positions and that every judgment was Walker Robinson&#x27;s own. That was wrong. AI tools find the statements, propose a position for each country and draft the text, and he approves or changes each position. Both pages now say so. No country&#x27;s position changed. <a href="https://github.com/wrobinson127/machine-politics/pull/42">The fix</a></p>
 <h3>Fixed when this list went up: Two claims on the Methodology page</h3>
 <p>The Methodology page said the site had read every country&#x27;s own statements. When it first said so, on 19 October, nine countries&#x27; pages said theirs had not been read. Four still did when this was fixed: Czechia, Estonia, Latvia and Poland. Some other statements could not be opened. The page also said every signing list had an archived copy. From 23 December one did not, the list of countries that first sponsored that month&#x27;s UN resolution. The page now names those four countries and that list, and it lists every country whose position rests only on papers written with others. <a href="https://github.com/wrobinson127/machine-politics/pull/40">The fix</a></p>
 <h3>23 December 2026: Notes published without approval</h3>
-<p>The About page says a person reads and approves every sentence of analysis before it goes live. Nine background notes on military policy, on the pages for France, the United Kingdom and the United States, had been online since launch without being marked as approved. They were taken down for that reason, not because a mistake was found in them, and the check that blocks unapproved text now covers notes like these. <a href="https://github.com/wrobinson127/machine-politics/pull/37">The nine notes and the fix</a></p>
+<p>The About page said a person reads and approves every sentence of analysis before it goes live. Nine background notes on military policy, on the pages for France, the United Kingdom and the United States, had been online since launch without being marked as approved. They were taken down for that reason, not because a mistake was found in them, and the check that blocks unapproved text now covers notes like these. <a href="https://github.com/wrobinson127/machine-politics/pull/37">The nine notes and the fix</a></p>
 <h3>23 December 2026: A label that said too much about what countries signed</h3>
 <p>Every country&#x27;s page has a column listing the UN resolutions it co-sponsored and the joint papers and statements it put its name to. The site described all of them as &quot;seeking a binding instrument&quot;. Some do not. One is a 2025 paper, written by the United States, Japan and others, that never says what kind of agreement it wants. The label now only says what the list contains. <a href="https://github.com/wrobinson127/machine-politics/pull/37">The fix</a></p>
 <h3>23 December 2026: Marks in the wrong place on timelines</h3>
@@ -98,7 +104,6 @@
       <li>Every position links to a dated source</li>
     </ul>
     <p>Vote data from the UN General Assembly voting dataset. © United Nations, 2026, <a href="https://digitallibrary.un.org">digitallibrary.un.org</a>. Reuse terms in <a href="https://github.com/wrobinson127/machine-politics">the repository</a>.</p>
-    <p>Machine Politics is researched and written by <a href="https://walker-robinson.com">Walker Robinson</a>.</p>
   </div>
 </footer>
 <script src="js/site.js?v=406abffa79" defer></script>

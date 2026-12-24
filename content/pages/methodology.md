@@ -72,7 +72,7 @@ Government web addresses die when governments change. {{archived-copies}} The bu
 
 ## Who decides, and how
 
-Walker Robinson makes every judgment call. Software drafts, checks, and formats. It never decides. No position, shift, policy claim, or sentence of analysis is published without his explicit approval, and the build refuses to ship anything unapproved. No software classifies positions, and the published site makes no AI calls. It runs on $0 of infrastructure.
+AI tools find statements, propose a position for each country and draft the text. Walker Robinson approves or changes each position. The build rejects any position, shift, policy claim, or sentence of analysis that is not marked as approved. The published site makes no AI calls. It runs on $0 of infrastructure.
 
 ## Corrections
 

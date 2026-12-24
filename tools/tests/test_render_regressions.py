@@ -30,4 +30,16 @@ def test_resolution_symbols_are_not_double_prefixed(deploy):
 def test_every_page_carries_the_byline(deploy):
     for name in ("index.html", "votes.html", "state/USA.html", "404.html"):
         text = (deploy / name).read_text(encoding="utf-8")
-        assert "researched and written by" in text and "Walker Robinson" in text, name
+        header = text[text.index("<header"):text.index("</header>")]
+        assert header.count('href="https://www.walker-robinson.com">By Walker Robinson</a>') == 2, name
+
+
+def test_no_page_denies_that_ai_tools_propose_positions(deploy):
+    """AI tools propose positions, so no page may say otherwise. The
+    corrections page reports the old claim."""
+    for f in deploy.rglob("*.html"):
+        if f == deploy / "corrections.html":
+            continue
+        text = f.read_text(encoding="utf-8")
+        for claim in ("No software classifies", "every judgment call", "Every judgment call", "researched and written by"):
+            assert claim not in text, (f.name, claim)

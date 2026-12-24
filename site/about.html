@@ -19,7 +19,7 @@
 <script>document.documentElement.className = "js";</script>
 <link rel="preload" href="assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=b411cddf35">
-<link rel="stylesheet" href="css/site.css?v=2845ee2820">
+<link rel="stylesheet" href="css/site.css?v=a8d330866b">
 <link rel="icon" href="assets/favicon.svg?v=45271e5daa" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
@@ -27,7 +27,10 @@
 <body>
 <header class="masthead">
   <div class="shell masthead-inner">
-    <a class="wordmark" href="index.html">Machine Politics</a>
+    <div class="title-block">
+      <a class="wordmark" href="index.html">Machine Politics</a>
+      <a class="byline" href="https://www.walker-robinson.com">By Walker Robinson</a>
+    </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="primary" id="site-nav" aria-label="Site">
       <a href="index.html">Map</a>
@@ -35,6 +38,7 @@
       <a href="states.html">Countries</a>
       <a href="conference.html">Conference</a>
       <a href="methodology.html" aria-current="true">Method</a>
+      <a class="menu-byline" href="https://www.walker-robinson.com">By Walker Robinson</a>
     </nav>
   </div>
 </header>
@@ -44,10 +48,10 @@
 <p>Machine Politics records where every country stands on autonomous weapons, and how those positions shift over time. For each country it tracks five things: how it voted at the UN, what pledges it signed, what resolutions and papers it co-sponsored, what its officials have said, and what rules it has written for its own military.</p>
 <p>The site takes no position on whether autonomous weapons should be banned or regulated. It records who says what.</p>
 <h2>Who makes this</h2>
-<p>Machine Politics is researched and written by Walker Robinson, who works on AI policy and national security, including autonomous weapons. Every judgment call here is his own. Every position shows the rule it was judged against and the document it came from. More of his work is at <a href="https://walker-robinson.com">walker-robinson.com</a>.</p>
-<p>Every position on this site links to a dated primary source, quoted where an English text exists, and every one was approved by Walker before it went live. The <a href="methodology.html">methodology page</a> explains the rubric, the evidence rules, and what the site does when a country&#x27;s words point both ways.</p>
+<p>Machine Politics is made by Walker Robinson, who works on AI policy and national security, including autonomous weapons. Every position shows the rule it was judged against and the document it came from. More of his work is at <a href="https://www.walker-robinson.com">walker-robinson.com</a>.</p>
+<p>Every position on this site links to a dated primary source, quoted where an English text exists. The <a href="methodology.html">methodology page</a> explains the rubric, the evidence rules, and what the site does when a country&#x27;s words point both ways.</p>
 <h2>How it is made</h2>
-<p>AI tools were used to build this site, and here is exactly where. They draft, check, and format. They never decide. Every position, every shift, and every sentence of analysis was read and approved by a person before it went live, and the build refuses to ship anything that was not. No software classifies positions, and the published site makes no AI calls.</p>
+<p>AI tools find governments&#x27; statements, propose a position for each country and draft the text. Walker Robinson approves or changes each position. The build rejects any position, shift or analysis that is not marked as approved. The published site makes no AI calls.</p>
 <p>$0 infrastructure. Static pages, no tracking, no ads, no accounts.</p>
 <h2>Contact and corrections</h2>
 <p>The <a href="corrections.html">corrections page</a> lists what this site got wrong and how it was fixed. Found an error? Report it by opening an issue in the repository. Corrections happen in public, on the record, not by private email.</p></article>
@@ -63,7 +67,6 @@
       <li>Every position links to a dated source</li>
     </ul>
     <p>Vote data from the UN General Assembly voting dataset. © United Nations, 2026, <a href="https://digitallibrary.un.org">digitallibrary.un.org</a>. Reuse terms in <a href="https://github.com/wrobinson127/machine-politics">the repository</a>.</p>
-    <p>Machine Politics is researched and written by <a href="https://walker-robinson.com">Walker Robinson</a>.</p>
   </div>
 </footer>
 <script src="js/site.js?v=406abffa79" defer></script>

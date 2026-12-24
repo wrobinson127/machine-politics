@@ -557,6 +557,9 @@ def asset(prefix, rel):
     return f"{prefix}{rel}?v={digest}" if digest else f"{prefix}{rel}"
 
 
+AUTHOR_URL = "https://www.walker-robinson.com"
+
+
 def subnav_html(current):
     """The pages about how the site works link to each other."""
     return ('<nav class="subnav" aria-label="How this site works">' + "".join(
@@ -632,10 +635,14 @@ def page(title, body, *, current, depth=0, preview=False, description="",
 <body>
 {banner}<header class="masthead">
   <div class="shell masthead-inner">
-    <a class="wordmark" href="{prefix}index.html">{esc(config.SITE_NAME)}</a>
+    <div class="title-block">
+      <a class="wordmark" href="{prefix}index.html">{esc(config.SITE_NAME)}</a>
+      <a class="byline" href="{AUTHOR_URL}">By Walker Robinson</a>
+    </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="primary" id="site-nav" aria-label="Site">
 {nav}
+      <a class="menu-byline" href="{AUTHOR_URL}">By Walker Robinson</a>
     </nav>
   </div>
 </header>
@@ -653,7 +660,6 @@ def page(title, body, *, current, depth=0, preview=False, description="",
       <li>Every position links to a dated source</li>
     </ul>
     <p>Vote data from the UN General Assembly voting dataset. © United Nations, 2026, <a href="https://digitallibrary.un.org">digitallibrary.un.org</a>. Reuse terms in <a href="https://github.com/wrobinson127/machine-politics">the repository</a>.</p>
-    <p>Machine Politics is researched and written by <a href="https://walker-robinson.com">Walker Robinson</a>.</p>
   </div>
 </footer>
 <script src="{asset(prefix, 'js/site.js')}" defer></script>
@@ -961,9 +967,9 @@ def world_figure_html(rows, copy):
     {_year_segments()}
     <label class="check"><input class="viz-movers" type="checkbox"> Highlight the countries that changed a vote</label>
   </div>
+  <div class="viz-key key">{_position_key()}</div>
   <p class="viz-caption" aria-live="polite">{esc(first)}</p>
   <div class="viz-stage">{viz.static_map_svg(rows)}</div>
-  <div class="viz-key key">{_position_key()}</div>
   <p class="viz-sources quiet">{esc(copy.get("source_vp", ""))} {MAP_CREDIT}</p>
 </figure>"""
 
