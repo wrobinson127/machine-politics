@@ -14,7 +14,7 @@ position_codings:
     approved: true    # analyst approval 2026-10-19, packet item 5
     rationale: 'At the final 2026 session of the expert group, Ukraine said the
       rolling text was a solid basis for the outcome, that the instrument would
-      only be effective if countries were ready to accept it, and that the priority
+      only be effective if states were ready to accept it, and that the priority
       was to send the text to the Review Conference. It did not say whether the
       instrument should be binding or should ban anything. In 2025 the President
       called for global rules on how AI is used in weapons, without naming a forum
@@ -41,7 +41,7 @@ position_codings:
           '
       - source: un-gge-2026-s2-m1-transcript
         kind: statement
-        claim: Ukraine ties the instrument's effectiveness to how many countries accept
+        claim: Ukraine ties the instrument's effectiveness to how many states accept
           it.
         quote: eventually the effectiveness of the instrument will depend on the
           readiness of states to accept it

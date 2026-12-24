@@ -131,14 +131,14 @@ instrument_authorship:
 
 shift_event:
   description: >
-    A shift event records a country moving from one Axis A category to another
+    A shift event records a country moving from one position to another
     on a dated record. Shift events are first-class data. Each one carries
     the evidence that dates the move.
   fields:
     state: ISO 3166-1 alpha-3 key
     date: date of the evidencing record, YYYY-MM-DD
-    from: Axis A category before the move
-    to: Axis A category after the move
+    from: Position before the move
+    to: Position after the move
     evidence: list of evidence entries, each resolving to the source registry
 
 evidence_entry:

@@ -15,7 +15,7 @@ position_codings:
       weapons, and said they should be banned for now, until an international
       agreement regulates them. That is a treaty with bans. The submission is
       in Arabic only, so this reading is a description. In English in 2023,
-      Lebanon asked countries for commitments that keep meaningful human control.
+      Lebanon asked states for commitments that keep meaningful human control.
       Lebanon voted Yes on the 2023, 2024 and 2025 UN resolutions.
     evidence:
       - source: lbn-submission-78-241
@@ -40,7 +40,7 @@ position_codings:
         confidence: INFERRED
         kind: submission
       - source: lbn-c1-78-general-debate-2023
-        claim: Lebanon asks countries for commitments that keep meaningful human control over autonomous weapons.
+        claim: Lebanon asks states for commitments that keep meaningful human control over autonomous weapons.
         quote: "requires a more thorough and targeted discussions and commitments by member states to insure meaningful human control over them"
         date: 2023-10-06
         url: https://docs-library.unoda.org/General_Assembly_First_Committee_-Seventy-Eighth_session_(2023)/lebanon.pdf
@@ -49,7 +49,7 @@ position_codings:
         confidence: EXPLICIT
         kind: statement
       - source: lbn-c1-80-general-debate-2025
-        claim: Lebanon repeats in 2025 that countries need fuller commitments to keep effective human control.
+        claim: Lebanon repeats in 2025 that states need fuller commitments to keep effective human control.
         description: >
           Arabic statement in the 2025 general debate by Ambassador Ahmad
           Arafa. Lebanon says integrating AI into military systems is likely
