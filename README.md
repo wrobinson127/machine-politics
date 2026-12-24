@@ -8,7 +8,9 @@ Where every country stands on lethal autonomous weapons systems: recorded votes,
 
 Machine Politics is made by [Walker Robinson](https://www.walker-robinson.com), who works on AI policy and national security, including autonomous weapons. AI tools find statements, propose a position for each country and draft the text. He approves or changes each position.
 
-![Machine Politics: where every country stands on lethal autonomous weapons](site/assets/og-card.png)
+As of 24 December 2026, 48 countries want a treaty with bans, by this site's reading. This site found no stated position for 83 countries, which does not mean that they oppose one. Of those 83, 65 voted Yes on the 2025 UN resolution on these weapons.
+
+[![The map of the 193 member states, colored by position](docs/map.png)](https://machinepolitics.walker-robinson.com)
 
 Positions are trajectories, not snapshots. This repository builds a static site whose home page opens on a flat, equal-area map of the 193 member states, colored by position. The reader can turn it into a globe, or show the same 193 states as squares grouped by vote or by position. A second figure traces each state's 2023, 2024 and 2025 votes to its position, and the Votes page seats the General Assembly as a hemicycle. Every coding traces to a dated, linked primary source, quoted where an English text exists. The site takes no position on whether autonomous weapons should be banned or regulated. It records who says what.
 
@@ -33,7 +35,7 @@ The deploy build refuses to ship content that is not marked as approved, and CI 
 - **Readable without color vision.** Six of the position hues collide under simulated color-vision deficiency, and a palette search proved no repalette fixes it, so every category carries a texture as well as a hue. The guarantee is a test, not a design note.
 - **Nothing silently absent.** Content-hashed asset URLs, pinned subresource-integrity hashes checked against the CDN, and a build that warns when a record would render nothing: each exists because an earlier version shipped with every gate green and a feature quietly missing.
 
-As of December 2026: all 193 member states' votes on the 2023, 2024 and 2025 resolutions, 192 states reviewed (109 with a stated position, 83 where none was found; Iceland is held pending its written statements), the national-policy record reviewed for all seven major powers on the coverage list, and a dated log for the Seventh Review Conference of the CCW (16 to 20 November 2026).
+As of December 2026: all 193 member states' votes on the 2023, 2024 and 2025 resolutions, 192 states reviewed (Iceland is held pending its written statements), the national-policy record reviewed for all seven major powers on the coverage list, and a dated log for the Seventh Review Conference of the CCW (16 to 20 November 2026).
 
 ## Commands
 
