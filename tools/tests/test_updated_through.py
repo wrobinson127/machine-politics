@@ -4,6 +4,7 @@ content it makes the site claim less than it holds, and if it runs ahead it
 claims a review that never happened. Both are truth problems, and neither is
 visible in a build that succeeds. This holds it to the content."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -64,12 +65,23 @@ def test_updated_through_is_a_date_the_record_actually_reaches():
 def test_every_page_dates_the_positions_by_the_last_full_review():
     """POSITIONS_REVIEWED is the last full review, set by hand. The header and
     footer of every page show that setting, whatever the newest reading is."""
-    label = f"Positions reviewed {config.POSITIONS_REVIEWED}"
+    full = f"Last full review of positions {config.POSITIONS_REVIEWED}"
+    latest = f"Latest position update {config.POSITIONS_UPDATED}"
     pages = [p for p in config.SITE_DIR.rglob("*.html")]
     assert len(pages) > 193
     for path in pages:
         text = path.read_text(encoding="utf-8")
-        assert text.count("Positions reviewed ") == text.count(label) == 2, path.name
+        assert text.count("Last full review of positions ") == text.count(full) == 2, path.name
+        assert text.count("Latest position update ") == text.count(latest) == 2, path.name
+
+
+def test_the_latest_position_update_is_the_latest_approved_reading():
+    """Each approved reading carries its approval date in a comment on the
+    flag's line. A new one that leaves POSITIONS_UPDATED behind fails here."""
+    dates = [d for path in (config.CONTENT_DIR / "states").glob("*.yaml")
+             for d in re.findall(r"^    approved: true\s*#.*?(\d{4}-\d\d-\d\d)",
+                                 path.read_text(encoding="utf-8"), re.M)]
+    assert config.POSITIONS_UPDATED == max(dates)
 
 
 def test_the_full_review_date_is_never_ahead_of_the_readings():

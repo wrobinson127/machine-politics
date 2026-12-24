@@ -20,4 +20,4 @@ $0 infrastructure. Static pages, no tracking, no ads, no accounts.
 
 ## Contact and corrections
 
-Found an error? Start at the [corrections page](corrections.html); it explains the policy. Report it by opening an issue in the repository. Corrections happen in public, on the record, not by private email.
+The [corrections page](corrections.html) lists what this site got wrong and how it was fixed. Found an error? Report it by opening an issue in the repository. Corrections happen in public, on the record, not by private email.

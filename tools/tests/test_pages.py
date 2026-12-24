@@ -2,6 +2,7 @@
 and validator coverage of pages."""
 
 import html as html_lib
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -170,3 +171,12 @@ def test_deploy_renders_approved_prose(tmp_path):
     meth = (tmp_path / "dep" / "methodology.html").read_text(encoding="utf-8")
     assert "Walker Robinson makes every judgment call" in meth
     assert "takes no position" in meth
+
+
+def test_no_word_is_broken_by_a_folded_line():
+    """YAML folds a line break into a space, so a line ending "two-" renders
+    as "two- tier"."""
+    for path in config.SITE_DIR.rglob("*.html"):
+        text = re.sub(r"<[^>]+>", " ", path.read_text(encoding="utf-8"))
+        broken = re.findall(r"\b[A-Za-z]+- [a-z]+", html_lib.unescape(text))
+        assert not broken, f"{path.name}: {broken[:3]}"

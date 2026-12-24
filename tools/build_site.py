@@ -19,6 +19,7 @@ import hashlib
 import html
 import io
 import json
+from collections import Counter
 import re
 import shutil
 import sys
@@ -428,6 +429,65 @@ def conference_page(conference, content_states, votes, preview, manifest):
                 description=conference.get("description", ""))
 
 
+UNREAD_PHRASE = "this site has not yet reviewed them"
+
+
+def _name_list(names):
+    names = sorted(names)
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def statements_read_sentence(states, sources):
+    """What the readings rest on, counted from the state files: which states
+    have no reading, whose reading rests only on papers written with other
+    states, and whose own statements the state page says are unread. It never
+    claims a statement was read because a file is silent about it."""
+    shown = {iso3: [c for c in cs.get("position_codings") or [] if is_approved(c)]
+             for iso3, cs in states.items()}
+    cited = {iso3: {e["source"] for c in cs for e in c.get("evidence") or []}
+             for iso3, cs in shown.items()}
+    uses = Counter(s for used in cited.values() for s in used)
+
+    def joint(source):
+        return uses[source] > 1 and sources[source]["type"] == "working_paper"
+
+    def name(iso3):
+        return states[iso3].get("display_name") or iso3
+
+    none = [name(i) for i, c in shown.items() if not c]
+    only_joint = [name(i) for i, used in cited.items() if used and all(map(joint, used))]
+    unread = [name(i) for i, cs in shown.items()
+              if any(UNREAD_PHRASE in " ".join(str(c.get("rationale") or "").split())
+                     for c in cs)]
+    total = len(states)
+    out = (f"this site has published a finding for {total - len(none)} of the "
+           f"{total} member states")
+    out += f", all but {_name_list(none)}." if none else "."
+    if only_joint:
+        out += (f" For {len(only_joint)} of them the reading rests only on papers "
+                f"written with other states: {_name_list(only_joint)}.")
+    if unread:
+        out += f" The own statements of {_name_list(unread)} have not been read yet."
+    return out
+
+
+def archived_copies_sentence(states, endorsements, sponsorships):
+    """Which approved policy and signing sources lack an archived copy."""
+    missing = [i["name"] for i in endorsements
+               if is_approved(i) and not i.get("list_source_archived")]
+    missing += [r["name"] for r in sponsorships
+                if is_approved(r) and not r.get("archived")]
+    for cs in states.values():
+        d = cs.get("doctrine") or {}
+        if is_approved(d):
+            missing += [e["title"] for e in d.get("entries") or []
+                        if is_approved(e) and not e.get("archived")]
+    if not missing:
+        return "Every policy and signing source carries both its live link and an archived copy."
+    return ("Every policy and signing source carries its live link and an archived copy, "
+            f"except {len(missing)} with no archived copy yet: {'; '.join(missing)}.")
+
+
 def _render_with_blocks(md, blocks):
     """Render markdown, substituting {{name}} markers with generated HTML.
 
@@ -435,6 +495,13 @@ def _render_with_blocks(md, blocks):
     coverage}} shipped to readers is the silent-failure shape this project has
     hit before, and it should stop the build instead of reaching a page.
     """
+    def inline(m):
+        if m.group(1) not in blocks:
+            raise SystemExit(f"prose page references unknown block {m.group(0)}")
+        return blocks[m.group(1)]
+
+    # A marker inside a sentence takes plain text; one alone on its line, HTML.
+    md = re.sub(r"(?!^\{\{[a-z0-9-]+\}\}$)\{\{([a-z0-9-]+)\}\}", inline, md, flags=re.M)
     parts = re.split(r"^\{\{([a-z0-9-]+)\}\}$", md, flags=re.M)
     out = [md_to_html(parts[0])] if parts[0].strip() else []
     for i in range(1, len(parts), 2):
@@ -596,7 +663,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
     <nav class="primary" aria-label="Site">
 {nav}
     </nav>
-    <span class="masthead-date updated-through"><span>Positions reviewed {esc(config.POSITIONS_REVIEWED)}</span> <span>Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span></span>
+    <span class="masthead-date updated-through"><span>Last full review of positions {esc(config.POSITIONS_REVIEWED)}</span> <span>Latest position update {esc(config.POSITIONS_UPDATED)}</span> <span>Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span></span>
   </div>
 </header>
 <main class="shell">
@@ -605,7 +672,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
 <footer class="colophon">
   <div class="shell">
     <p>Vote data from the UN General Assembly voting dataset. © United Nations, 2026, <a href="https://digitallibrary.un.org">digitallibrary.un.org</a>. Reuse terms in <a href="https://github.com/wrobinson127/machine-politics">the repository</a>.</p>
-    <p><span class="updated-through">Positions reviewed {esc(config.POSITIONS_REVIEWED)} · Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span> · Every position links to a dated source · <a href="{prefix}corrections.html">Corrections</a></p>
+    <p><span class="updated-through">Last full review of positions {esc(config.POSITIONS_REVIEWED)} · Latest position update {esc(config.POSITIONS_UPDATED)} · Conference log through {esc(config.CONFERENCE_LOG_THROUGH)}</span> · Every position links to a dated source · <a href="{prefix}corrections.html">Corrections</a></p>
     <p>Machine Politics is researched and written by <a href="https://walker-robinson.com">Walker Robinson</a>. <a href="{prefix}about.html">About</a></p>
     <p>Download the positions: <a href="{prefix}data/positions.csv">CSV</a>, <a href="{prefix}data/positions.json">JSON</a>. CC BY 4.0.</p>
   </div>
@@ -857,6 +924,7 @@ def finding_stats(votes, rows):
                          and "X" not in (e["votes"][last], e["votes"][prev])),
         "yes2025": votes["resolutions"][last]["tally"]["yes"],
         "reviewed": config.POSITIONS_REVIEWED,
+        "changed": config.POSITIONS_UPDATED,
     }
 
 
@@ -2177,9 +2245,7 @@ def rubric_page(rubric, preview, states=None):
     if examples:
         examples_html = (
             '<section class="signal"><h2>Worked examples</h2><p>Each of these is a reading you can check yourself. Follow the link and read the documents it rests on.</p>'
-            "<p>Each of these is a coding you can check against its own "
-            "evidence. Follow the link and read the documents the coding "
-            "rests on.</p>" + chr(10).join(examples) + "</section>"
+            + chr(10).join(examples) + "</section>"
         )
 
     chip = '<span class="draft-chip">DRAFT</span>' if preview and not is_approved(rubric) else ""
@@ -2545,7 +2611,10 @@ def build(out_dir, preview=False):
             ],
             preview, manifest,
             blocks={"doctrine-coverage":
-                    doctrine_coverage_table(content_states, preview)},
+                    doctrine_coverage_table(content_states, preview),
+                    "statements-read": statements_read_sentence(content_states, sources),
+                    "archived-copies": archived_copies_sentence(
+                        content_states, endorsements, sponsorships)},
         ),
         encoding="utf-8", newline="\n",
     )
@@ -2763,7 +2832,7 @@ def write_discovery_files(out, votes, content_states, preview):
         f"# {config.SITE_NAME}\n\n"
         "> Where every country stands on autonomous weapons: recorded votes, "
         "official statements, and national policy, tracked as they shift over "
-        "time. Every position links to a quoted, dated source.\n\n"
+        "time. Every position links to a dated source.\n\n"
         "The site takes no position on whether autonomous weapons should be "
         "banned or regulated. It records who says what.\n\n"
         f"## Pages\n\n- [Home: world map and vote paths]({SITE_URL})\n"

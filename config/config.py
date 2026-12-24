@@ -207,6 +207,9 @@ CONFERENCE_LOG_THROUGH = "2026-12-21"
 # reading for one state carries its own date on that state's page and in the
 # states table, and does not move this one.
 POSITIONS_REVIEWED = "2026-10-19"
+# The date a reading was last added or changed, US Eastern time. Shown beside
+# the full-review date. Move it with every reading that is approved.
+POSITIONS_UPDATED = "2026-12-23"
 UN_DATASET_DOWNLOADED_ON = "2026-07-16"
 # The Seventh Review Conference of the CCW, Geneva. First and last day.
 REVCON_DATES = ("2026-11-16", "2026-11-20")

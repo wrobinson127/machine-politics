@@ -13,6 +13,7 @@
 #   yes2025     Yes votes on the 2025 resolution
 #   none        reviewed states with no stated position found
 #   reviewed    the date of the last full review of the readings
+#   changed     the date a reading was last added or changed
 # Approved by the analyst of record, 2026-12-12.
 approved: true
 hero_label: states want a treaty with bans
@@ -22,7 +23,7 @@ resolution_heading: "{year}: {yes} Yes, {no} No, {abstain} abstained"
 strands_caption: One line per state, from its 2023 vote to its position.
 matrix_caption: "{yes2025} states voted Yes in 2025. For {none} reviewed states, no stated position was found."
 source_votes: "Votes: UN General Assembly voting dataset, United Nations."
-source_votes_positions: "Votes: UN General Assembly voting dataset, United Nations. Positions: this site's readings, last reviewed {reviewed}."
+source_votes_positions: "Votes: UN General Assembly voting dataset, United Nations. Positions: this site's readings, last full review {reviewed}, latest update {changed}."
 # Short column heads for the instruments grid. Until approved the grid heads
 # show numbers that match the key under the grid (the full names).
 instrument_labels:

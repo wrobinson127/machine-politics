@@ -18,8 +18,13 @@ def deploy(tmp_path_factory):
 
 
 def test_resolution_symbols_are_not_double_prefixed(deploy):
+    # The corrections page quotes the old garbled symbol once, to say what was wrong.
+    quoted = "appeared as &quot;A/RES/A/RES/78/241&quot;"
     for f in deploy.rglob("*.html"):
-        assert "A/RES/A/RES/" not in f.read_text(encoding="utf-8"), f.name
+        text = f.read_text(encoding="utf-8")
+        if f == deploy / "corrections.html":
+            text = text.replace(quoted, "", 1)
+        assert "A/RES/A/RES/" not in text, f.name
 
 
 def test_every_page_carries_the_byline(deploy):
