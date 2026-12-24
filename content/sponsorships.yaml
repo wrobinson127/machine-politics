@@ -138,3 +138,30 @@ records:
       later are not listed here.
     members: [ARM, AUT, BEL, BRA, COL, CRI, EGY, GTM, IRL, KAZ, LIE, MLT,
               MEX, NZL, NGA, PHL, SMR, SLE, LKA, CHE, TTO]
+
+  - instrument_id: joint-statement-gge-aug-2026
+    roster_verified: 2026-12-24   # 44 parties on the face, 43 with rows plus Palestine, and 3 observers named separately
+    class: commitment
+    name: Joint statement to the August 2026 session of the CCW GGE on LAWS, delivered by Brazil
+    date: 2026-08-31
+    url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Group_of_Governmental_Experts_on_Lethal_Autonomous_Weapons_Systems_(2026)/Updated_JST_for_GGE_LAWS_Aug-Sep_2026_session.pdf
+    approved: false
+    note: >
+      Read against the face 2026-12-24, in the updated version on the UNODA
+      library. It names 44 High Contracting Parties, Brazil and Palestine
+      included, then Mozambique, Nigeria and Thailand as Observer States that
+      associate themselves. Its footnote says Algeria, Bangladesh, Cyprus,
+      Dominican Republic, Malta and Senegal associated themselves after
+      delivery; they are in the members list because the face names them
+      there. The face carries no exact day; the date is the session opening.
+    members: [DZA, AUT, BGD, BEL, BGR, CMR, CHL, CYP, CRI, DNK, DOM, ECU,
+              FIN, FRA, GTM, DEU, GRC, HUN, ISL, IRL, ITA, KAZ, KIR, LSO,
+              LUX, MLT, MEX, MNE, NRU, NZL, MKD, NOR, PAK, PAN, PER, PRT,
+              SEN, SLE, SVN, ESP, SWE, CHE, BRA]
+    associates: [MOZ, NGA, THA]
+    non_members:
+      - iso3: PSE
+        name_as_listed: Palestine
+        note: >
+          CCW High Contracting Party and UN non-member observer state;
+          counted among the 44 parties to the statement.

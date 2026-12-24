@@ -205,6 +205,14 @@ def _listed(name, date, src):
     return f'<li>{link} <span class="quiet">{esc(date)}</span></li>'
 
 
+def _role(rec, iso3):
+    """How a country is on a list: "" as a party, a note as an observer that
+    associated itself with the text, None when it is not on it."""
+    if iso3 in (rec.get("members") or []):
+        return ""
+    return ", joined as an observer" if iso3 in (rec.get("associates") or []) else None
+
+
 def signing(iso3, endorsements, sponsorships, preview=False):
     endorsements = [i for i in endorsements if _shows(i, preview)]
     sponsorships = [r for r in sponsorships if _shows(r, preview)]
@@ -218,8 +226,8 @@ def signing(iso3, endorsements, sponsorships, preview=False):
         else:
             off.append(f'<li>{esc(inst.get("name", ""))} '
                        '<span class="quiet">This site has not found an official list of names</span></li>')
-    joined = [_listed(r.get("name", ""), iso(r.get("date")), r.get("url"))
-              for r in sponsorships if iso3 in set(r.get("members") or [])]
+    joined = [_listed(r.get("name", ""), iso(r.get("date")) + role, r.get("url"))
+              for r in sponsorships for role in [_role(r, iso3)] if role is not None]
     if not joined:
         joined = ['<li class="quiet">None on this site\'s record yet</li>']
     return (
@@ -277,9 +285,10 @@ def timeline(iso3, name, entry, votes, cs, endorsements, sponsorships, preview,
                              f"{name} endorsed the {inst.get('name', '')}, {iso(inst.get('date'))}",
                              inst.get("list_source_url")))
     for rec in sponsorships:
-        if _shows(rec, preview) and iso3 in set(rec.get("members") or []):
+        role = _role(rec, iso3)
+        if _shows(rec, preview) and role is not None:
             lanes[2].append((_pdate(rec.get("date")),
-                             f"{name} is on this list: {rec.get('name', '')}, {iso(rec.get('date'))}",
+                             f"{name} is on this list: {rec.get('name', '')}, {iso(rec.get('date'))}{role}",
                              rec.get("url")))
     seen = set()
     for coding in cs.get("position_codings", []):
@@ -420,10 +429,10 @@ def _codings(cs, preview):
 
 
 def _when(c):
-    """'Stated directly, since 2022-08-09'; for NONE, a review date rather
+    """'Stated directly, since 2022-08-09'; for NONE, a search date rather
     than a start."""
     if c["code"] == "NONE":
-        return f"Reviewed {iso(c.get('as_of'))}"
+        return f"Searched {iso(c.get('as_of'))}"
     sure = config.CONFIDENCE_PLAIN[c["confidence"]]
     return f"{sure[0].upper() + sure[1:]}, since {iso(c.get('as_of'))}"
 
@@ -437,6 +446,17 @@ def _swatch(code):
 NO_DOCUMENTS = "This site has no primary documents on record for this country yet."
 
 
+def where_looked(note):
+    """What was searched for a country with no stated position, and each
+    statement known to be unread. The page never implies a full review."""
+    items = "".join(
+        f'<li>{esc(e["text"])}'
+        + (f' <a href="{esc(e["url"])}">{esc(e["source"])}</a>.' if e.get("url") else "") + "</li>"
+        for e in note.get("not_read") or [])
+    return (f'<p>{esc(note["looked"])}</p>'
+            + (f'<h3>What this site has not read</h3><ul class="rows">{items}</ul>' if items else ""))
+
+
 def _bare(c):
     return c["code"] == "NONE" and not c.get("evidence")
 
@@ -447,7 +467,7 @@ def head(iso3, name, cs, preview):
         c = codings[-1]
         # A finding of no position is one sentence, so it is said here and the
         # page has no evidence section.
-        gloss = (f'{esc(" ".join(c["rationale"].split()))} {esc(_when(c))}. {NO_DOCUMENTS} ' if _bare(c)
+        gloss = (f'{esc(" ".join(c["rationale"].split()))} {esc(_when(c))}. ' if _bare(c)
                  else f'{esc(config.POSITION_CATEGORIES[c["code"]])}. {esc(_when(c))}. ')
         said = (f'<p class="c-pos">{_swatch(c["code"])}{esc(config.POSITION_PLAIN[c["code"]])}'
                 f'{_draft(c, preview)}</p>'
@@ -533,7 +553,7 @@ def _cited(cs):
 
 
 def state_body(iso3, name, entry, votes, cs, sources, endorsements, sponsorships,
-               coded, preview, updated_through, eras=(), pending=()):
+               coded, preview, updated_through, eras=(), pending=(), search_note=None):
     def section(anchor, title, body):
         return f'<section id="{anchor}"><h2>{esc(title)}</h2>{body}</section>'
 
@@ -550,6 +570,8 @@ def state_body(iso3, name, entry, votes, cs, sources, endorsements, sponsorships
         "" if codings and _bare(codings[-1]) and len(codings) == 1 else
         section("evidence", "Evidence for this position" if codings else "Position",
                 why(cs, sources, preview, updated_through)),
+        section("searched", "Where this site looked", where_looked(search_note))
+        if search_note and codings and codings[-1]["code"] == "NONE" else "",
         section("votes", "Votes", vote_grids(name, entry, votes) + later_votes(iso3, pending, preview)),
         section("signed", "Pledges, resolutions and papers",
                 "<p>Being on a list is a fact. Not being on one is not opposition.</p>"

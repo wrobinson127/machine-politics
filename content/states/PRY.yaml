@@ -10,7 +10,7 @@ position_codings:
     as_of: 2026-10-19
     approved: true    # analyst approval 2026-10-19, bulk review
     rationale: >
-      This site reviewed what Paraguay has said on autonomous weapons
+      This site searched for what Paraguay has said on autonomous weapons
       and found no stated position.
     search_note: >
       Reviewed 2026-10-19: SG submissions under 78/241 (no national reply in
@@ -30,4 +30,4 @@ shift_events: []
 
 flags:
   - "The brief suggested Paraguay might be a Draft Protocol VI co-author; it is not on the face of either the 2022 or the 2023 text."
-  - "Paraguay's October 2026 First Committee statement (Paraguay_SP.pdf, Eighty-First session folder) is a scanned image with no text layer and was not read; it may mention autonomous weapons."
+  - "Paraguay's October 2026 First Committee statement (Paraguay_SP.pdf, Eighty-First session folder) is a scan. Read as page images 2026-12-24: military use of AI must be responsible, follow international law and preserve human responsibility; nothing on autonomous weapons. Gap closed; NONE stands."

@@ -148,6 +148,17 @@ def load_sponsorships():
     return load_yaml(path).get("records") or []
 
 
+def load_search_notes(preview):
+    """Where the site looked for each country with no stated position, and
+    what it did not read. One approval flag covers the file."""
+    path = config.CONTENT_DIR / "search_notes.yaml"
+    if not path.exists():
+        _warn_missing(path)
+        return {}
+    data = load_yaml(path)
+    return (data.get("countries") or {}) if preview or is_approved(data) else {}
+
+
 def load_conference():
     path = config.CONTENT_DIR / "conference.yaml"
     return load_yaml(path) if path.exists() else None
@@ -731,7 +742,7 @@ VIZ_FALLBACK = {
         "map": "Color: the position this site has read, {reviewed} countries. Small countries are drawn as squares.",
         "vote": "{year}: {Y} Yes, {N} No, {A} abstained, {X} did not vote.",
         "movers": "Highlighted: {movers} countries that changed a recorded vote.",
-        "position": "{stated} with a stated position, {none} reviewed with none found, {nr} not yet reviewed.",
+        "position": "{stated} with a stated position, {none} where this site found none, {nr} not yet reviewed.",
         "matrix": "Rows: position. Columns: {vote2025} vote.",
         "strands": "{n} countries. Left to right: the 2023, 2024 and 2025 votes, then position.",
         "strands_movers": "{n} countries that changed a recorded vote.",
@@ -907,7 +918,7 @@ def states_table_html(rows, coverage_line, copy, level="h1"):
         # A reading that the country did not state directly says so here.
         if r["c"] and r["c"] != "EXPLICIT" and r["p"] not in ("AMBIG", "NONE"):
             pos += f' <span class="sure quiet">{esc(config.CONFIDENCE_PLAIN[r["c"]])}</span>'
-        since = (f"reviewed {esc(r['s'])}" if r["p"] == "NONE"
+        since = (f"searched {esc(r['s'])}" if r["p"] == "NONE"
                  else f"since {esc(r['s'])}" if r["p"] else "")
         body.append(
             f'<tr data-name="{esc(r["n"])}" data-v2025="{"YANX".index(r["v"][2])}" '
@@ -1163,7 +1174,7 @@ def draft_chip(preview, entry):
 
 
 def state_page(iso3, entry, votes, cs, sources, preview, manifest, eras=None,
-               endorsements=None, sponsorships=None, coded=None, pending=()):
+               endorsements=None, sponsorships=None, coded=None, pending=(), search_note=None):
     """One country. tools/dossier_render.py holds the render; this wires the
     data and the manifest accounting."""
     endorsements = endorsements or []
@@ -1184,7 +1195,8 @@ def state_page(iso3, entry, votes, cs, sources, preview, manifest, eras=None,
         )
     body = dossier_render.state_body(
         iso3, name, entry, votes, cs, sources, endorsements, sponsorships,
-        coded, preview, config.UPDATED_THROUGH, eras=eras or [], pending=pending)
+        coded, preview, config.UPDATED_THROUGH, eras=eras or [], pending=pending,
+        search_note=search_note)
     return page(
         name, body, current="state", depth=1, preview=preview,
         og_path=f"state/{iso3}.html",
@@ -1277,8 +1289,9 @@ def sponsorship_section(rec, votes, content_states, preview):
     if non_members:
         parts.append("<h3>Took part, not UN member states</h3>" + _name_notes(
             (nm.get("name_as_listed", nm.get("iso3", "")), nm.get("note", "")) for nm in non_members))
+    count = f"{len(members)} countries" + (f" and {len(associates)} observers" if associates else "")
     return _fold(rec["instrument_id"], esc(rec["name"]) + draft_chip(preview, rec),
-                 f"{iso(rec['date'])}, {len(members)} countries", "".join(parts))
+                 f"{iso(rec['date'])}, {count}", "".join(parts))
 
 
 def instruments_grid(r_inst, r_rec, votes, content_states, labels=None):
@@ -1295,7 +1308,7 @@ def instruments_grid(r_inst, r_rec, votes, content_states, labels=None):
                          {r["iso3"] for r in rows}))
     for rec in r_rec:
         cols.append((rec["instrument_id"], rec["name"], iso(rec["date"]),
-                     set(rec.get("members") or [])))
+                     set(rec.get("members") or []) | set(rec.get("associates") or [])))
     if not cols:
         return ""
     head = "".join(
@@ -1670,13 +1683,15 @@ def build(out_dir, preview=False):
     endorsements = [i for i in load_endorsements() if preview or is_approved(i)]
     sponsorships = [r for r in load_sponsorships() if preview or is_approved(r)]
     pending = load_pending_votes(preview)
+    search_notes = load_search_notes(preview)
     coded = dossier_render.coded_states(content_states, votes, preview)
     for iso3, entry in votes["states"].items():
         cs = content_states.get(iso3, {})
         (out / "state" / f"{iso3}.html").write_text(
             state_page(iso3, entry, votes, cs, sources, preview, manifest,
                        eras=load_eras(iso3), endorsements=endorsements,
-                       sponsorships=sponsorships, coded=coded, pending=pending),
+                       sponsorships=sponsorships, coded=coded, pending=pending,
+                       search_note=search_notes.get(iso3)),
             encoding="utf-8", newline="\n",
         )
 

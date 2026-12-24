@@ -491,6 +491,9 @@ def validate(content_dir=None):
     sponsorships = content_dir / "sponsorships.yaml"
     if sponsorships.exists():
         check_sponsorships(errors, sponsorships, vote_states)
+    search_notes = content_dir / "search_notes.yaml"
+    if search_notes.exists():
+        check_search_notes(errors, search_notes, content_dir / "states")
     eras_dir = content_dir / "eras"
     if eras_dir.exists():
         check_eras(errors, eras_dir, vote_states)
@@ -650,6 +653,33 @@ def check_endorsements(errors, path, vote_states):
             if row.get("date"):
                 _check_date(errors, r_where, row["date"])
     scan_prohibited_claims(errors, "endorsements.yaml", data)
+
+
+def check_search_notes(errors, path, states_dir):
+    """Every country whose current position is NONE says where the site looked,
+    and no other country carries a note."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    _check_approved(errors, path.name, data)
+    notes = data.get("countries") or {}
+    none = set()
+    for f in states_dir.glob("*.yaml"):
+        codings = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("position_codings") or []
+        if codings and max(codings, key=lambda c: str(c.get("as_of"))).get("code") == "NONE":
+            none.add(f.stem)
+    for iso3 in sorted(none ^ set(notes)):
+        errors.add(f"{path.name}[{iso3}]", "a country has a search note exactly when its position is NONE")
+    for iso3, note in notes.items():
+        where = f"{path.name}[{iso3}]"
+        texts = [note.get("looked")] + [e.get("text") for e in note.get("not_read") or []]
+        for text in texts:
+            if not str(text or "").strip():
+                errors.add(where, "empty text")
+            elif WORKING_NOTE_RE.search(text):
+                errors.add(where, "working-note phrasing in text that speaks to the reader")
+        for e in note.get("not_read") or []:
+            if bool(e.get("url")) != bool(e.get("source")):
+                errors.add(where, "a link needs both source and url")
+    scan_prohibited_claims(errors, path.name, data)
 
 
 def check_sponsorships(errors, path, vote_states):
