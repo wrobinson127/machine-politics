@@ -14,7 +14,7 @@ position_codings:
     as_of: 2022-08-09
     approved: true
     scope_note: >
-      This reading rests on one text Nigeria wrote with other states: Draft
+      This reading rests on one text Nigeria wrote with other countries: Draft
       Protocol VI, from 2022. It does not rest on a separate statement in
       Nigeria's own voice. Readers who give joint texts less weight should
       give this reading less weight.
@@ -23,7 +23,7 @@ position_codings:
       for the Geneva weapons convention. It would ban autonomous weapons
       that attack without meaningful human control and cannot comply with
       the laws of war, and regulate the rest. Putting its name on a draft
-      treaty is the most direct position a state can take.
+      treaty is the most direct position a country can take.
     evidence:
       - source: ccw-gge1-2022-wp8-draftprotocol
         claim: Nigeria co-authored a draft CCW protocol whose prohibition on autonomous weapons is conditional, and is paired with regulation of the rest.

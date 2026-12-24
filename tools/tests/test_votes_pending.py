@@ -43,12 +43,13 @@ def test_state_pages_show_only_what_is_on_record():
     record, and nothing on its page reads as a Yes or as not voting."""
     from tools import dossier_render as dr
     p = {**_pending()[0], "approved": True}
-    for iso3, said in (("RUS", "voted against."), ("POL", "abstained.")):
-        assert said in dr.later_votes(iso3, "Name", [p], preview=False)
-    unnamed = dr.later_votes("BRA", "Brazil", [p], preview=False)
-    assert "This site does not have this state's vote on this resolution yet" in unnamed
-    assert "Brazil" not in unnamed and "did not vote" not in unnamed
-    assert dr.later_votes("RUS", "Name", [{**p, "approved": False}], preview=False) == ""
+    for iso3, said in (("RUS", "2026: No"), ("POL", "2026: Abstained")):
+        assert said in dr.later_votes(iso3, [p], preview=False)
+    unnamed = dr.later_votes("BRA", [p], preview=False)
+    assert "This site does not have this country's vote on this resolution yet" in unnamed
+    assert "2026: not on this site's record yet" in unnamed
+    assert "did not vote" not in unnamed.lower()
+    assert dr.later_votes("RUS", [{**p, "approved": False}], preview=False) == ""
 
 
 def test_votes_page_states_the_gap(monkeypatch):
@@ -56,5 +57,5 @@ def test_votes_page_states_the_gap(monkeypatch):
     p = {**_pending()[0], "approved": True}
     html = bs.pending_vote_section(p, votes, states, None, False)
     assert "leaves out 11 of the 193 member states, and it doesn't say which" in html
-    assert "Non-voting" not in html and "not an official record" in html
-    assert "137 states voted in favor, 5 against and 15 abstained" in html
+    assert "did not vote" not in html.lower() and "not an official record" in html
+    assert "137 countries voted in favor, 5 against and 15 abstained" in html

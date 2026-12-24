@@ -1,7 +1,6 @@
-"""The home page (redesign, 2026-10-19): one h1 that says what the site is,
-the Review Conference date, the globe figure with a static map as its first
-paint, Strands, and every member state in a table. The figures read one
-payload, built from approved content only."""
+"""The home page: one h1 that says what the site is, one map with one search
+box, and the line chart of votes and positions. The figures read one payload,
+built from approved content only."""
 
 import hashlib
 import json
@@ -39,54 +38,24 @@ def test_one_h1_and_it_is_the_opener(deploy):
     index = _index(deploy)
     h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", index, re.S)
     assert len(h1s) == 1 and "autonomous weapons" in h1s[0]
-    assert (index.find('class="opener') < index.find('id="viz-world"')
-            < index.find('id="viz-strands"') < index.find('id="states"'))
+    assert index.find("<h1") < index.find('id="viz-world"') < index.find('id="viz-strands"')
 
 
-def test_opener_states_the_conference_date(deploy):
-    """The first screen names the conference date, in either the approved
-    sentence or the hero's shorter line."""
-    hero = _index(deploy)
-    hero = hero[hero.find('class="opener'):hero.find('id="viz-world"')]
-    assert re.search(r"16 (to 20 )?November 2026", hero)
-
-
-def test_hero_is_the_headline_two_ways_in_and_a_globe(deploy):
-    """The hero is only the headline, two ways in, the conference on one
-    line, and a globe canvas that stays hidden until the script draws it
-    (so the page reads the same without JavaScript). The key lives with
-    the map below, not here."""
+def test_there_is_one_map_and_one_search_box(deploy):
+    """The opening globe is the map figure itself, and the search opens a
+    country's page. Without JavaScript the form opens the table."""
     index = _index(deploy)
-    hero = index[index.find('class="opener'):index.find('id="viz-world"')]
-    assert re.search(r'<canvas class="hero-globe"[^>]*\shidden>', hero)
-    assert 'href="#viz-world"' in hero and 'href="states.html"' in hero
-    assert "hero-key" not in hero and "hero-count" not in hero
-    assert hero.count('<p class="hero-conf">') == 1
+    assert "<canvas" not in index
+    assert index.count('type="search"') == 1
+    assert '<form class="find" action="states.html"' in index
+    assert 'data-view="map" aria-pressed="true"' in index
+    assert 'data-view="globe" aria-pressed="false"' in index
 
 
-def test_world_figure_opens_on_the_flat_map(deploy):
-    """The hero is the globe, so the world figure below starts on the map."""
+def test_changed_vote_filter_is_offered_on_both_charts(deploy):
     index = _index(deploy)
-    fig = index[index.find('id="viz-world"'):index.find('id="viz-strands"')]
-    assert '<figure class="viz" id="viz-world" data-start="map"' in index
-    assert 'data-view="map" aria-pressed="true"' in fig
-    assert 'data-view="globe" aria-pressed="false"' in fig
-
-
-def test_unapproved_landing_copy_falls_back_to_plain_words(deploy):
-    """Hero copy is gated: until approved the page shows a plain date
-    line, never the draft."""
-    _, manifest = deploy
-    landing = bs.load_yaml(config.CONTENT_DIR / "landing.yaml")
-    entry = next(e for e in manifest["entries"] if e["kind"] == "landing_copy")
-    index = _index(deploy)
-    if bs.is_approved(landing):
-        assert entry["rendered"] is True
-        assert " ".join(landing["conference_line"].split()) in index
-    else:
-        assert entry["rendered"] is False
-        assert bs.LANDING_FALLBACK["conference_line"] in index
-        assert " ".join(landing["conference_line"].split()) not in index
+    assert "Highlight the countries that changed a vote" in index
+    assert "Show only the countries that changed a vote" in index
 
 
 def test_the_retired_tour_and_board_are_gone(deploy):
@@ -112,17 +81,13 @@ def test_payload_covers_every_member_state_once(deploy):
 
 
 def test_table_lists_every_state_and_matches_the_payload(deploy):
-    """The table of member states lives on states.html (design review U3);
-    home keeps the coverage line and a search that opens it."""
+    """The table of member states lives on states.html (design review U3)."""
     out, _ = deploy
     page = (out / "states.html").read_text(encoding="utf-8")
     table = page[page.find('class="states-table"'):]
     assert table.count('<tr data-name="') == len(bs.load_votes()["states"])
-    reviewed = sum(1 for r in _payload(page)["rows"] if r["p"])
-    assert f"Positions have been reviewed for {reviewed} states" in page
-    index = _index(deploy)
-    assert f"Positions have been reviewed for {reviewed} states" in index
-    assert '<form class="states-tools" action="states.html"' in index
+    reviewed = sum(1 for r in _payload(_index(deploy))["rows"] if r["p"])
+    assert f"Positions have been reviewed for {reviewed} of them so far" in page
 
 
 def test_payload_respects_the_approval_gate():

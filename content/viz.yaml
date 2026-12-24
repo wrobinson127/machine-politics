@@ -6,38 +6,35 @@
 # {braced} words are filled in by the figure from the data at that moment:
 # counts, the year, the resolution symbol. They are never typed by hand.
 approved: true
-world_heading: The world
 strands_heading: Paths to the 2025 vote
-strands_intro: ""
-states_heading: Every state
-assembly_intro: ""
+states_heading: Every country
 captions:
   globe: >
     Color shows the position this site has read for {reviewed} of the 193
     member states. Drag to turn the globe.
   map: >
-    The same world, flattened. Small states are drawn as dots, so all 193 are
-    on the map.
+    Color shows the position this site has read for {reviewed} of the 193
+    member states. Small countries are drawn as squares.
   vote: >
-    One dot per state. Step through the years to see who moved.
+    One square per country, grouped by its vote in {year}.
   movers: >
-    Highlighted: the {movers} states that changed a recorded vote.
+    Highlighted: the {movers} countries that changed a recorded vote.
   position: >
-    One dot per state, grouped by the position this site has read. The order
-    is a list, not a ranking.
+    One square per country, grouped by the position this site has read. The
+    order is not a ranking.
   matrix: >
-    Each state sits where its position (down) meets its {vote2025} vote
+    Each country sits where its position (down) meets its {vote2025} vote
     (across).
   strands: >
-    One line per state, from its 2023 vote to its position. {straight} voted
+    One line per country, from its 2023 vote to its position. {straight} voted
     Yes in 2023, 2024 and 2025.
   strands_movers: >
-    The {n} states that changed a recorded vote between 2023 and 2025.
+    The {n} countries that changed a recorded vote between 2023 and 2025.
   assembly: >
-    One seat per member state, filled from the left: Yes, abstain, No, then
-    states that did not vote.
+    One seat per country, filled from the left: Yes, Abstained, No, Did not
+    vote.
   assembly_moved: >
-    {moved} states changed their vote from the year before.
+    {moved} countries changed their vote from the year before.
   assembly_position: >
     The same seats, colored by position. In every year, the Yes block holds
     every position this site has read except No new rules.

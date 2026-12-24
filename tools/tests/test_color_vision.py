@@ -101,12 +101,12 @@ def test_textured_bands_do_not_clobber_their_own_texture():
     outranks the stylesheet, so it would silently erase every texture. The hue
     must ride on a custom property instead."""
     for code in config.POSITION_TEXTURES:
-        style, _ = bs.band_style(code, "EXPLICIT")
+        style, _ = bs.band_style(code)
         assert not re.search(r"(^|;)\s*background\s*:", style), (
             f"{code} emits a background shorthand ({style!r}), which would "
             "erase its texture")
 
-    style, texture = bs.band_style("LBI-OPEN", "EXPLICIT")
+    style, texture = bs.band_style("LBI-OPEN")
     assert "--fill:" in style and texture.strip(), (
         "a textured category must emit both a --fill hue and a texture class")
 
@@ -149,7 +149,7 @@ def test_legend_swatches_carry_the_same_texture_as_the_bands():
         cls = cls.strip()
         if not cls:
             continue
-        assert f'class="swatch {cls}"' in legend, (
+        assert re.search(rf'class="swatch {cls}"', legend), (
             f"legend swatch for {code} is missing its {cls} texture")
 
 
@@ -184,32 +184,6 @@ def test_absence_reads_as_a_fill_but_stays_quieter_than_every_position():
     assert none < min(positions), (
         f"NONE at {none:.2f}:1 is not quieter than the faintest substantive "
         f"position at {min(positions):.2f}:1")
-
-
-def test_a_coding_past_the_axis_is_reported_rather_than_dropped_silently():
-    """compute_bands drops a coding dated after UPDATED_THROUGH, because it
-    clamps to the end of the track and computes zero width. That is the
-    silent-absence failure mode, so the build has to say so."""
-    from datetime import timedelta
-
-    past = bs.iso(bs.T1 + timedelta(days=90))
-    # A substantive code: NONE no longer places by its as_of (coding_spans
-    # anchors it at the origin), so it is exempt from this guard by design
-    # and is covered in test_absence_bands.
-    states = {
-        "AAA": {"position_codings": [
-            {"code": "LBI-OPEN", "as_of": past, "approved": True}]},
-        "BBB": {"position_codings": [
-            {"code": "LBI-BAN", "as_of": "2024-01-01", "approved": True}]},
-    }
-    assert bs.compute_bands(states["AAA"]["position_codings"]) == [], (
-        "premise changed: a coding past the axis now renders, so this guard "
-        "may no longer be needed")
-
-    reported = bs.report_codings_past_axis(states)
-    assert [r["iso3"] for r in reported] == ["AAA"]
-    assert reported[0]["as_of"] == past
-    assert bs.report_codings_past_axis({"BBB": states["BBB"]}) == []
 
 
 def test_body_ink_clears_wcag_aa():

@@ -10,7 +10,7 @@ scale and center the canvas uses when it flattens, so the hand-off from
 poster to interactive figure does not move a pixel of meaning. Equal Earth
 preserves area, so "too small to see" is a plain area test on the projected
 shape: those states, and the one with no shape at 1:110m (Tuvalu), are drawn
-as dots at their Natural Earth label point.
+as squares at their Natural Earth label point.
 
 Label points, ISO alpha-2 codes and subregions come from Natural Earth
 (public domain): data/source/ne_labels.json, extracted once from
@@ -36,7 +36,7 @@ ISO_NUMERIC_TABLE = config.REPO_ROOT / "data" / "derived" / "iso_numeric_alpha3.
 VIEW_W, VIEW_H = 1100, 620
 FLAT_SCALE = 196
 # A state whose projected area is below this many square units is drawn as
-# a dot. Equal Earth is equal-area, so this is a true-area threshold:
+# a square. Equal Earth is equal-area, so this is a true-area threshold:
 # 0.0008 steradians, about 20,000 square kilometres.
 SMALL_AREA = 0.0008 * FLAT_SCALE ** 2
 
@@ -163,15 +163,15 @@ def payload(votes, content_states, preview, current_position, display_name, iso)
 
 
 def static_map_svg(rows):
-    """The flat map as SVG: countries filled by position, small states as
-    dots. It is the figure's first paint and its no-JS form. Texture
+    """The flat map as SVG: countries filled by position, small countries as
+    squares. It is the figure's first paint and its no-JS form. Texture
     patterns come from the page's shared defs (build_site.viz_textures_svg)."""
     shapes = _decode_topology()
     by_iso = {r["i"]: r for r in rows}
     parts = [
         f'<svg class="viz-poster" viewBox="0 0 {VIEW_W} {VIEW_H}" role="img" '
         'aria-label="World map of the UN member states, colored by the position '
-        'this site has read for each. The table of member states lists every state.">',
+        'this site has read for each. The table of countries lists every one.">',
         f'<defs><clipPath id="viz-sphere"><path d="{sphere_path()}"/></clipPath></defs>',
         f'<path class="viz-sphere" d="{sphere_path()}"/>',
         '<g clip-path="url(#viz-sphere)">',
@@ -186,41 +186,7 @@ def static_map_svg(rows):
             continue
         x, y = equal_earth(r["lon"], r["lat"])
         cls = "viz-dot-nr" if not r["p"] else f"viz-p p-{r['p']}"
-        parts.append(f'<circle class="viz-dot {cls}" cx="{x:.1f}" cy="{y:.1f}" r="4.2">'
-                     f"<title>{html.escape(r['n'])}</title></circle>")
-    parts.append("</svg>")
-    return "".join(parts)
-
-
-def signing_map_svg(rows, listed):
-    """The instruments page's signing map on the same flat Equal Earth map as
-    the home figure: member states as paper shapes (small ones as dots), the
-    states in `listed` filled with one ink. instruments.js re-fills it per
-    document and month; without the script it shows the server's state."""
-    shapes = _decode_topology()
-    members = {r["i"] for r in rows}
-    parts = [
-        f'<svg class="signing-map" id="signing-map" viewBox="0 0 {VIEW_W} {VIEW_H}" role="img" '
-        'aria-label="World map: the member states on the selected document\'s list are '
-        'filled. The lists above name every state.">',
-        f'<defs><clipPath id="sm-sphere"><path d="{sphere_path()}"/></clipPath></defs>',
-        f'<path class="viz-sphere" d="{sphere_path()}"/>',
-        '<g clip-path="url(#sm-sphere)">',
-    ]
-    for iso3 in sorted(shapes):
-        d = _path(_projected_rings(shapes[iso3]))
-        if iso3 in members:
-            on = " sm-on" if iso3 in listed else ""
-            parts.append(f'<path class="sm-c{on}" data-i="{iso3}" d="{d}"/>')
-        else:
-            parts.append(f'<path class="viz-land" d="{d}"/>')
-    parts.append("</g>")
-    for r in rows:
-        if not r["sm"]:
-            continue
-        x, y = equal_earth(r["lon"], r["lat"])
-        on = " sm-on" if r["i"] in listed else ""
-        parts.append(f'<circle class="sm-c sm-dot{on}" data-i="{r["i"]}" cx="{x:.1f}" cy="{y:.1f}" r="4.2">'
-                     f"<title>{html.escape(r['n'])}</title></circle>")
+        parts.append(f'<rect class="viz-dot {cls}" x="{x - 4:.1f}" y="{y - 4:.1f}" width="8" height="8">'
+                     f"<title>{html.escape(r['n'])}</title></rect>")
     parts.append("</svg>")
     return "".join(parts)

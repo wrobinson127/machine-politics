@@ -63,16 +63,16 @@ def test_updated_through_is_a_date_the_record_actually_reaches():
 
 
 def test_every_page_dates_the_positions_by_the_last_full_review():
-    """POSITIONS_REVIEWED is the last full review, set by hand. The header and
-    footer of every page show that setting, whatever the newest reading is."""
+    """POSITIONS_REVIEWED is the last full review, set by hand. The footer
+    of every page shows that setting, whatever the newest reading is."""
     full = f"Last full review of positions {config.POSITIONS_REVIEWED}"
     latest = f"Latest position update {config.POSITIONS_UPDATED}"
     pages = [p for p in config.SITE_DIR.rglob("*.html")]
     assert len(pages) > 193
     for path in pages:
         text = path.read_text(encoding="utf-8")
-        assert text.count("Last full review of positions ") == text.count(full) == 2, path.name
-        assert text.count("Latest position update ") == text.count(latest) == 2, path.name
+        assert text.count("Last full review of positions ") == text.count(full) == 1, path.name
+        assert text.count("Latest position update ") == text.count(latest) == 1, path.name
 
 
 def test_the_latest_position_update_is_the_latest_approved_reading():
@@ -92,7 +92,7 @@ def test_the_full_review_date_is_never_ahead_of_the_readings():
 
 
 def test_the_conference_label_names_the_conference_log():
-    """The header and footer date the conference log by its own latest entry,
+    """The footer dates the conference log by its own latest entry,
     not by UPDATED_THROUGH, which a later state paper can move."""
     conf = bs.load_conference()
     latest = max(bs.iso(e["date"]) for e in conf["events"] if bs.is_approved(e))
@@ -100,7 +100,7 @@ def test_the_conference_label_names_the_conference_log():
     label = f"Conference log through {config.CONFERENCE_LOG_THROUGH}"
     for path in config.SITE_DIR.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
-        assert text.count("Conference log through ") == text.count(label) == 2, path.name
+        assert text.count("Conference log through ") == text.count(label) == 1, path.name
 
 
 def test_state_timeline_axis_reaches_the_record():

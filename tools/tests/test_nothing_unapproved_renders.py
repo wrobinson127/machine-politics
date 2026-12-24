@@ -21,7 +21,7 @@ from config import config
 from tools import build_site as bs
 
 MARK = "ZZUNAPPROVED"
-GATED_WHOLE = ("rubric.yaml", "viz.yaml", "findings.yaml", "landing.yaml", "conference.yaml")
+GATED_WHOLE = ("rubric.yaml", "viz.yaml", "findings.yaml", "conference.yaml")
 OUT_OF_SCOPE = {"sources.yaml", "corpus.yaml"}
 
 
