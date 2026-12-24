@@ -229,9 +229,9 @@
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "sponsorship_record:joint-statement-gge-aug-2026",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {

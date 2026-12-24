@@ -2,7 +2,7 @@
 # did not read. Written 2026-12-24 from the search_note and flags in content/states/,
 # plus the profiles of Automated Decision Research and two 2020 lists, which are used
 # only to name statements that this site has not read. One flag covers the whole file.
-approved: false
+approved: true    # Walker Robinson, 2026-12-24
 countries:
   AFG:
     looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."

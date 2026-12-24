@@ -35,7 +35,7 @@ The deploy build refuses to ship content that is not marked as approved, and CI 
 - **Readable without color vision.** Six of the position hues collide under simulated color-vision deficiency, and a palette search proved no repalette fixes it, so every category carries a texture as well as a hue. The guarantee is a test, not a design note.
 - **Nothing silently absent.** Content-hashed asset URLs, pinned subresource-integrity hashes checked against the CDN, and a build that warns when a record would render nothing: each exists because an earlier version shipped with every gate green and a feature quietly missing.
 
-As of December 2026: all 193 member states' votes on the 2023, 2024 and 2025 resolutions, 192 states reviewed (Iceland is held pending its written statements), the national-policy record reviewed for all seven major powers on the coverage list, and a dated log for the Seventh Review Conference of the CCW (16 to 20 November 2026).
+As of December 2026: all 193 member states' votes on the 2023, 2024 and 2025 resolutions, a finding published for 192 states (Iceland is held pending its written statements), the national-policy record reviewed for all seven major powers on the coverage list, and a dated log for the Seventh Review Conference of the CCW (16 to 20 November 2026).
 
 ## Commands
 
