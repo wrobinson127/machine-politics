@@ -21,7 +21,7 @@ def test_statements_claim_matches_the_state_pages():
     pages = {cs["display_name"]: " ".join(
         (config.SITE_DIR / "state" / f"{iso3}.html").read_text(encoding="utf-8").split())
         for iso3, cs in states.items()}
-    none = [n for n, p in pages.items() if "This site has not yet reviewed this state" in p]
+    none = [n for n, p in pages.items() if "This site has not yet reviewed this country's statements" in p]
     unread = [n for n, p in pages.items() if "this site has not yet reviewed them" in p]
     own_voice = [n for n, p in pages.items() if "does not rest on a separate statement in" in p]
     assert f"finding for {193 - len(none)} of the 193" in para

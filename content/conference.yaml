@@ -17,9 +17,11 @@ description: >-
   November 2026: the documents it started from and what happened each day,
   linked to the official record.
 intro: |
-  The Convention on Certain Conventional Weapons (the CCW) is the Geneva treaty under which states have discussed autonomous weapons in an expert group since 2017. Its parties review the treaty every five years. The Seventh Review Conference met at the Palais des Nations in Geneva from 16 to 20 November 2026, presided over by Ambassador Julien Thöni of Switzerland. With no consensus, it adopted only section III of its final declaration and conducted no formal review. It endorsed the expert group's 2026 elements and kept the group working "to elaborate, by consensus, an instrument, without prejudging its nature".
+  The Seventh Review Conference of the Convention on Certain Conventional Weapons (the CCW) met at the Palais des Nations in Geneva from 16 to 20 November 2026, presided over by Ambassador Julien Thöni of Switzerland. With no consensus, it adopted only section III of its final declaration and conducted no formal review. It endorsed the expert group's 2026 elements and kept the group working "to elaborate, by consensus, an instrument, without prejudging its nature".
 
-  This page lists the documents the conference started from, then what happened each day, each linked to the official record. It records what was said and decided. Listing a document here does not change a state's position: a new reading goes through the same review as every other one on this site.
+  The CCW is the Geneva treaty under which countries have discussed autonomous weapons in an expert group since 2017. Its parties review the treaty every five years.
+
+  Listing a document here does not change a country's position: a new reading goes through the same review as every other one on this site.
 before_heading: What the conference started from
 during_heading: During the conference
 
@@ -122,7 +124,7 @@ events:
     text: >
       In a working paper, the United States proposed that the expert group
       keep working by consensus and draft "a non-binding instrument" based on
-      the elements it adopted, while states exchange their legal views and
+      the elements it adopted, while countries exchange their legal views and
       practice. It argues against a new protocol as the next step.
     links:
       - label: "Working paper submitted by the United States, CCW/CONF.VII/WP.2, paras 4 and 5"
@@ -216,7 +218,7 @@ events:
   - id: revcon-wp7-seven-states
     date: 2026-11-18
     kind: document
-    title: Seven states propose a one-year negotiation of a new protocol
+    title: Seven countries propose a one-year negotiation of a new protocol
     text: >
       Austria, Belgium, Brazil, Ireland, New Zealand, Panama and Mexico
       submitted a working paper dated 18 November. UNODA lists it as
@@ -302,7 +304,7 @@ events:
     text: >
       In a working paper dated 19 November, the Holy See says it "is
       convinced that a legally binding agreement to address the questions
-      raised by LAWS", joined by all states, would advance security for all.
+      raised by LAWS", joined by all countries, would advance security for all.
       LAWS is the paper's short form for lethal autonomous weapons systems.
       In the meantime it "reiterates its call for a moratorium on the
       development and use of LAWS", with a prohibition on those that target
@@ -364,10 +366,10 @@ events:
   - id: revcon-wp18-nam
     date: 2026-11-20
     kind: document
-    title: The Non-Aligned Movement group and other states see an urgent need to pursue a legally binding instrument
+    title: The Non-Aligned Movement group and other countries see an urgent need to pursue a legally binding instrument
     text: >
       A working paper dated 20 November, submitted by Uganda on behalf of the
-      Group of the Non-Aligned Movement and other states, says "there is an
+      Group of the Non-Aligned Movement and other countries, says "there is an
       urgent need to pursue a legally binding instrument under the Convention
       that will contain prohibitions and regulations" on autonomous weapons.
       It expects this to be reflected in a "strengthened mandate" for the

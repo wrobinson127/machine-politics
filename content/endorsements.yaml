@@ -52,9 +52,7 @@ instruments:
         status: endorsed
         name_as_listed: Kosovo
         non_member_note: >
-          Not a UN member state; no official ISO-3166 code. XKX is the
-          user-assigned code in wide institutional use. It has no row in the table of member states;
-          endorsement surfaces list non-members in a labeled section.
+          Not a UN member state.
       - {iso3: LVA, status: endorsed, name_as_listed: Latvia}
       - {iso3: LBR, status: endorsed, name_as_listed: Liberia}
       - {iso3: LBY, status: endorsed, name_as_listed: Libya}
@@ -151,7 +149,7 @@ instruments:
         non_member_note: >
           Not a UN member state; UN non-member observer state (State of
           Palestine), consistent with the PDF's countries-and-territories
-          framing. It has no row in the table of member states.
+          framing.
       - {iso3: POL, status: endorsed, name_as_listed: Poland}
       - {iso3: PRT, status: endorsed, name_as_listed: Portugal}
       - {iso3: QAT, status: endorsed, name_as_listed: Qatar}
@@ -189,10 +187,9 @@ instruments:
       endorse per its own statements; even that is recorded only when the
       research pass documents it from an official source.
     display_note: >
-      Official sources record 61 supporting states. The ROK Foreign Ministry
-      announcement publishes the count without naming the states, and this
-      project has not located an official named list. Per-state rows appear
-      here once one is found.
+      Official sources record 61 supporting countries. The ROK Foreign Ministry
+      announcement publishes the count without naming the countries, and this
+      project has not located an official named list.
     states: []
 
   - id: reaim-2026-pathways

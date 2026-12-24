@@ -485,9 +485,6 @@ def validate(content_dir=None):
     findings_path = content_dir / "findings.yaml"
     if findings_path.exists():
         check_findings(errors, findings_path)
-    landing_path = content_dir / "landing.yaml"
-    if landing_path.exists():
-        check_landing(errors, landing_path)
     endorsements = content_dir / "endorsements.yaml"
     if endorsements.exists():
         check_endorsements(errors, endorsements, vote_states)
@@ -762,7 +759,6 @@ FINDINGS_TOKENS = {
     "resolution_heading": {"year", "yes", "no", "abstain"},
     "matrix_caption": {"yes2025", "none"},
     "strands_caption": set(),
-    "source_votes": set(),
     "source_votes_positions": {"reviewed", "changed"},
 }
 
@@ -797,25 +793,6 @@ def check_findings(errors, path):
 
 
 LANDING_KEYS = ("conference_line",)
-
-
-def check_landing(errors, path):
-    """Hero copy on the home page. Claim-bearing: gated, dash-free, every
-    key present, and no placeholders (the hero's number is computed)."""
-    where = "landing.yaml"
-    landing = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    if not _check_entry_dict(errors, where, landing):
-        return
-    _check_approved(errors, where, landing)
-    for k in LANDING_KEYS:
-        if not str(landing.get(k) or "").strip():
-            errors.add(where, f"missing {k!r}")
-    for k, v in landing.items():
-        if isinstance(v, str):
-            _check_prose(errors, f"{where}.{k}", v)
-            if re.search(r"[{][^}]*[}]", v):
-                errors.add(f"{where}.{k}", "placeholders are not allowed in hero copy")
-    scan_prohibited_claims(errors, where, landing)
 
 
 def main():

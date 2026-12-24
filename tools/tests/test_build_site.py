@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from config import config
 from tools import build_site as bs
+from tools import dossier_render
 
 
 @pytest.fixture(scope="module")
@@ -38,8 +39,6 @@ def test_both_direction_guard(deploy):
     pages = {p.stem for p in (out / "state").glob("*.html")}
     assert pages == set(votes["states"])
     assert len(pages) == 193
-    # The table of member states moved from the home page to states.html
-    # (design review U3); home links it from the hero and the search.
     table = (out / "states.html").read_text(encoding="utf-8")
     for iso3 in votes["states"]:
         assert f'href="state/{iso3}.html"' in table
@@ -89,7 +88,7 @@ def test_deploy_states_show_absence_tiers_not_positions(deploy):
     # not here, so that approving real content never restales this test.
     assert "DoD Directive 3000.09" in usa  # approved doctrine renders
     assert "not yet reviewed by this site" not in usa
-    assert "in favor of 193" in usa  # the vote waffle renders
+    assert "164 of 193 countries voted Yes" in usa  # the vote grids render
     assert "A/RES/80/57" in usa
     # A genuinely uncoded state must show absence tiers and NOT be located in
     # the position spectrum. Picked dynamically so future approvals do not
@@ -108,7 +107,7 @@ def test_deploy_states_show_absence_tiers_not_positions(deploy):
     assert picked, "expected at least one uncoded state on deploy"
     iso, html = picked
     assert "not yet reviewed by this site" in html, iso
-    assert 'class="pmark mk me"' not in html, f"{iso} uncoded but located in spectrum"
+    assert 'class="spectrum' not in html, f"{iso} uncoded but located in spectrum"
 
 
 
@@ -123,9 +122,37 @@ def test_states_off_the_scale_get_no_spectrum(deploy):
         if not approved or approved[-1]["code"] not in ("NONE", "AMBIG"):
             continue
         html = (out / "state" / f"{sf.stem}.html").read_text(encoding="utf-8")
-        assert 'class="spectrum"' not in html, sf.stem
+        assert 'class="spectrum' not in html, sf.stem
         checked += 1
     assert checked, "expected approved NONE or AMBIG states on deploy"
+    assert 'class="spectrum' in (out / "state" / "USA.html").read_text(encoding="utf-8")
+
+
+def test_a_position_that_was_interpreted_says_so_in_words(deploy):
+    """A reading that the country did not state directly carries that limit
+    beside it: on its page, in the table, and on its mark in other pages'
+    position charts (Walker's review, 2026-12-23)."""
+    out, _ = deploy
+    limit = config.CONFIDENCE_PLAIN["INFERRED"]
+    assert "not stated directly" in limit
+    table = (out / "states.html").read_text(encoding="utf-8")
+    usa = html.unescape((out / "state" / "USA.html").read_text(encoding="utf-8"))
+    votes, checked = bs.load_votes(), 0
+    _, _, states = bs.load_content()
+    for iso3, cs in states.items():
+        c = bs.current_position(cs, preview=False)
+        if not c or c["confidence"] != "INFERRED" or c["code"] == "NONE":
+            continue
+        name = bs.state_display_name(iso3, votes, states)
+        page = (out / "state" / f"{iso3}.html").read_text(encoding="utf-8")
+        assert limit.capitalize() in page.split("</header>")[1], iso3
+        row = table.split(f'href="state/{iso3}.html"')[1].split("</tr>")[0]
+        assert limit in row, iso3
+        if c["code"] != "AMBIG":
+            label = f"{name}: {config.POSITION_PLAIN[c['code']]}, {limit}"
+            assert usa.count(f'"{label}"') == 2, label  # aria-label and data-tip
+        checked += 1
+    assert checked
 
 def test_preview_renders_drafts_behind_banner(preview):
     out, manifest = preview
@@ -133,15 +160,13 @@ def test_preview_renders_drafts_behind_banner(preview):
     usa = (out / "state" / "USA.html").read_text(encoding="utf-8")
     assert "draft-banner" in usa
     assert "DRAFT" in usa
-    assert "REG-SOFT" in usa
+    assert "Wants new rules, not a treaty" in usa
     assert "appropriate levels of human judgment" in usa
 
 
 def test_votes_page_tallies(deploy):
     out, _ = deploy
     votes_html = (out / "votes.html").read_text(encoding="utf-8")
-    # Approved finding titles carry the tally in the heading; until then the
-    # citation line carries it.
     if bs.load_yaml(config.CONTENT_DIR / "findings.yaml").get("approved"):
         assert "2023: 152 Yes, 4 No, 11 abstained" in votes_html
         assert "2024: 166 Yes, 3 No, 15 abstained" in votes_html
@@ -188,7 +213,7 @@ def test_doctrine_absence_renders_exact_phrase(tmp_path):
         "as_of": "2026-02-01",
         "search_note": "Searched ministry publications.",
     }
-    html_out = bs.doctrine_signal({"doctrine": doctrine}, {}, preview=False)
+    html_out = dossier_render.doctrine({"doctrine": doctrine}, {}, False, config.UPDATED_THROUGH)
     assert (
         "No published military policy on weapon autonomy found by this site, as of 2026-02-01"
         in html_out

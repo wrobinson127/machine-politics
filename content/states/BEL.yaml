@@ -56,11 +56,11 @@ position_codings:
     as_of: 2026-11-18
     approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     scope_note: >
-      The part about prohibitions comes from the seven-state paper,
+      The part about prohibitions comes from the seven-country paper,
       not from a statement Belgium made alone. The paper proposes a
       negotiating mandate; it is not a draft treaty text.
     rationale: >
-      In November 2026 Belgium and six other states filed a paper
+      In November 2026 Belgium and six other countries filed a paper
       asking to negotiate a legally binding protocol that sets clear
       prohibitions on some autonomous weapons and restrictions on
       others. A month earlier Belgium had asked for a binding
@@ -68,7 +68,7 @@ position_codings:
       ban. Together that is a treaty with bans.
     evidence:
       - source: ccw-revcon7-wp7-seven-states
-        claim: Belgium and six other states ask for a binding protocol with prohibitions.
+        claim: Belgium and six other countries ask for a binding protocol with prohibitions.
         quote: "the negotiation of a legally binding instrument, in the form of new Protocol, establishing clear prohibitions and restrictions applicable to LAWS"
         date: 2026-11-18
         url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf
@@ -95,12 +95,12 @@ shift_events:
     to: LBI-BAN
     approved: true    # ruled + render-approved 2026-12-22 (Walker, country updates sheet)
     rationale: >
-      The seven-state paper is the first record read here in which
+      The seven-country paper is the first record read here in which
       Belgium says the treaty should contain prohibitions. The date
       marks that paper, not necessarily the day the position changed.
     evidence:
       - source: ccw-revcon7-wp7-seven-states
-        claim: Belgium and six other states ask for a binding protocol with prohibitions.
+        claim: Belgium and six other countries ask for a binding protocol with prohibitions.
         quote: "the negotiation of a legally binding instrument, in the form of new Protocol, establishing clear prohibitions and restrictions applicable to LAWS"
         date: 2026-11-18
         url: https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.7.pdf

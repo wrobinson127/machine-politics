@@ -1,5 +1,4 @@
 {
- "codings_past_axis": [],
  "entries": [
   {
    "approved": true,
@@ -10,12 +9,6 @@
   {
    "approved": true,
    "kind": "findings_copy",
-   "rendered": true,
-   "state": null
-  },
-  {
-   "approved": true,
-   "kind": "landing_copy",
    "rendered": true,
    "state": null
   },
@@ -250,12 +243,6 @@
   {
    "approved": true,
    "kind": "page:corrections",
-   "rendered": true,
-   "state": null
-  },
-  {
-   "approved": true,
-   "kind": "findings_copy",
    "rendered": true,
    "state": null
   },

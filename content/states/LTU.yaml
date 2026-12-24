@@ -13,9 +13,9 @@ position_codings:
     as_of: 2025-09-03
     approved: true   # render-approved 2026-09-14
     scope_note: >
-      This reading rests on one paper Lithuania wrote with other states, set
+      This reading rests on one paper Lithuania wrote with other countries, set
       out as numbered draft articles, the way a treaty is. This site counts
-      co-writing a draft as a state's own position. The paper names no
+      co-writing a draft as a country's own position. The paper names no
       preferred kind of agreement: the words "legally binding",
       "negotiation" and "forum" do not appear in it.
     rationale: >
@@ -41,7 +41,7 @@ position_codings:
         translation: none
         confidence: EXPLICIT
       - source: ccw-gge1-2025-wp7-draftarticles
-        claim: The same articles ask for nothing new, specifying measures States are to implement to satisfy international humanitarian law as it already stands.
+        claim: The same articles ask for nothing new, specifying measures countries are to implement to satisfy international humanitarian law as it already stands.
         quote: "which specify prohibitions and other regulatory measures for States to implement to effectively satisfy these IHL requirements in armed conflict"
         date: 2025-09-03
         url: https://documents.un.org/api/symbol/access?s=CCW/GGE.1/2025/WP.7&l=en

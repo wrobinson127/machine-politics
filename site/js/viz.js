@@ -1,11 +1,20 @@
 // The home page's figures and the Votes page's assembly. Enhancement only:
 // the build already rendered the flat map as SVG and every state in the
 // table, so without this script (or without d3) the page is complete.
+// The chosen view, year and filter stay in the address.
 // One payload feeds every figure: #viz-data, written at build time from
 // approved content only.
 (function () {
   "use strict";
-  var dataEl = document.getElementById("viz-data");
+  // The address holds the choices, so a view can be shared and survives a refresh.
+  var ASKED = new URLSearchParams(location.search);
+  function remember(vars) {
+    var u = new URL(location.href);
+    for (var k in vars) { if (vars[k]) u.searchParams.set(k, vars[k]); else u.searchParams.delete(k); }
+    history.replaceState(null, "", u);
+  }
+  var dataEl = document.getElementById("viz-data"), listing = document.querySelector(".states");
+  if (listing) table(listing);
   if (!dataEl) return;
   var PACK = JSON.parse(dataEl.textContent);
   var DATA = PACK.rows.slice().sort(function (a, b) { return a.n.localeCompare(b.n); });
@@ -15,7 +24,7 @@
   var PLAIN = PACK.plain; PLAIN[""] = "Not yet reviewed";
   var VWORD = {Y: "Yes", A: "Abstained", N: "No", X: "Did not vote"};
   var VORDER = ["Y", "A", "N", "X"];
-  var YEARS = PACK.years, RES = PACK.resolutions;
+  var YEARS = PACK.years;
   var CONF = PACK.conf;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Canvas density, capped: past 1.5x a map gains nothing visible, and every
@@ -27,18 +36,26 @@
   var NMOVERS = count(mover);
   function fill(t, vars) { return t.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] !== undefined ? vars[k] : ""; }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  // A Find box that matches nothing says so, in a line beside the box.
-  function noMatch(finder, d) { var m = finder._none; if (!m) { m = finder._none = document.createElement("span"); m.className = "viz-find-none"; m.setAttribute("role", "status"); m.textContent = "No state matches."; finder.closest("label").insertAdjacentElement("afterend", m); } m.hidden = !!d || finder.value.trim().length < 2; }
-  function findState(q) { q = (q || "").trim().toLowerCase(); if (q.length < 2) return null; return DATA.find(function (d) { return d.n.toLowerCase().indexOf(q) === 0; }) || DATA.find(function (d) { return d.n.toLowerCase().indexOf(q) > -1; }) || null; }
+  function findState(q) { q = (q || "").trim().toLowerCase(); if (q.length < 2) return null; return DATA.find(function (d) { return d.n.toLowerCase() === q; }) || DATA.find(function (d) { return d.n.toLowerCase().indexOf(q) === 0; }) || DATA.find(function (d) { return d.n.toLowerCase().indexOf(q) > -1; }) || null; }
+
+  // The home page's search opens the country's page.
+  function finder(form) {
+    var input = form.querySelector("input"), says = form.querySelector('[role="status"]');
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var d = findState(input.value);
+      if (d) location.href = "state/" + d.i + ".html";
+      else { says.textContent = input.value.trim() ? "No country has that name." : "Type the name of a country."; input.focus(); }
+    });
+    input.addEventListener("input", function () { says.textContent = ""; });
+  }
 
   // ---- Shared tooltip: hover, focus, or tap; Escape or a tap elsewhere closes it ----
   function tipHTML(d) {
-    var votes = d.v.split("").map(function (c, i) { return YEARS[i] + " " + VWORD[c]; }).join(" · ");
-    var pos = !d.p ? "Not yet reviewed by this site"
-      : d.p === "NONE" ? "No stated position found, reviewed " + d.s
-      : PLAIN[d.p] + " (" + d.p + "), since " + d.s + ", " + (CONF[d.c] || "");
-    return "<strong>" + esc(d.n) + "</strong><span class=\"viz-tip-r\">" + esc(d.r || "") + "</span>" +
-      votes + "<br>" + esc(pos) + "<br><a href=\"" + PACK.base + "state/" + d.i + ".html\">Open the state page</a>";
+    var votes = d.v.split("").map(function (c, i) { return "<li>" + YEARS[i] + " vote: " + VWORD[c] + "</li>"; }).join("");
+    var pos = !d.p ? "Not yet reviewed" : d.p === "NONE" ? PLAIN[d.p] + ", reviewed " + d.s
+      : PLAIN[d.p] + (d.c === "AMBIGUOUS" ? "" : ", " + CONF[d.c]) + ", since " + d.s;
+    return "<strong>" + esc(d.n) + "</strong>" + esc(pos) + "<ul>" + votes + "</ul><a href=\"state/" + d.i + ".html\">Open the page for " + esc(d.n) + "</a>";
   }
   function makeTip(wrap) {
     var tip = document.createElement("div"); tip.className = "viz-tip"; tip.hidden = true; wrap.appendChild(tip);
@@ -66,19 +83,24 @@
   function setKey(el, kind) {
     if (!el) return;
     el.innerHTML = kind === "vote"
-      ? VORDER.map(function (k) { return "<span><i class=\"vk vk-" + k + "\"></i>" + VWORD[k] + "</span>"; }).join("")
+      ? VORDER.map(function (k) { return "<span><i class=\"cell " + k.toLowerCase() + "\"></i>" + VWORD[k] + "</span>"; }).join("")
       : ROWS_ALL.map(function (k) { return "<span>" + PACK.swatch[k] + PLAIN[k] + "</span>"; }).join("");
   }
 
-  // ---- The world: globe, flat map, and the states as dots ----
+  // ---- The world: globe, flat map, and every country as a square ----
   function world(fig) {
     var wrap = fig.querySelector(".viz-stage"), poster = wrap.querySelector(".viz-poster");
     var canvas = document.createElement("canvas"); canvas.className = "viz-canvas";
-    canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Interactive globe and charts of the 193 UN member states. The table below has every value.");
+    canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Interactive map of the 193 UN member states. The table of countries has every value.");
     var ctx = canvas.getContext("2d"), tip = makeTip(wrap), C = tokens();
     var VW = PACK.view[0], MAPH = PACK.view[1], VH = MAPH, CX = VW / 2, CY = MAPH / 2, FLAT = PACK.flatScale;
-    var caption = fig.querySelector(".viz-caption"), key = fig.querySelector(".viz-key"), yearbar = fig.querySelector(".viz-yearbar");
-    fetch(PACK.base + "assets/world.json").then(function (r) { if (!r.ok) throw new Error("world " + r.status); return r.json(); }).then(start).catch(function () { /* the static map stays */ });
+    var caption = fig.querySelector(".viz-caption"), key = fig.querySelector(".viz-key"), yearbar = fig.querySelector(".vote-tools");
+    var views = [].map.call(fig.querySelectorAll("[data-view]"), function (b) { return b.dataset.view; }), asked = views.indexOf(ASKED.get("view")) > -1 ? ASKED.get("view") : null;
+    // The page opens on the globe, which then flattens into the map in place.
+    // A shared address, a country link, or reduced motion goes straight to its view.
+    var opening = !asked && !ASKED.get("country") && !reduce;
+    if (opening) wrap.classList.add("waiting");
+    fetch("assets/world.json").then(function (r) { if (!r.ok) throw new Error("world " + r.status); return r.json(); }).then(start).catch(function () { wrap.classList.remove("waiting"); /* the static map stays */ });
 
     function start(topo) {
       var countries = topojson.feature(topo, topo.objects.countries).features;
@@ -87,7 +109,7 @@
       wrap.insertBefore(canvas, poster); poster.setAttribute("hidden", ""); fig.classList.add("viz-live");
 
       var mutate = d3.geoProjectionMutator(function (a) { return function (x, y) { var p = d3.geoOrthographicRaw(x, y), q = d3.geoEqualEarthRaw(x, y); return [p[0] + a * (q[0] - p[0]), p[1] + a * (q[1] - p[1])]; }; });
-      var startMap = fig.dataset.start === "map";
+      var startMap = !opening && asked !== "globe";
       var alpha = startMap ? 1 : 0, rot = startMap ? [0, 0, 0] : [-20, -12, 0], proj = mutate(alpha), path = d3.geoPath(proj, ctx);
       function setProj() { mutate(alpha); proj.rotate(rot).translate([CX, CY]).scale(285 * (1 - alpha) + FLAT * alpha).precision(.4).clipAngle(alpha < .999 ? 90 + alpha * 89.9 : null); }
 
@@ -102,7 +124,8 @@
       function posFill(d) { return !d || !d.p ? null : (pat[d.p] || C.hue[d.p]); }
 
       DATA.forEach(function (d) { d._x = CX; d._y = CY; d._r = 0; d._a = 0; });
-      var view = startMap ? "map" : "globe", year = 2, movers = false, mapA = 1, labels = [], labA = 0, hover = null, found = null, drag = null, tween = null, spinning = !reduce && !startMap, pendingVH = null;
+      var view = startMap ? "map" : "globe", year = YEARS.indexOf(ASKED.get("year")), movers = ASKED.get("changed") === "yes", mapA = 1, labels = [], labA = 0, hover = null, found = null, drag = null, tween = null, spinning = !reduce && !startMap, pendingVH = null;
+      if (year < 0) year = 2;
       // Dot layouts are computed for the space the reader actually has. The
       // canvas works in a 1100-unit-wide frame; on a phone that frame is
       // scaled down three times, so every size is scaled up by the same k
@@ -186,19 +209,22 @@
       function size() { var w = wrap.clientWidth, dpr = DPR; scale = w / VW; canvas.width = Math.round(w * dpr); canvas.height = Math.round(VH * scale * dpr); canvas.style.height = VH * scale + "px"; ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0); }
       function dot(d) {
         if (d._a <= .01 || d._r <= .1) return;
-        ctx.globalAlpha = d._a; ctx.beginPath(); ctx.arc(d._x, d._y, d._r, 0, Math.PI * 2);
+        var r = d._r, x = d._x - r, y = d._y - r, w = r * 2;
+        function box(grow, stroke, width) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.strokeRect(x - grow, y - grow, w + 2 * grow, w + 2 * grow); }
+        ctx.globalAlpha = d._a; ctx.fillStyle = C.paper;
         if (view === "vote" && d._grp) {
           var v = d.v[year];
-          if (v === "Y") { ctx.fillStyle = C.soft; ctx.fill(); }
-          else if (v === "A") { ctx.fillStyle = C.paper; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = C.soft; ctx.fillRect(d._x - d._r, d._y - d._r, d._r * 2, d._r); ctx.restore(); ctx.strokeStyle = C.soft; ctx.lineWidth = 1.3; ctx.stroke(); }
-          else if (v === "N") { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.4; ctx.stroke(); }
-          else { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.soft; ctx.lineWidth = 1.1; ctx.setLineDash([2.2, 1.8]); ctx.stroke(); ctx.setLineDash([]); }
+          if (v === "Y") ctx.fillStyle = C.soft;
+          ctx.fillRect(x, y, w, w);
+          if (v === "A") { ctx.fillStyle = C.soft; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x, y + w); ctx.fill(); box(-.6, C.soft, 1.2); }
+          else if (v === "N") box(-1.2, C.ink, 2.4);
+          else if (v === "X") { ctx.setLineDash([2.2, 1.8]); box(-.5, C.soft, 1.1); ctx.setLineDash([]); }
         } else {
           var f = posFill(d);
-          if (f) { ctx.fillStyle = f; ctx.fill(); ctx.strokeStyle = d.p === "AMBIG" ? C.soft : C.paper; ctx.lineWidth = d.p === "AMBIG" ? 1 : 1.4; ctx.stroke(); }
-          else { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.soft; ctx.lineWidth = 1; ctx.stroke(); }
+          ctx.fillStyle = f || C.paper; ctx.fillRect(x, y, w, w);
+          box(0, f && d.p !== "AMBIG" ? C.paper : C.soft, 1);
         }
-        if (d === hover || d === found) { ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(d._x, d._y, d._r + 3, 0, Math.PI * 2); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.stroke(); }
+        if (d === hover || d === found) { ctx.globalAlpha = 1; box(3, C.ink, 2); }
         ctx.globalAlpha = 1;
       }
       var grat = d3.geoGraticule10(), apath = d3.geoPath(proj);
@@ -248,8 +274,7 @@
       canvas.addEventListener("pointerup", function (e) { var moved = drag && drag.moved; drag = null; if (moved) return; var d = pick(e); if (d) { tip.show(d, e.clientX, e.clientY, true); e.stopPropagation(); } });
       canvas.addEventListener("pointerleave", function () { hover = null; if (!tip.pinned) tip.hide(); });
       function vars() {
-        return {year: YEARS[year], res: RES[year], Y: count(function (d) { return d.v[year] === "Y"; }), N: count(function (d) { return d.v[year] === "N"; }),
-          A: count(function (d) { return d.v[year] === "A"; }), X: count(function (d) { return d.v[year] === "X"; }), movers: NMOVERS,
+        return {year: YEARS[year], movers: NMOVERS,
           reviewed: count(function (d) { return d.p; }), stated: count(function (d) { return d.p && d.p !== "NONE"; }), none: count(function (d) { return d.p === "NONE"; }), nr: count(function (d) { return !d.p; }), vote2025: YEARS[2]};
       }
       function describe(now) {
@@ -257,109 +282,48 @@
         function apply() { caption.textContent = fill(t, vars()); if (key.dataset.kind !== kind) { setKey(key, kind); key.dataset.kind = kind; } caption.style.opacity = key.style.opacity = ""; }
         if (now || reduce) apply();
         else { if (key.dataset.kind !== kind) key.style.opacity = 0; if (caption.textContent !== fill(t, vars())) caption.style.opacity = 0; setTimeout(apply, 170); }
-        fig.classList.toggle("is-geo", geo());
-        if (yearbar) { yearbar.hidden = false; yearbar.classList.toggle("open", view === "vote"); yearbar.inert = view !== "vote"; }
+        yearbar.hidden = view !== "vote";
       }
-      fig.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { pressed("#" + fig.id + " [data-view]", b); go(b.dataset.view); }); });
-      fig.querySelectorAll("[data-year]").forEach(function (b) { b.addEventListener("click", function () { year = +b.dataset.year; pressed("#" + fig.id + " [data-year]", b); go("vote"); }); });
-      var mv = fig.querySelector(".viz-movers"); if (mv) mv.addEventListener("change", function () { movers = mv.checked; go("vote"); });
-      var finder = fig.querySelector(".viz-find");
-      if (finder) finder.addEventListener("input", function () {
-        found = findState(finder.value); noMatch(finder, found);
-        if (!found) { tip.hide(); return; }
-        if (view === "globe") go("globe", [-found.lon, -Math.max(-50, Math.min(50, found.lat)), 0]);
-        setTimeout(function () { if (!found) return; var b = canvas.getBoundingClientRect(); tip.show(found, b.left + found._x * scale, b.top + found._y * scale, true); }, reduce ? 0 : 520);
-      });
+      function choose(next) { clearTimeout(unroll); found = null; pressed("#" + fig.id + " [data-view]", fig.querySelector('[data-view="' + next + '"]')); go(next); }
+      function save() { remember({view: view, year: view === "vote" ? YEARS[year] : "", changed: view === "vote" && movers ? "yes" : "", country: ""}); }
+      var unroll, mv = fig.querySelector(".viz-movers");
+      fig.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { choose(b.dataset.view); save(); }); });
+      fig.querySelectorAll("[data-year]").forEach(function (b) { b.addEventListener("click", function () { year = YEARS.indexOf(b.dataset.year); pressed("#" + fig.id + " [data-year]", b); go("vote"); save(); }); });
+      mv.checked = movers; mv.addEventListener("change", function () { movers = mv.checked; go("vote"); save(); });
+      pressed("#" + fig.id + " [data-view]", fig.querySelector('[data-view="' + view + '"]'));
+      pressed("#" + fig.id + " [data-year]", fig.querySelector('[data-year="' + YEARS[year] + '"]'));
+      if (opening) unroll = setTimeout(function () { if (view === "globe") choose("map"); }, 2600);
+      canvas.addEventListener("pointerdown", function () { clearTimeout(unroll); });
+      function point(d) { var b = canvas.getBoundingClientRect(); tip.show(d, b.left + d._x * scale, b.top + d._y * scale, true); }
       size(); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (geo()) { size(); draw(); } else { var keep = reduce; reduce = true; go(view); reduce = keep; } }, 150); });
-      setProj(); describe(true); d3.timer(step);
+      setProj(); describe(true); wrap.classList.remove("waiting");
+      if (asked && !geo()) go(asked); else if (asked && asked !== view) choose(asked);
+      found = DATA.find(function (d) { return d.i === ASKED.get("country"); }) || null;
+      d3.timer(step);
+      // A country page's link lands here with that country marked.
+      if (found) setTimeout(function () { point(found); }, 80);
     }
-    // Before the globe loads (or without d3), the static flat map keeps its own caption.
-    if (caption) caption.textContent = fill(CAP.map, {reviewed: count(function (d) { return d.p; })});
-    setKey(key, "pos");
   }
 
-  // ---- The hero: a large turning globe beside the headline ----
-  function hero(fig) {
-    var canvas = fig.querySelector(".hero-globe"); if (!canvas) return;
-    var ctx = canvas.getContext("2d"), C = tokens(), tip = makeTip(fig), pat = {}, tex = "rgba(255,255,255,.45)";
-    function mk(code, draw) { var c = document.createElement("canvas"); c.width = c.height = 8; var x = c.getContext("2d"); x.fillStyle = C.hue[code]; x.fillRect(0, 0, 8, 8); draw(x); pat[code] = ctx.createPattern(c, "repeat"); }
-    mk("LBI-OPEN", function (x) { x.fillStyle = tex; x.fillRect(0, 6, 8, 1.5); });
-    mk("REG-SOFT", function (x) { x.fillStyle = tex; x.fillRect(6, 0, 1.5, 8); x.fillRect(0, 6, 8, 1.5); });
-    mk("CCW-ONLY", function (x) { x.strokeStyle = tex; x.lineWidth = 1.5; x.beginPath(); x.moveTo(0, 0); x.lineTo(8, 8); x.stroke(); });
-    mk("OPPOSE", function (x) { x.fillStyle = tex; x.beginPath(); x.arc(4, 4, 1.3, 0, 7); x.fill(); });
-    mk("AMBIG", function (x) { x.strokeStyle = "rgba(26,26,26,.55)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(0, 8); x.lineTo(8, 0); x.stroke(); });
-    function fillOf(d) { return !d ? C.faint : !d.p ? C.paper : (pat[d.p] || C.hue[d.p]); }
-    fetch(PACK.base + "assets/world.json").then(function (r) { if (!r.ok) throw new Error("world " + r.status); return r.json(); }).then(function (topo) {
-      var byIso = new Map(DATA.map(function (d) { return [d.i, d]; }));
-      var countries = topojson.feature(topo, topo.objects.countries).features;
-      countries.forEach(function (f) { f._d = byIso.get(f.properties.i); });
-      var W, H, L, dpr = DPR, proj = d3.geoOrthographic().clipAngle(90).precision(.5), path = d3.geoPath(proj, ctx);
-      var rot = [-12, -18, 0], hover = null, drag = null, grat = d3.geoGraticule10(), onScreen = true;
-      canvas.hidden = false; fig.classList.add("hero-live");
-      function size() {
-        var b = canvas.getBoundingClientRect(); W = b.width; H = b.height;
-        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        // Wide: a big globe on the right, cropped by the screen edge. Phone: centered under the words.
-        if (innerWidth < 760) L = {cx: W / 2, cy: H / 2, r: Math.min(W, H) * 0.46};
-        else { var gr = Math.min(H * 0.6, W * 0.34); L = {cx: W - gr * 0.62, cy: H * 0.52, r: gr}; }
-        proj.translate([L.cx, L.cy]).scale(L.r);
-      }
-      function visibleDot(d) { return d.sm && d3.geoDistance([d.lon, d.lat], [-rot[0], -rot[1]]) < Math.PI / 2 - .03; }
-      function draw() {
-        proj.rotate(rot); ctx.clearRect(0, 0, W, H);
-        ctx.beginPath(); path({type: "Sphere"}); ctx.fillStyle = C.raise; ctx.fill();
-        ctx.beginPath(); path(grat); ctx.strokeStyle = C.faint; ctx.lineWidth = .7; ctx.stroke();
-        countries.forEach(function (f) { var d = f._d, hot = d && d === hover; ctx.beginPath(); path(f);
-          ctx.fillStyle = fillOf(d); ctx.fill(); ctx.strokeStyle = hot ? C.ink : C.rule; ctx.lineWidth = hot ? 1.6 : .5; ctx.stroke(); });
-        DATA.forEach(function (d) { if (!visibleDot(d)) return; var p = proj([d.lon, d.lat]);
-          ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(2.4, L.r / 160), 0, 7); ctx.fillStyle = fillOf(d); ctx.fill();
-          ctx.strokeStyle = d === hover ? C.ink : C.soft; ctx.lineWidth = d === hover ? 1.6 : .7; ctx.stroke(); });
-        ctx.beginPath(); path({type: "Sphere"}); ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.stroke();
-      }
-      function pick(x, y) {
-        var ll = proj.invert([x, y]); if (!ll || d3.geoDistance(ll, [-rot[0], -rot[1]]) > Math.PI / 2) return null;
-        var best = null, bd = 10;
-        DATA.forEach(function (d) { if (!visibleDot(d)) return; var p = proj([d.lon, d.lat]), dd = Math.hypot(p[0] - x, p[1] - y); if (dd < bd) { bd = dd; best = d; } });
-        if (best) return best;
-        var f = countries.find(function (c) { return c._d && d3.geoContains(c, ll); }); return f ? f._d : null;
-      }
-      canvas.addEventListener("pointerdown", function (e) { drag = {x: e.clientX, y: e.clientY, r: rot.slice(), moved: false}; canvas.setPointerCapture(e.pointerId); });
-      canvas.addEventListener("pointermove", function (e) {
-        var b = canvas.getBoundingClientRect();
-        if (drag) { var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
-          rot = [drag.r[0] + dx * .25, Math.max(-60, Math.min(60, drag.r[1] - dy * .25)), 0]; draw(); return; }
-        var d = pick(e.clientX - b.left, e.clientY - b.top); if (d !== hover) { hover = d; draw(); }
-        canvas.style.cursor = d ? "pointer" : "grab";
-        if (d && !tip.pinned) tip.show(d, e.clientX, e.clientY, false); else if (!d && !tip.pinned) tip.hide();
-      });
-      canvas.addEventListener("pointerup", function (e) { var moved = drag && drag.moved; drag = null; if (moved) return;
-        var b = canvas.getBoundingClientRect(), d = pick(e.clientX - b.left, e.clientY - b.top); if (d) { tip.show(d, e.clientX, e.clientY, true); e.stopPropagation(); } });
-      canvas.addEventListener("pointerleave", function () { hover = null; if (!tip.pinned) tip.hide(); draw(); });
-      // Spin only while the hero is on screen; the figures below have their own canvas.
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }).observe(fig);
-      size(); draw();
-      var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { size(); draw(); }, 150); });
-      if (!reduce) d3.timer(function () { if (onScreen && !drag && !hover && document.visibilityState === "visible") { rot[0] += .06; draw(); } });
-    }).catch(function () { /* the words stand on their own */ });
-  }
-
-  // ---- Strands: each state's three votes and its position ----
+  // ---- One line per country: three votes, then its position ----
   function strands(fig) {
     var wrap = fig.querySelector(".viz-stage"), tip = makeTip(wrap), NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "viz-strands"); svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Each state's vote in " + YEARS.join(", ") + " and its position, as one thread per state. The table below has every value.");
-    var scroller = document.createElement("div"); scroller.className = "viz-scroll"; scroller.appendChild(svg); wrap.insertBefore(scroller, wrap.firstChild); fig.classList.add("viz-live");
-    var W = 1200, H = 860, TOP = 46, GAP = 12, BW = 16, X = [150, 420, 690, 960];
+    svg.setAttribute("aria-label", "Each country's vote in " + YEARS.join(", ") + " and its position, as one line per country. The table of countries has every value.");
+    wrap.insertBefore(svg, wrap.firstChild); fig.classList.add("viz-live");
+    // On a phone the whole chart fits the screen: the position names move to the key.
+    var small = window.innerWidth <= 700, W = small ? 390 : 1200, H = small ? 620 : 860, TOP = 46, GAP = small ? 8 : 12, BW = small ? 10 : 16, X = small ? [112, 196, 280, 358] : [150, 420, 690, 960];
+    if (small) setKey(fig.querySelector(".viz-key"), "pos");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var AX = [YEARS[0] + " vote", YEARS[1] + " vote", YEARS[2] + " vote", "Position"], cats = [VORDER, VORDER, VORDER, ROWS_ALL];
+    var AX = small ? YEARS.concat("Position") : [YEARS[0] + " vote", YEARS[1] + " vote", YEARS[2] + " vote", "Position"], cats = [VORDER, VORDER, VORDER, ROWS_ALL];
     var HUE = {"LBI-BAN": "var(--pos-lbiban)", "LBI-OPEN": "var(--pos-lbiopen)", "REG-SOFT": "var(--pos-regsoft)", "CCW-ONLY": "var(--pos-ccwonly)", "OPPOSE": "var(--pos-oppose)", "AMBIG": "var(--ink-soft)", "NONE": "var(--pos-none)"};
     function keyOf(d, a) { return a < 3 ? d.v[a] : d.p; }
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
-    var gS = el("g", {"class": "strands"}, svg), gB = el("g", {}, svg), onlyMovers = false, onlyRev = false, focus = null;
+    var gS = el("g", {"class": "strands"}, svg), gB = el("g", {}, svg), onlyMovers = ASKED.get("paths") === "changed", focus = null;
     var caption = fig.querySelector(".viz-caption");
     function layout() {
       gS.innerHTML = ""; gB.innerHTML = ""; tip.hide();
-      var set = DATA.filter(function (d) { return (!onlyMovers || mover(d)) && (!onlyRev || d.p); });
+      var set = DATA.filter(function (d) { return !onlyMovers || mover(d); });
       var unit = (H - TOP - 20 - GAP * 9) / set.length;
       var blocks = cats.map(function (cs, a) { var y = TOP, out = {}; cs.forEach(function (c) { if (a === 3 && c === "NONE") y += GAP * 2; var m = set.filter(function (d) { return keyOf(d, a) === c; }).length; out[c] = {y0: y, n: m}; if (m) y += m * unit + GAP; }); return out; });
       var slot = cats.map(function () { return new Map(); });
@@ -372,9 +336,9 @@
       }); });
       set.forEach(function (d) {
         var ys = [0, 1, 2, 3].map(function (a) { return slot[a].get(d); }), p = "M" + (X[0] + BW / 2) + "," + ys[0];
-        for (var a = 1; a < 4; a++) { var x0 = X[a - 1] + BW / 2, x1 = X[a] - BW / 2, mx = (x0 + x1) / 2; p += " L" + x0 + "," + ys[a - 1] + " C" + mx + "," + ys[a - 1] + " " + mx + "," + ys[a] + " " + x1 + "," + ys[a] + " L" + (x1 + BW) + "," + ys[a]; }
+        for (var a = 1; a < 4; a++) { var x0 = X[a - 1] + BW / 2, x1 = X[a] - BW / 2; p += " L" + x0 + "," + ys[a - 1] + " L" + x1 + "," + ys[a] + " L" + (x1 + BW) + "," + ys[a]; }
         var path = el("path", {d: p, "class": "strand"}, gS); path._d = d;
-        path.style.stroke = d.p ? HUE[d.p] : "var(--strand)"; if (d.p === "AMBIG") path.style.strokeDasharray = "4 3";
+        path.style.stroke = d.p ? HUE[d.p] : ""; if (d.p === "AMBIG") path.style.strokeDasharray = "4 3";
         path.style.strokeWidth = d.p ? Math.max(1.2, Math.min(2.4, unit * .8)) : Math.max(.8, Math.min(1.4, unit * .55));
       });
       cats.forEach(function (cs, a) {
@@ -383,7 +347,7 @@
           var r = el("rect", {x: X[a] - BW / 2, y: b.y0, width: BW, height: Math.max(2, b.n * unit), "class": "block"}, gB);
           if (a < 3) r.style.fill = "var(--ink-soft)"; else if (c) r.setAttribute("class", "block p-" + c); else r.style.fill = "var(--rule)"; r._a = a; r._c = c;
           var left = a === 0, t = el("text", {x: left ? X[a] - BW / 2 - 8 : X[a] + BW / 2 + 8, y: b.y0 + Math.max(2, b.n * unit) / 2 + 4, "class": "blk-t", "text-anchor": left ? "end" : "start"}, gB);
-          t.innerHTML = "<tspan class=\"n\">" + b.n + "</tspan> " + esc(a < 3 ? VWORD[c] : PLAIN[c]);
+          t.innerHTML = "<tspan class=\"n\">" + b.n + "</tspan>" + (small && a > 0 ? "" : " " + esc(a < 3 ? VWORD[c] : PLAIN[c]));
           if (a > 0 && a < 3 && b.n * unit < 12) t.setAttribute("opacity", "0");
         });
       });
@@ -401,22 +365,21 @@
     gS.addEventListener("click", function (e) { var p = e.target.closest(".strand"); if (p) { tip.show(p._d, e.clientX, e.clientY, true); e.stopPropagation(); } });
     gB.addEventListener("mousemove", function (e) { var r = e.target.closest("rect"); if (!r) return; focus = {a: r._a, c: r._c}; applyFocus(); });
     svg.addEventListener("mouseleave", function () { focus = null; applyFocus(); if (!tip.pinned) tip.hide(); });
-    var finder = fig.querySelector(".viz-find");
-    if (finder) finder.addEventListener("input", function () { var d = findState(finder.value); noMatch(finder, d); focus = d ? {d: d} : null; applyFocus();
-      if (d) { var p = [].slice.call(gS.querySelectorAll(".strand")).find(function (x) { return x._d === d; }); if (p) { var b = p.getBoundingClientRect(); tip.show(d, b.left + b.width / 2, b.top, true); } } else tip.hide(); });
-    var m = fig.querySelector(".viz-movers"), rv = fig.querySelector(".viz-reviewed");
-    if (m) m.addEventListener("change", function () { onlyMovers = m.checked; layout(); });
-    if (rv) rv.addEventListener("change", function () { onlyRev = rv.checked; layout(); });
+    var m = fig.querySelector(".viz-movers");
+    m.checked = onlyMovers;
+    m.addEventListener("change", function () { onlyMovers = m.checked; remember({paths: onlyMovers ? "changed" : ""}); layout(); });
     layout();
   }
 
-  // ---- The assembly: one seat per state, filled from the left by vote ----
+  // ---- The assembly: one seat per country, filled from the left by vote ----
   function assembly(fig) {
     var wrap = fig.querySelector(".viz-stage"), tip = makeTip(wrap), NS = "http://www.w3.org/2000/svg";
     var N = DATA.length, RINGS = 8, R0 = 150, DR = 26, W = 2 * (R0 + RINGS * DR) + 300, CXa = W / 2, CYa = R0 + RINGS * DR + 20, H = CYa + 60;
-    var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "viz-assembly"); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Hemicycle of 193 seats, one per member state, arranged by vote. The rosters below list every state.");
-    var scroller = document.createElement("div"); scroller.className = "viz-scroll"; scroller.appendChild(svg); wrap.insertBefore(scroller, wrap.firstChild); fig.classList.add("viz-live");
+    var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "viz-assembly");
+    // A phone shows the seats alone, without the side labels; the lists below have the counts.
+    svg.setAttribute("viewBox", window.innerWidth <= 700 ? (CXa - 366) + " 0 732 " + (CYa + 20) : "0 0 " + W + " " + H);
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Half circle of 193 seats, one per country, arranged by vote. The lists below name every country.");
+    wrap.insertBefore(svg, wrap.firstChild); fig.classList.add("viz-live");
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
     var radii = [], tot = 0; for (var i = 0; i < RINGS; i++) { radii.push(R0 + (i + .5) * DR); tot += radii[i]; }
     var per = radii.map(function (r) { return Math.round(N * r / tot); }); per[RINGS - 1] += N - per.reduce(function (a, b) { return a + b; }, 0);
@@ -424,12 +387,13 @@
     seats.sort(function (p, q) { return q.a - p.a || p.y - q.y; });
     var g0 = el("g", {}, svg), gL = el("g", {}, svg);
     var hero = el("text", {x: CXa, y: CYa - 26, "class": "hero-n"}, svg), heroL = el("text", {x: CXa, y: CYa + 2, "class": "hero-l"}, svg);
-    var marks = DATA.map(function (d) { var g = el("g", {"class": "seat"}, g0); var c = el("circle", {r: 10.5}, g); var t = el("text", {}, g); t.textContent = d.a; g._d = d; g._c = c; g._t = t; return g; });
-    var year = 2, colour = "vote", ord = {Y: 0, A: 1, N: 2, X: 3};
+    var marks = DATA.map(function (d) { var g = el("g", {"class": "seat"}, g0); el("rect", {x: -9, y: -9, width: 18, height: 18}, g); var t = el("text", {}, g); t.textContent = d.a; g._d = d; return g; });
+    var year = YEARS.indexOf(ASKED.get("year")), colour = ASKED.get("color") === "position" ? "position" : "vote", ord = {Y: 0, A: 1, N: 2, X: 3};
+    if (year < 0) year = 2;
     function pord(k) { return k ? ROWS_ALL.indexOf(k) : 99; }
     function style(g) {
-      var d = g._d, c = g._c, t = g._t; c.removeAttribute("style"); t.removeAttribute("style");
-      g.setAttribute("class", "seat " + (colour === "vote" ? "sv-" + d.v[year] : (d.p ? "sp p-" + d.p + (d.c && d.c !== "EXPLICIT" && d.p !== "AMBIG" && d.p !== "NONE" ? " soft" : "") : "sp nr")));
+      var d = g._d;
+      g.setAttribute("class", "seat " + (colour === "vote" ? "sv-" + d.v[year] : (d.p ? "sp p-" + d.p : "sp nr")));
     }
     var caption = fig.querySelector(".viz-caption"), key = fig.querySelector(".viz-key");
     function render() {
@@ -440,7 +404,7 @@
       VORDER.forEach(function (k) { var n = count(function (d) { return d.v[year] === k; }); if (!n) return; var mid = seats[i + Math.floor(n / 2)], rr = R0 + RINGS * DR + 16;
         var t = el("text", {x: CXa + rr * Math.cos(mid.a), y: CYa - rr * Math.sin(mid.a), "class": "lbl", "text-anchor": mid.a > Math.PI * .55 ? "end" : mid.a < Math.PI * .45 ? "start" : "middle"}, gL);
         t.innerHTML = "<tspan class=\"n\">" + n + "</tspan> " + VWORD[k]; i += n; });
-      hero.textContent = count(function (d) { return d.v[year] === "Y"; }); heroL.textContent = "voted Yes on " + RES[year] + ", " + YEARS[year];
+      hero.textContent = count(function (d) { return d.v[year] === "Y"; }); heroL.textContent = (window.innerWidth <= 700 ? "voted Yes in " : "countries voted Yes in ") + YEARS[year];
       var moved = year ? count(function (d) { return d.v[year] !== d.v[year - 1] && d.v[year] !== "X" && d.v[year - 1] !== "X"; }) : 0;
       caption.textContent = fill(colour === "vote" ? CAP.assembly + (year ? " " + CAP.assembly_moved : "") : CAP.assembly_position, {moved: moved, year: YEARS[year]});
       setKey(key, colour === "vote" ? "vote" : "pos");
@@ -448,40 +412,50 @@
     g0.addEventListener("mousemove", function (e) { var g = e.target.closest(".seat"); if (g && !tip.pinned) tip.show(g._d, e.clientX, e.clientY, false); });
     g0.addEventListener("mouseleave", function () { if (!tip.pinned) tip.hide(); });
     g0.addEventListener("click", function (e) { var g = e.target.closest(".seat"); if (g) { tip.show(g._d, e.clientX, e.clientY, true); e.stopPropagation(); } });
-    fig.querySelectorAll("[data-year]").forEach(function (b) { b.addEventListener("click", function () { year = +b.dataset.year; pressed("#" + fig.id + " [data-year]", b); render(); }); });
-    fig.querySelectorAll("[data-colour]").forEach(function (b) { b.addEventListener("click", function () { colour = b.dataset.colour; pressed("#" + fig.id + " [data-colour]", b); render(); }); });
-    var finder = fig.querySelector(".viz-find");
-    if (finder) finder.addEventListener("input", function () { var d = findState(finder.value); noMatch(finder, d); marks.forEach(function (g) { g.classList.toggle("hit", g._d === d); });
-      if (d) { var b = marks.find(function (g) { return g._d === d; }).getBoundingClientRect(); tip.show(d, b.right, b.top, true); } else tip.hide(); });
+    function save() { remember({year: YEARS[year], color: colour === "position" ? colour : ""}); }
+    fig.querySelectorAll("[data-year]").forEach(function (b) { b.addEventListener("click", function () { year = YEARS.indexOf(b.dataset.year); pressed("#" + fig.id + " [data-year]", b); render(); save(); }); });
+    fig.querySelectorAll("[data-colour]").forEach(function (b) { b.addEventListener("click", function () { colour = b.dataset.colour; pressed("#" + fig.id + " [data-colour]", b); render(); save(); }); });
+    pressed("#" + fig.id + " [data-year]", fig.querySelector('[data-year="' + YEARS[year] + '"]'));
+    pressed("#" + fig.id + " [data-colour]", fig.querySelector('[data-colour="' + colour + '"]'));
+    var box = fig.querySelector(".find"), says = box.querySelector('[role="status"]');
+    box.querySelector("input").addEventListener("input", function () {
+      var q = this.value.trim(), d = findState(q); says.textContent = d || q.length < 2 ? "" : "No country has that name.";
+      marks.forEach(function (g) { g.classList.toggle("hit", g._d === d); });
+      if (d) { var b = marks.find(function (g) { return g._d === d; }).getBoundingClientRect(); tip.show(d, b.right, b.top, true); } else tip.hide();
+    });
     render();
   }
 
-  // ---- The state table: filter by name, sort by column ----
+  // ---- The table of countries: filter by name, sort by column, first rows first ----
   function table(box) {
-    var input = box.querySelector(".states-find"), body = box.querySelector("tbody"), rows = [].slice.call(body.rows), status = box.querySelector(".states-status");
-    if (input) input.addEventListener("input", function () {
+    var FIRST = 40, input = box.querySelector("#states-find"), body = box.querySelector("tbody"), rows = [].slice.call(body.rows);
+    var status = box.querySelector(".states-status"), all = box.querySelector(".states-all"), open = ASKED.get("rows") === "all", key = "name", asc = true;
+    function show() {
       var q = input.value.trim().toLowerCase(), n = 0;
-      rows.forEach(function (r) { var hit = !q || r.getAttribute("data-name").toLowerCase().indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });
-      if (status) status.textContent = q ? n + " of " + rows.length + " states" : "";
+      rows.forEach(function (r) { var hit = !q || r.getAttribute("data-name").toLowerCase().indexOf(q) > -1; if (hit) n++; r.hidden = !hit || (!q && !open && n > FIRST); });
+      status.textContent = q ? (n ? n + (n === 1 ? " country" : " countries") : "No country has that name.") : "";
+      all.hidden = !!q || open;
+    }
+    function sort() {
+      rows.sort(function (a, b) { var x = a.getAttribute("data-" + key), y = b.getAttribute("data-" + key); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1) || a.getAttribute("data-name").localeCompare(b.getAttribute("data-name")); });
+      rows.forEach(function (r) { body.appendChild(r); });
+      box.querySelectorAll("th[aria-sort]").forEach(function (th) { th.removeAttribute("aria-sort"); });
+      box.querySelector('[data-sort="' + key + '"]').closest("th").setAttribute("aria-sort", asc ? "ascending" : "descending");
+    }
+    function save() { remember({q: input.value.trim(), sort: key === "name" && asc ? "" : key + (asc ? "" : "-down"), rows: open ? "all" : ""}); }
+    input.addEventListener("input", function () { show(); save(); });
+    all.addEventListener("click", function () { open = true; show(); save(); rows[FIRST].querySelector("a").focus(); });
+    box.querySelectorAll("[data-sort]").forEach(function (btn) {
+      btn.addEventListener("click", function () { var k = btn.getAttribute("data-sort"); asc = k === key ? !asc : true; key = k; sort(); show(); save(); });
     });
-    // Arriving from the home page's search: states.html?q=name filters at once.
-    var q0 = input && new URLSearchParams(location.search).get("q");
-    if (q0) { input.value = q0; input.dispatchEvent(new Event("input")); }
-    box.querySelectorAll("th button[data-sort]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var k = btn.getAttribute("data-sort"), asc = btn.getAttribute("aria-sort-dir") !== "asc";
-        box.querySelectorAll("th").forEach(function (th) { th.removeAttribute("aria-sort"); });
-        btn.closest("th").setAttribute("aria-sort", asc ? "ascending" : "descending"); btn.setAttribute("aria-sort-dir", asc ? "asc" : "desc");
-        rows.sort(function (a, b) { var x = a.getAttribute("data-" + k), y = b.getAttribute("data-" + k); return (x < y ? -1 : x > y ? 1 : a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"))) * (asc ? 1 : -1); });
-        rows.forEach(function (r) { body.appendChild(r); });
-      });
-    });
+    var s = (ASKED.get("sort") || "").split("-");
+    if (["name", "v2025", "pos"].indexOf(s[0]) > -1) { key = s[0]; asc = s[1] !== "down"; sort(); }
+    input.value = ASKED.get("q") || "";
+    show();
   }
 
-  var hz = document.getElementById("hero"); if (hz && hasD3) hero(hz);
-  var w = document.getElementById("viz-world"); if (w && hasD3) world(w); else if (w) { var c0 = w.querySelector(".viz-caption"); if (c0) c0.textContent = fill(CAP.map, {reviewed: count(function (d) { return d.p; })}); setKey(w.querySelector(".viz-key"), "pos"); }
+  var f = document.querySelector("form.find"); if (f) finder(f);
+  var w = document.getElementById("viz-world"); if (w && hasD3) world(w);
   var s = document.getElementById("viz-strands"); if (s) strands(s);
   var a = document.getElementById("viz-assembly"); if (a) assembly(a);
-  // The home page keeps only the search form; the table lives on states.html.
-  var t = document.getElementById("states"); if (t && t.querySelector("tbody")) table(t);
 })();

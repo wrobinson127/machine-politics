@@ -58,7 +58,7 @@ POSITION_PLAIN = {
 # Confidence in plain words, paired with the tier in brackets on the page.
 CONFIDENCE_PLAIN = {
     "EXPLICIT": "stated directly",
-    "INFERRED": "interpreted",
+    "INFERRED": "interpreted, not stated directly",
     "AMBIGUOUS": "points both ways",
     "PROVISIONAL": "awaiting the document",
 }

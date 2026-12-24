@@ -50,7 +50,7 @@ position_codings:
       consensus track, including work toward a possible future instrument,
       and opposes the parallel UN General Assembly track (objecting
       specifically to preambular paragraph 7 and operative paragraph 3 of
-      resolution 80/57). Not coded OPPOSE: the primary record does not state
+      resolution 80/57). Not read as "No new rules": the primary record does not state
       opposition to new instruments as such.
     rationale: >
       In November 2025 the United States voted against the UN resolution on
@@ -163,11 +163,7 @@ position_codings:
     confidence: EXPLICIT
     as_of: 2026-11-04
     approved: true    # ruled + render-approved 2026-12-22 (Walker, Question 1 of the 21 December fix list)
-    scope_note: >
-      "New rules" is not a perfect fit. The paper describes the instrument
-      as codifying existing law and clarifying how it applies to autonomous
-      weapons, and the United States still wants the work done in Geneva, by
-      consensus.
+
     rationale: >
       On 4 November 2026 the United States proposed that the expert group in
       Geneva write a non-binding instrument on autonomous weapons. It argues
@@ -224,7 +220,7 @@ shift_events:
     to: CCW-ONLY
     approved: true    # ruled + render-approved 2026-07-21 (Reading B)
     rationale: >
-      The 2023 REG-SOFT position (promoting the non-binding Political
+      The 2023 position "Wants new rules, not a treaty" (promoting the non-binding Political
       Declaration as the preferred new measure) gave way, by 2025, to a
       venue-exclusivity stance. The United States voted No on the UNGA LAWS
       resolution 80/57 while explaining, in its First Committee explanation

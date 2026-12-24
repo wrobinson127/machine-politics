@@ -7,72 +7,70 @@ updated: 2026-08-24
 
 axis_a:
   name: What the state wants
-  question: What does the state want?
-    What kind of international instrument, if any, does this state support
+  question: What does the country want?
+    What kind of international instrument, if any, does this country support
     for autonomous weapons systems?
   rules: >
-    Every state gets one position at any given date. When a state's own
+    Every country gets one position at any given date. When a country's own
     words point in more than one direction, its position is marked unclear,
     and the evidence shows both directions. That is a finding about what the
-    state said, not a failure to decide.
+    country said, not a failure to decide.
   categories:
     LBI-BAN:
       label: Wants a treaty with bans
       description: >
-        The state supports a legally binding treaty that prohibits some
+        The country supports a legally binding treaty that prohibits some
         autonomous weapons. This covers a full ban, and it covers the
         two-tier approach: ban some systems, regulate the rest.
     LBI-OPEN:
       label: Wants a treaty, terms open
       description: >
-        The state supports negotiating a legally binding treaty, but has not
+        The country supports negotiating a legally binding treaty, but has not
         said it should prohibit anything.
     REG-SOFT:
       label: Wants new rules, not a treaty
       description: >
-        The state supports new international rules that are not legally
+        The country supports new international rules that are not legally
         binding: political declarations, codes of conduct, guidelines.
     CCW-ONLY:
       label: Keep it in Geneva
       description: >
-        The state supports continuing the consensus process in the Geneva
+        The country supports continuing the consensus process in the Geneva
         weapons convention (the CCW) and its expert group. It has not said
         what that process should produce.
     OPPOSE:
       label: No new rules
       description: >
-        The state opposes any new international rules on autonomous weapons.
+        The country opposes any new international rules on autonomous weapons.
         Its stated view is that the existing laws of war already cover this.
     AMBIG:
       label: Unclear or shifting
       description: >
-        The state has said things that point in more than one direction, or
+        The country has said things that point in more than one direction, or
         its position is moving. This is a real category, not a catch-all.
         The evidence shows both directions instead of hiding one.
     NONE:
       label: No stated position
       description: >
-        This site reviewed what the state has said and found no stated
+        This site reviewed what the country has said and found no stated
         position. That is a finding about the public record, not a claim
-        that the state has no view.
+        that the country has no view.
 
 axis_b:
   name: How sure we are
   rules: >
-    Confidence describes how directly the evidence supports the reading. On
-    the site it changes how strong the color is and adds a dotted
-    underline. It never changes the color itself.
+    Confidence describes how directly the evidence supports the reading.
   tiers:
     EXPLICIT: >
-      The state said it directly, in an official statement or document, in
+      The country said it directly, in an official statement or document, in
       words a careful reader cannot mistake. Co-writing a draft treaty
       counts; see below.
     INFERRED: >
-      The reading rests on interpretation: how the state voted, what it
+      The reading rests on interpretation: how the country voted, what it
       co-sponsored, who it aligned with, or a document in a language this site
       could describe but not quote.
     AMBIGUOUS: >
-      The state's words point in more than one direction, and the reading
+      The country's words point in more than one direction, and the reading
       marks the best-supported one.
     PROVISIONAL: >
       The reading rests on someone else's report of a document this site has
@@ -83,13 +81,13 @@ axis_b:
 instrument_authorship:
   name: Co-writing a draft treaty
   rule: >
-    When a state puts its name on the text of a draft treaty, this site
-    reads that as the state stating the position the text takes, and marks
-    it EXPLICIT. The text itself is the evidence.
+    When a country puts its name on the text of a draft treaty, this site
+    reads that as the country stating the position the text takes, and marks
+    it "stated directly". The text itself is the evidence.
   why: >
-    A draft treaty is the most committing thing a state can write in a
+    A draft treaty is the most committing thing a country can write in a
     negotiation. It is not a speech about what should happen. It is the
-    exact language the state is asking other states to sign. A government
+    exact language the country is asking other countries to sign. A government
     that signs its name under an article beginning "It is prohibited to
     develop, produce, possess, acquire, deploy, transfer, or use under any
     circumstances autonomous weapons systems if:" has taken a position on
@@ -107,7 +105,7 @@ instrument_authorship:
     draft, whether the draft bans something or declines to. Three things it
     does not cover. Co-sponsoring a resolution is not co-writing a treaty,
     and co-sponsoring never decides a position on its own. Signing a joint
-    statement is not co-writing a treaty. A state that later publicly
+    statement is not co-writing a treaty. A country that later publicly
     departs from a text it co-wrote is read on its later statement, and the
     site shows the change rather than hiding it.
   the_text_is_the_evidence: >
@@ -115,25 +113,25 @@ instrument_authorship:
     draft says what kind of treaty its authors want, they are read as
     wanting that. Where a draft says nothing about that, this rule gives no
     answer, and the honest reading is unclear, with both possibilities
-    shown, or no stated position if the state has said nothing else. This
+    shown, or no stated position if the country has said nothing else. This
     site does not fill the gap by guessing from where the paper was filed or
     from what it left out. Silence can be read either way, which is exactly
     what "unclear" means. This is the same reason the site refuses to treat
     a missing signature as opposition.
   tie_break_between_records: >
-    A state's own direct statement is never overruled by a guess drawn from
+    A country's own direct statement is never overruled by a guess drawn from
     another document's silence. Direct beats indirect, whatever the dates.
     When two statements are equally direct, the later one wins, and only if
     it actually says something.
   reader_check: >
     Every reading made under this rule shows the draft text, the document
-    number, the date, and the state's name among the authors, so a reader
+    number, the date, and the country's name among the authors, so a reader
     who thinks co-writing should count for less can see exactly what the
     reading rests on and discount it.
 
 shift_event:
   description: >
-    A shift event records a state moving from one Axis A category to another
+    A shift event records a country moving from one Axis A category to another
     on a dated record. Shift events are first-class data. Each one carries
     the evidence that dates the move.
   fields:
@@ -165,7 +163,7 @@ evidence_entry:
     describes and links the document instead, and the coding it supports is
     INFERRED at best. The lang field records the original language of the
     underlying document; translation records the provenance of the English
-    text quoted. When a state's own official English text is the primary
+    text quoted. When a country's own official English text is the primary
     record, lang is en and translation is none.
 
 worked_examples:
