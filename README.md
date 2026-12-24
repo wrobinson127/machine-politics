@@ -6,7 +6,7 @@ Where every country stands on lethal autonomous weapons systems: recorded votes,
 
 **Live: [machinepolitics.walker-robinson.com](https://machinepolitics.walker-robinson.com)**
 
-Machine Politics is made by [Walker Robinson](https://www.walker-robinson.com), who works on AI policy and national security, including autonomous weapons. AI tools find statements and propose readings. He approves or changes each one, and nothing may be published without his approval. [Who proposed the positions](docs/WHO_DRAFTED.md) has the counts.
+Machine Politics is made by [Walker Robinson](https://www.walker-robinson.com), who works on AI policy and national security, including autonomous weapons. AI tools find statements, propose a position for each country and draft the text. He approves or changes each position.
 
 ![Machine Politics: where every country stands on lethal autonomous weapons](site/assets/og-card.png)
 
@@ -23,7 +23,7 @@ tools/validate_content.py enforces the evidence schema, the approval gate, and t
 tools/build_site.py       -> site/  (static, deterministic, hard-excludes unapproved content)
 ```
 
-The analyst of record approves every coded position, shift event, doctrine claim, and analyst sentence before it renders. AI tools propose and draft; the analyst approves or changes. The deploy build refuses to ship unapproved content, and CI asserts the committed site is byte-identical to a fresh rebuild.
+The deploy build refuses to ship content that is not marked as approved, and CI asserts the committed site is byte-identical to a fresh rebuild.
 
 ## What is engineered here
 

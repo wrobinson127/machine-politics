@@ -62,8 +62,7 @@ def test_deploy_renders_zero_unapproved(deploy):
     # entities); unescape the blob so raw markers compare naturally
     flat = html.unescape(" ".join(html_blob.split()))
     assert "draft-banner" not in html_blob
-    # The link to docs/WHO_DRAFTED.md is the one allowed use of the word.
-    assert "DRAFT" not in html_blob.replace("/docs/WHO_DRAFTED.md", "")
+    assert "DRAFT" not in html_blob
     approved_seen = 0
     for state_file in sorted(config.STATES_DIR.glob("*.yaml")):
         data = yaml.safe_load(state_file.read_text(encoding="utf-8"))

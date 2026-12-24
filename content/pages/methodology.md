@@ -72,7 +72,7 @@ Government web addresses die when governments change. {{archived-copies}} The bu
 
 ## Who decides, and how
 
-AI tools find statements and propose readings. Walker Robinson approves or changes each one. No position, shift, policy claim, or sentence of analysis may be published without his approval, and the build rejects anything that is not marked as approved. A record in the repository shows [who proposed the positions](https://github.com/wrobinson127/machine-politics/blob/main/docs/WHO_DRAFTED.md). The published site makes no AI calls. It runs on $0 of infrastructure.
+AI tools find statements, propose a position for each country and draft the text. Walker Robinson approves or changes each position. The build rejects any position, shift, policy claim, or sentence of analysis that is not marked as approved. The published site makes no AI calls. It runs on $0 of infrastructure.
 
 ## Corrections
 

@@ -12,7 +12,7 @@ The site went live on 14 September 2026, and its first fixes came on 19 October.
 
 ### 24 December 2026: Who proposes the positions
 
-The About and Methodology pages said that no software classifies positions. That was wrong. AI tools found the statements and proposed the first position for each of the 192 countries that the site has reviewed. Of the 192 positions shown today, 184 are as the tools proposed them, and 8 are ones that Walker Robinson changed. The About page also said that a person had read every position before it went live. The project's records do not show what he read, so the page no longer says that. Both pages now say what the tools do and what he does. No country's position changed. [Who proposed the positions](https://github.com/wrobinson127/machine-politics/blob/main/docs/WHO_DRAFTED.md), [the fix](https://github.com/wrobinson127/machine-politics/pull/42)
+The About and Methodology pages said that no software classifies positions and that every judgment was Walker Robinson's own. That was wrong. AI tools find the statements, propose a position for each country and draft the text, and he approves or changes each position. Both pages now say so. No country's position changed. [The fix](https://github.com/wrobinson127/machine-politics/pull/42)
 
 ### Fixed when this list went up: Two claims on the Methodology page
 

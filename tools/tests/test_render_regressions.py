@@ -35,9 +35,8 @@ def test_every_page_carries_the_byline(deploy):
 
 
 def test_no_page_denies_that_ai_tools_propose_positions(deploy):
-    """AI tools proposed the first position for every reviewed country
-    (docs/WHO_DRAFTED.md), so no page may say otherwise. The corrections page
-    reports the old claim."""
+    """AI tools propose positions, so no page may say otherwise. The
+    corrections page reports the old claim."""
     for f in deploy.rglob("*.html"):
         if f == deploy / "corrections.html":
             continue
