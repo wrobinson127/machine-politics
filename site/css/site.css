@@ -382,3 +382,6 @@ tbody tr { border-top: 1px solid var(--rule-faint); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* at 320px the second line under a vote starts at the cell edge, so the table fits */
+@media (max-width: 360px) { .states-table .sure { margin-left: 0; } }
