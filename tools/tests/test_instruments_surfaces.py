@@ -62,7 +62,7 @@ def test_deploy_instruments_is_a_factual_shell(tmp_path, monkeypatch):
     out = tmp_path / "dep"
     manifest = bs.build(out, preview=False)
     html = (out / "instruments.html").read_text(encoding="utf-8")
-    assert "analyst review" in html
+    assert "once the analyst of record approves them" in html
     assert "instrument-grid" not in html
     assert 'href="state/' not in html
     for marker in ("XKX", "Kosovo", "Palestine", "endorser"):
@@ -84,8 +84,8 @@ def test_deploy_instruments_render_once_approved(deploy):
     out, manifest = deploy
     html = (out / "instruments.html").read_text(encoding="utf-8")
     assert manifest["unapproved_rendered"] == 0
-    assert "analyst review" not in html
-    assert "58 endorsers on the official list." in html
+    assert "analyst of record" not in html
+    assert "2023-02-16, 58 on the list" in html
     assert 'id="instrument-grid"' in html
     # The count-only Blueprint still renders its honest zero-row disclosure
     # rather than a roster it does not have.
@@ -104,15 +104,14 @@ def test_preview_instruments_renders_everything(preview):
     out, manifest = preview
     html = (out / "instruments.html").read_text(encoding="utf-8")
     # server-rendered endorsement record
-    assert "58 endorsers on the official list." in html
-    assert "Non-member endorsers" in html
+    assert "2023-02-16, 58 on the list" in html
+    assert html.count("On the list, not UN member states") >= 2
     assert "Kosovo" in html and "Palestine" in html
     # Blueprint renders its count-only note honestly, with zero rows
     assert "61 supporting countries" in html
     # sponsorship records with associates and non-member notes
     assert "Draft articles on autonomous weapon systems" in html
     assert "Associated with it as observers" in html
-    assert "Non-member participants" in html
     # the grid: one row per member state, and every column heading opens its
     # document further down the page
     grid = html[html.index('id="instrument-grid"'):html.index("</table>")]
@@ -150,21 +149,23 @@ def test_both_direction_integrity(preview):
     sponsorships = yaml.safe_load(
         (config.CONTENT_DIR / "sponsorships.yaml").read_text(encoding="utf-8")
     )["records"]
-    seen_member, seen_non_member = set(), set()
+    seen_member, seen_non_member, names = set(), set(), {}
     for inst in endorsements:
         for row in inst.get("states") or []:
             (seen_member if row["iso3"] in members else seen_non_member).add(row["iso3"])
+            names[row["iso3"]] = row.get("name_as_listed")
     for rec in sponsorships:
         for iso3 in (rec.get("members") or []) + (rec.get("associates") or []):
             (seen_member if iso3 in members else seen_non_member).add(iso3)
         for nm in rec.get("non_members") or []:
             seen_non_member.add(nm["iso3"])
+            names[nm["iso3"]] = nm["name_as_listed"]
     assert seen_member <= members, "member rows must be UN member states"
     for iso3 in sorted(seen_member):
         assert f'href="state/{iso3}.html"' in html, iso3
         assert (out / "state" / f"{iso3}.html").exists(), iso3
     for iso3 in sorted(seen_non_member):
-        assert f"({iso3})" in html, f"non-member {iso3} needs a rendered note"
+        assert f"<li>{names[iso3]}<br>" in html, f"non-member {iso3} needs a rendered note"
         assert not (out / "state" / f"{iso3}.html").exists(), iso3
 
 

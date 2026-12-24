@@ -86,7 +86,7 @@ def test_table_lists_every_state_and_matches_the_payload(deploy):
     page = (out / "states.html").read_text(encoding="utf-8")
     table = page[page.find('class="states-table"'):]
     assert table.count('<tr data-name="') == len(bs.load_votes()["states"])
-    reviewed = sum(1 for r in _payload(page)["rows"] if r["p"])
+    reviewed = sum(1 for r in _payload(_index(deploy))["rows"] if r["p"])
     assert f"Positions have been reviewed for {reviewed} of them so far" in page
 
 
