@@ -60,9 +60,15 @@ nav.primary { display: flex; gap: 28px; }
 nav.primary a { display: flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; }
 nav.primary a:hover { color: var(--ink); text-decoration: underline; }
 nav.primary a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.title-block { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
+.byline { display: inline-block; padding: 10px 0; color: var(--ink-soft); }
+nav.primary .menu-byline { display: none; }
 .menu-button { display: none; }
 
 @media (max-width: 720px) {
+  .title-block { flex-direction: column; align-items: flex-start; padding: 8px 0; }
+  .byline { padding: 0; min-height: 24px; }
+  nav.primary .menu-byline { display: flex; }
   .js .menu-button { display: block; }
   .js nav.primary { display: none; }
   .js nav.primary.open { display: flex; }
@@ -215,6 +221,7 @@ details > summary { cursor: pointer; }
 .viz-controls { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; margin: 24px 0 16px; }
 .viz:not(.viz-live) .needs-js { display: none; }
 .viz-caption { margin: 0 0 12px; }
+#viz-world .viz-key { margin: 0 0 12px; }
 .viz-stage { position: relative; }
 .viz-stage svg, .viz-canvas { display: block; width: 100%; height: auto; }
 .viz-stage.h-anim { overflow: hidden; transition: height .5s cubic-bezier(.65, 0, .35, 1); }

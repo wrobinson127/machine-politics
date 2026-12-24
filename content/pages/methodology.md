@@ -72,7 +72,7 @@ Government web addresses die when governments change. {{archived-copies}} The bu
 
 ## Who decides, and how
 
-Walker Robinson makes every judgment call. Software drafts, checks, and formats. It never decides. No position, shift, policy claim, or sentence of analysis is published without his explicit approval, and the build refuses to ship anything unapproved. No software classifies positions, and the published site makes no AI calls. It runs on $0 of infrastructure.
+AI tools find statements and propose readings. Walker Robinson approves or changes each one. No position, shift, policy claim, or sentence of analysis may be published without his approval, and the build rejects anything that is not marked as approved. A record in the repository shows [who proposed the positions](https://github.com/wrobinson127/machine-politics/blob/main/docs/WHO_DRAFTED.md). The published site makes no AI calls. It runs on $0 of infrastructure.
 
 ## Corrections
 

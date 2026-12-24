@@ -6,11 +6,11 @@ Where every country stands on lethal autonomous weapons systems: recorded votes,
 
 **Live: [machinepolitics.walker-robinson.com](https://machinepolitics.walker-robinson.com)**
 
-Machine Politics is researched and written by [Walker Robinson](https://walker-robinson.com), who works on AI policy and national security, including autonomous weapons. Every judgment call is his own.
+Machine Politics is made by [Walker Robinson](https://www.walker-robinson.com), who works on AI policy and national security, including autonomous weapons. AI tools find statements and propose readings. He approves or changes each one, and nothing may be published without his approval. [Who proposed the positions](docs/WHO_DRAFTED.md) has the counts.
 
 ![Machine Politics: where every country stands on lethal autonomous weapons](site/assets/og-card.png)
 
-Positions are trajectories, not snapshots. This repository builds a static site whose home page is a globe of the 193 member states, colored by position, that flattens into an equal-area world map; the same 193 states then lift off the map as dots to show how they voted and what they want. A second figure traces each state's 2023, 2024 and 2025 votes to its position, and the Votes page seats the General Assembly as a hemicycle. Every coding traces to a dated, linked primary source, quoted where an English text exists. The site takes no position on whether autonomous weapons should be banned or regulated. It records who says what.
+Positions are trajectories, not snapshots. This repository builds a static site whose home page opens on a flat, equal-area map of the 193 member states, colored by position. The reader can turn it into a globe, or show the same 193 states as squares grouped by vote or by position. A second figure traces each state's 2023, 2024 and 2025 votes to its position, and the Votes page seats the General Assembly as a hemicycle. Every coding traces to a dated, linked primary source, quoted where an English text exists. The site takes no position on whether autonomous weapons should be banned or regulated. It records who says what.
 
 ## How it fits together
 
@@ -23,7 +23,7 @@ tools/validate_content.py enforces the evidence schema, the approval gate, and t
 tools/build_site.py       -> site/  (static, deterministic, hard-excludes unapproved content)
 ```
 
-The analyst of record approves every coded position, shift event, doctrine claim, and analyst sentence before it renders. Tooling drafts and checks; it does not decide. The deploy build refuses to ship unapproved content, and CI asserts the committed site is byte-identical to a fresh rebuild.
+The analyst of record approves every coded position, shift event, doctrine claim, and analyst sentence before it renders. AI tools propose and draft; the analyst approves or changes. The deploy build refuses to ship unapproved content, and CI asserts the committed site is byte-identical to a fresh rebuild.
 
 ## What is engineered here
 
