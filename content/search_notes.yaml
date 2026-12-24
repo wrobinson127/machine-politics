@@ -1,0 +1,358 @@
+# Where this site looked for each country that shows "No stated position", and what it
+# did not read. Written 2026-12-24 from the search_note and flags in content/states/,
+# plus the profiles of Automated Decision Research and two 2020 lists, which are used
+# only to name statements that this site has not read. One flag covers the whole file.
+approved: true    # Walker Robinson, 2026-12-24
+countries:
+  AFG:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  AGO:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+  AND:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  ATG:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The written copy of its UN First Committee statement of 12 October 2022, which has wording that the official record does not, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/antigua-and-barbuda/"
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  AZE:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings, for which it checked only some of the 2025 and 2026 transcripts. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official record of the November 2024 vote in the UN First Committee, which had not been issued."
+  BDI:
+    looked: "This site searched in July 2026 and did not keep a list of the documents that it opened."
+    not_read:
+      - text: "Its UN First Committee statement of 14 October 2024. This site has no record of reading it. It is listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/burundi/"
+  BEN:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, its statements in the UN expert group in Geneva in 2026, and its statement to the 2024 Vienna conference on autonomous weapons. It did not look for statements from before 2023."
+  BHR:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings, for which it checked only some of the 2025 and 2026 transcripts. It did not look for statements from before 2023."
+    not_read:
+      - text: "Three UN First Committee statements from 2023. The UN lists these without files."
+  BIH:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. On 24 December 2026 it also read a reply that Bosnia and Herzegovina sent to the Secretary-General on 5 June 2024, which the first search had missed. The reply says countries need to cooperate on clear standards and regulations for autonomous weapons, and it does not say whether those should be binding. It did not look for statements from before 2023."
+  BLR:
+    looked: "This site searched in July 2026 and did not keep a list of the documents that it opened."
+    not_read:
+      - text: "Its statements of 2013, 2014 and 2019 at UN meetings in Geneva. This site has no record of reading them. They are listed by"
+        source: "Human Rights Watch"
+        url: "https://www.hrw.org/report/2020/08/10/stopping-killer-robots/country-positions-banning-fully-autonomous-weapons-and"
+  BLZ:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  BOL:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 17 April 2015 at a UN meeting in Geneva, which asks for a ban, according to"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+      - text: "A statement from 2023. The UN's link to it opens a file from Austria."
+  BRB:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  BTN:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  BWA:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the foreign ministry's website. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statements of October 2015, October 2017 and October 2018, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/botswana/"
+  CAF:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+  COG:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+  COM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+  CPV:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, its statements in the UN expert group in Geneva in 2026, and its statement to the 2024 Vienna conference on autonomous weapons. It did not look for statements from before 2023."
+  CYP:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings, for which it checked only some of the 2025 and 2026 transcripts. It did not look for statements from before 2023."
+    not_read:
+      - text: "A reply to the UN dated 28 February 2024, on a subject that the list does not name. The UN lists this without a file."
+  DJI:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 13 April 2018 at a UN meeting in Geneva, which asks for a new protocol that bans autonomous weapons, according to"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/djibouti/"
+      - text: "Its explanations of vote of 2 November 2023 and of 5 and 8 November 2024. The UN lists these without files."
+  DMA:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  ERI:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statements of 11 October 2023 and 14 October 2025. The UN lists these without files."
+  ETH:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statement of 16 October 2024. The UN lists this without a file."
+  FSM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  GAB:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+  GIN:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, its statements in the UN expert group in Geneva in 2026, and its statement to the 2024 Vienna conference on autonomous weapons. It did not look for statements from before 2023."
+  GNB:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, its statements in the UN expert group in Geneva in 2026, and its statement to the 2024 Vienna conference on autonomous weapons. It did not look for statements from before 2023."
+  GRD:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  GUY:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+  KGZ:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  KNA:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  KWT:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings, for which it checked only some of the 2025 and 2026 transcripts. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 26 October 2015, listed by"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+  LAO:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+  LBY:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. On 24 December 2026 it also read Libya's First Committee statement of October 2024, a scan in Arabic, which does not mention autonomous weapons. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statement of 14 October 2019, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/libya/"
+  LCA:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  LIE:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of October 2018 in the UN General Assembly, which asks for binding standards, according to"
+        source: "Human Rights Watch"
+        url: "https://www.hrw.org/report/2020/08/10/stopping-killer-robots/country-positions-banning-fully-autonomous-weapons-and"
+      - text: "Its statement of 11 October 2021 in the UN First Committee, which asks for a legally binding instrument, according to"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/liechtenstein/"
+      - text: "Its statement on autonomous weapons at a UN meeting in Geneva in November 2018. This site could not open the file."
+  MAR:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 22 November 2018 at a UN meeting in Geneva, which supports negotiating a legally binding instrument, according to"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/morocco/"
+  MCO:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the government and the UN missions in depth. It did not look for statements from before 2023."
+  MDG:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings of 2026. It also searched the web in English and French. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 14 November 2013, listed by"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+      - text: "The official UN First Committee records from late October 2024 on, which had not been issued, and statements to the May 2025 UN consultations in New York."
+  MHL:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  MKD:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 19 November 2019, listed by"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+  MLI:
+    looked: "This site searched in July 2026 and did not keep a list of the documents that it opened."
+    not_read:
+      - text: "Its statement of 13 May 2014. This site has no record of reading it. It is listed by"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+  MMR:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statements of October 2017 and October 2019, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/myanmar/"
+  MNG:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  MOZ:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statement of 22 October 2024, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/mozambique/"
+      - text: "Its UN First Committee statement of 9 October 2025. This site could not open the file."
+  MRT:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and a posted text of its statement to the 2024 Vienna conference on autonomous weapons. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 30 April 2024 to the Vienna conference, available only as video, which asks for a legally binding instrument, according to"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/mauritania/"
+  MUS:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+  MYS:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 30 April 2024 to the Vienna conference, available only as video, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/malaysia/"
+      - text: "Its statements to the May 2025 UN consultations in New York, if it made any. This site could not find copies."
+  NAM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 24 October 2019 in the UN First Committee, which favors a protocol that prohibits autonomous weapons, according to"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/namibia/"
+      - text: "Its UN First Committee statement from October 2024 and a second statement from 2025. The UN lists these without files."
+  NER:
+    looked: "This site searched in July 2026 and did not keep a list of the documents that it opened."
+  NPL:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statement of 16 October 2020, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/nepal/"
+      - text: "Its statement of 11 October 2018, listed by"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+  NRU:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  OMN:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings, for which it checked only some of the 2025 and 2026 transcripts. It did not look for statements from before 2023."
+    not_read:
+      - text: "Four UN First Committee statements from 2024. The UN lists these without files."
+  PLW:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  PNG:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  PRK:
+    looked: "This site searched in July 2026 and did not keep a list of the documents that it opened."
+  PRY:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. On 24 December 2026 it also read Paraguay's First Committee statement of October 2026, a scan in Spanish. That statement says military uses of artificial intelligence must follow international law and preserve human responsibility, and it does not mention autonomous weapons. It did not look for statements from before 2023."
+  ROU:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings of 2025 and 2026. It also searched the foreign ministry's website. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 26 October 2015, listed by"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+      - text: "The official record of the November 2024 vote in the UN First Committee, which had not been issued."
+  RWA:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statement of 27 October 2025. The UN lists this without a file."
+  SLB:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  SOM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+  SSD:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+  STP:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+  SUR:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+  SWZ:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+  SYC:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+  SYR:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings, for which it checked only some of the 2025 and 2026 transcripts. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official record of the November 2024 vote in the UN First Committee, which had not been issued."
+  TCD:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+  TGO:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, its statements in the UN expert group in Geneva in 2026, and its statement to the 2024 Vienna conference on autonomous weapons. It did not look for statements from before 2023."
+  TJK:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  TKM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  TON:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  TUN:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements at the Geneva meetings of 2025 and 2026, and anything else by it in the UN disarmament document library from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 17 October 2018, listed by"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+  TUV:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  TZA:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+  UGA:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not search the websites of the foreign ministry or the UN missions. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 17 November 2017 at a UN meeting in Geneva, which asks for a ban, according to"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+      - text: "Its UN First Committee statements of 6 October 2023, 16 October 2024 and 14 October 2025. The UN lists these without files."
+  UZB:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements and papers in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It also searched the web. It did not look for statements from before 2023."
+  VCT:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2021 to October 2024, and statement files in the UN disarmament document library from 2023 to 2025. It did not search the foreign ministry's website."
+    not_read:
+      - text: "The official UN First Committee records of 2025, which had not been issued, and four from October 2024 that this site could not open."
+      - text: "Statements to the May 2025 UN consultations in New York. This site could not open the page."
+  VEN:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its statement of 13 December 2016 at a UN meeting in Geneva, which asks for a ban, according to"
+        source: "the Campaign to Stop Killer Robots"
+        url: "https://www.stopkillerrobots.org/wp-content/uploads/2020/05/KRC_CountryViews_7July2020.pdf"
+      - text: "Its statement of 30 September 2021 in the UN expert group in Geneva, which asks for a legally binding instrument, according to"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/venezuela/"
+      - text: "Its statement of 9 October 2023 in the UN First Committee, which asks for a legally binding instrument that prohibits autonomous weapons, according to"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/venezuela/"
+      - text: "Its statement of 2 March 2026 in the UN expert group in Geneva, listed by"
+        source: "Automated Decision Research"
+        url: "https://automatedresearch.org/news/state_position/venezuela/"
+  VNM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN expert group in Geneva from 2023 to 2026, and its statements in the UN First Committee, which handles disarmament, from 2023 to 2026. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statements from 2025, and its explanations of vote from 2023, 2024 and 2025. The UN lists these without files."
+  WSM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statement to the 2024 Vienna conference on autonomous weapons, and its statements in the general debates of the UN First Committee, which handles disarmament, in 2023 and part of 2024. It also searched the web. It did not look for statements from before 2023."
+    not_read:
+      - text: "The official UN First Committee records of 2025. This site could not open the files."
+      - text: "Statements to the May 2025 UN consultations in New York and to the Geneva meetings of 2026."
+  YEM:
+    looked: "This site looked for the country's replies to the UN Secretary-General in 2024 and 2025, its statements in the UN First Committee, which handles disarmament, from 2023 to 2026, and its statements at the Geneva meetings, for which it checked only some of the 2025 and 2026 transcripts. It did not look for statements from before 2023."
+    not_read:
+      - text: "Its UN First Committee statement from 2025. The UN lists this without a file."

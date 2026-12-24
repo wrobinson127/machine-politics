@@ -72,7 +72,7 @@ def test_deploy_instruments_is_a_factual_shell(tmp_path, monkeypatch):
     recs = [e for e in manifest["entries"]
             if str(e["kind"]).startswith("sponsorship_record:")]
     assert len(ends) == 4
-    assert len(recs) == 7
+    assert len(recs) == 8
     assert all(not e["rendered"] and not e["approved"] for e in ends + recs)
 
 
@@ -94,7 +94,7 @@ def test_deploy_instruments_render_once_approved(deploy):
             if str(e["kind"]).startswith("endorsement_instrument:")]
     recs = [e for e in manifest["entries"]
             if str(e["kind"]).startswith("sponsorship_record:")]
-    assert len(ends) == 4 and len(recs) == 7
+    assert len(ends) == 4 and len(recs) == 8
     # a record renders exactly when it is approved, never otherwise
     assert all(e["rendered"] == e["approved"] for e in ends + recs)
     assert sum(e["approved"] for e in recs) >= 6
@@ -118,7 +118,7 @@ def test_preview_instruments_renders_everything(preview):
     assert grid.count('<tr><th scope="row">') == 193
     assert 'class="ig-on"' in grid
     targets = re.findall(r'<th scope="col"><a href="#([^"]+)"', grid)
-    assert len(targets) == 10
+    assert len(targets) == 11
     for t in targets:
         assert f'<details id="{t}"' in html, t
     ends = [e for e in manifest["entries"]

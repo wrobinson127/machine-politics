@@ -30,7 +30,10 @@ def test_statements_claim_matches_the_state_pages():
 
 
 def test_archive_claim_matches_the_validator():
-    gaps = [w for w in vc.validate().warnings if "no archived snapshot" in str(w)]
+    # an unapproved record is not on the site, so the page does not count it
+    drafts = [r["instrument_id"] for r in bs.load_sponsorships() if not bs.is_approved(r)]
+    gaps = [w for w in vc.validate().warnings if "no archived snapshot" in str(w)
+            and not any(d in str(w) for d in drafts)]
     text = _methodology()
     if gaps:
         assert f"except {len(gaps)} with no archived copy yet" in text

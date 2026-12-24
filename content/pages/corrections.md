@@ -10,6 +10,14 @@ The site went live on 14 September 2026, and its first fixes came on 19 October.
 
 ## Corrections
 
+### 24 December 2026: Countries with no stated position
+
+The pages of 83 countries said that this site had reviewed what the country has said and found no stated position. For many of them, some statements had not been read, or the search did not go back before 2023. Each page now says that the site searched, where it looked and which statements it knows it has not read. The page for Bosnia and Herzegovina had also missed a reply that the country sent to the UN Secretary-General in June 2024. No country's position changed.
+
+### 24 December 2026: Joint statements
+
+The Methodology page said the lists of who signed what were complete. The joint statement read out in Geneva in August 2026 was missing. Countries that joined the September 2025 statement as observers, such as Samoa, did not see it on their own pages. Both are fixed, and the Methodology page now says that other joint papers and statements may be missing.
+
 ### 24 December 2026: Who proposes the positions
 
 The About and Methodology pages said that no software classifies positions and that every judgment was Walker Robinson's own. That was wrong. AI tools find the statements, propose a position for each country and draft the text, and he approves or changes each position. Both pages now say so. No country's position changed. [The fix](https://github.com/wrobinson127/machine-politics/pull/42)

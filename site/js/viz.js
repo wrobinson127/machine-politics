@@ -53,7 +53,7 @@
   // ---- Shared tooltip: hover, focus, or tap; Escape or a tap elsewhere closes it ----
   function tipHTML(d) {
     var votes = d.v.split("").map(function (c, i) { return "<li>" + YEARS[i] + " vote: " + VWORD[c] + "</li>"; }).join("");
-    var pos = !d.p ? "Not yet reviewed" : d.p === "NONE" ? PLAIN[d.p] + ", reviewed " + d.s
+    var pos = !d.p ? "Not yet reviewed" : d.p === "NONE" ? PLAIN[d.p] + ", searched " + d.s
       : PLAIN[d.p] + (d.c === "AMBIGUOUS" ? "" : ", " + CONF[d.c]) + ", since " + d.s;
     return "<strong>" + esc(d.n) + "</strong>" + esc(pos) + "<ul>" + votes + "</ul><a href=\"state/" + d.i + ".html\">Open the page for " + esc(d.n) + "</a>";
   }

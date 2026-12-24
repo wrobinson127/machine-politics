@@ -14,7 +14,7 @@ Three signals per state, with different coverage depths, stated openly:
 
 1. **Recorded votes:** complete for all 193 member states through 2025. Source: the UN General Assembly voting dataset, version 5 (February 2026), published by the Dag Hammarskjöld Library. The dataset entered the pipeline by manual download; the UN Digital Library terms forbid automated collection and this project honors that. The extraction filters exactly three resolutions: 78/241 (2023), 79/62 (2024), and 80/57 (2025), the recorded plenary votes on lethal autonomous weapons systems. The extractor refuses to write output if the rows fail reconciliation: 193 rows per resolution, no duplicate states, tallies matching both the expected plenary results and the totals embedded in the dataset itself. The reconciliation is enforced by the extractor itself, which refuses to write output when it fails.
 
-2. **Official statements:** reviewed in two passes. The first covered a launch set selected in priority order: (a) states that changed their vote across the three resolutions, (b) every No vote and abstention on 80/57, (c) resolution sponsors, (d) a fixed major-power doctrine list, (e) states with individual submissions to the Secretary-General's report A/79/88. The second, in October 2026, searched the records of every other state. The site's methodology page names the states with no reading, those whose reading rests only on papers written with other states, and those whose own statements are still unread.
+2. **Official statements:** searched in two passes. The first covered a launch set selected in priority order: (a) states that changed their vote across the three resolutions, (b) every No vote and abstention on 80/57, (c) resolution sponsors, (d) a fixed major-power doctrine list, (e) states with individual submissions to the Secretary-General's report A/79/88. The second, in October 2026, searched for the statements of every other state, mostly from 2023 on. The site's methodology page names the states with no reading, those whose reading rests only on papers written with other states, and those whose own statements are still unread. The page of each state with no stated position says where this site looked and which statements it knows it has not read.
 
 3. **National policy:** strict scope. A doctrine entry means a published policy document specifically governing autonomy in weapons systems (the DoD Directive 3000.09 class). Military AI strategies, responsible-AI frameworks, and pending legislation are context annotations, never coded evidence, and the validator rejects any context annotation that tries to carry coding fields. Doctrine review targets the major-power list only.
 
@@ -48,7 +48,7 @@ Translation rules: an untranslated non-English source cannot yield an English qu
 
 Two absence tiers, never conflated, never rendered as positions:
 
-- `no_position_on_record`: reviewed, nothing substantive found. Requires a search note.
+- `no_position_on_record`: searched, no stated position found. The state may have stated one in a document that this site has not read. Requires a search note.
 - `not_yet_reviewed`: this project has not looked yet.
 
 Doctrine absence renders only as: "no published national policy identified by this project, as of [date]", with the search note. Copy asserting a state "has no" policy is a prohibited-claim class; the validator rejects it in any phrasing it can catch, and the reviewer catches the rest.

@@ -16,7 +16,7 @@ def _none(as_of, confidence="INFERRED"):
 
 def test_the_figures_carry_none_with_its_review_date():
     """The figures read one payload: NONE must reach it as a coverage code with its review date, so the tooltip can say
-    "reviewed", never "since"."""
+    "searched", never "since"."""
     votes = bs.load_votes()
     states = {"PRK": {"position_codings": [_none("2026-07-17")]}}
     rows = bs.viz.payload(votes, states, False, bs.current_position,
@@ -36,4 +36,4 @@ def test_the_states_table_labels_none_as_no_stated_position():
     assert "No stated position" in prk and "Not yet reviewed" not in prk
     # The date is a review date, never a "since" for a position NONE is not.
     since = prk[prk.index('class="since quiet"'):]
-    assert since.startswith('class="since quiet">reviewed 2026-07-17<'), since[:60]
+    assert since.startswith('class="since quiet">searched 2026-07-17<'), since[:60]

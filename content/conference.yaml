@@ -175,7 +175,7 @@ events:
   # posted no statements and no new documents at drafting time, so these two
   # entries state only what the UN Web TV listings state (date, meeting
   # number, length, agenda item). Each listing was read on 2026-11-17 from
-  # the link given. Wording tightened 2026-11-18 after the hub fact-check;
+  # the link given. Wording tightened 2026-11-18 after a fact check;
   # the statements page and the Web TV listing were rechecked that day.
   # approved: false until the analyst flips it.
   - id: revcon-meetings-nov16

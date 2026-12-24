@@ -21,7 +21,7 @@ strands_heading: "{straight} countries voted Yes in 2023, 2024 and 2025. {moved2
 resolution_heading: "{year}: {yes} Yes, {no} No, {abstain} abstained"
 # Replaces the Strands caption once the heading carries the count.
 strands_caption: One line per country, from its 2023 vote to its position.
-matrix_caption: "{yes2025} countries voted Yes in 2025. For {none} reviewed countries, no stated position was found."
+matrix_caption: "{yes2025} countries voted Yes in 2025. For {none} countries, this site searched and found no stated position."
 source_votes_positions: "Votes: UN General Assembly voting dataset, United Nations. Positions: this site's readings, last full review {reviewed}, latest update {changed}."
 # Short column heads for the instruments grid. Until approved the grid heads
 # show numbers that match the key under the grid (the full names).
@@ -36,3 +36,4 @@ instrument_labels:
   gge-2025-wp7-draft-articles: Draft articles, WP.7
   gge-2025-wp8-joint-statement: GGE joint statement, WP.8
   joint-statement-gge-sept-2025: Joint statement, Sept 2025
+  joint-statement-gge-aug-2026: Joint statement, Aug 2026

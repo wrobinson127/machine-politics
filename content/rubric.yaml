@@ -52,9 +52,9 @@ axis_a:
     NONE:
       label: No stated position
       description: >
-        This site reviewed what the country has said and found no stated
-        position. That is a finding about the public record, not a claim
-        that the country has no view.
+        This site searched for what the country has said and found no stated
+        position. The country may have a view, or may have stated one in a
+        document that this site has not read.
 
 axis_b:
   name: How sure we are

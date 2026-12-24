@@ -230,6 +230,12 @@
   },
   {
    "approved": true,
+   "kind": "sponsorship_record:joint-statement-gge-aug-2026",
+   "rendered": true,
+   "state": null
+  },
+  {
+   "approved": true,
    "kind": "page:methodology",
    "rendered": true,
    "state": null
