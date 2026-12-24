@@ -96,11 +96,7 @@
     var VW = PACK.view[0], MAPH = PACK.view[1], VH = MAPH, CX = VW / 2, CY = MAPH / 2, FLAT = PACK.flatScale;
     var caption = fig.querySelector(".viz-caption"), key = fig.querySelector(".viz-key"), yearbar = fig.querySelector(".vote-tools");
     var views = [].map.call(fig.querySelectorAll("[data-view]"), function (b) { return b.dataset.view; }), asked = views.indexOf(ASKED.get("view")) > -1 ? ASKED.get("view") : null;
-    // The page opens on the globe, which then flattens into the map in place.
-    // A shared address, a country link, or reduced motion goes straight to its view.
-    var opening = !asked && !ASKED.get("country") && !reduce;
-    if (opening) wrap.classList.add("waiting");
-    fetch("assets/world.json").then(function (r) { if (!r.ok) throw new Error("world " + r.status); return r.json(); }).then(start).catch(function () { wrap.classList.remove("waiting"); /* the static map stays */ });
+    fetch("assets/world.json").then(function (r) { if (!r.ok) throw new Error("world " + r.status); return r.json(); }).then(start).catch(function () { /* the static map stays */ });
 
     function start(topo) {
       var countries = topojson.feature(topo, topo.objects.countries).features;
@@ -109,7 +105,7 @@
       wrap.insertBefore(canvas, poster); poster.setAttribute("hidden", ""); fig.classList.add("viz-live");
 
       var mutate = d3.geoProjectionMutator(function (a) { return function (x, y) { var p = d3.geoOrthographicRaw(x, y), q = d3.geoEqualEarthRaw(x, y); return [p[0] + a * (q[0] - p[0]), p[1] + a * (q[1] - p[1])]; }; });
-      var startMap = !opening && asked !== "globe";
+      var startMap = asked !== "globe";
       var alpha = startMap ? 1 : 0, rot = startMap ? [0, 0, 0] : [-20, -12, 0], proj = mutate(alpha), path = d3.geoPath(proj, ctx);
       function setProj() { mutate(alpha); proj.rotate(rot).translate([CX, CY]).scale(285 * (1 - alpha) + FLAT * alpha).precision(.4).clipAngle(alpha < .999 ? 90 + alpha * 89.9 : null); }
 
@@ -284,19 +280,17 @@
         else { if (key.dataset.kind !== kind) key.style.opacity = 0; if (caption.textContent !== fill(t, vars())) caption.style.opacity = 0; setTimeout(apply, 170); }
         yearbar.hidden = view !== "vote";
       }
-      function choose(next) { clearTimeout(unroll); found = null; pressed("#" + fig.id + " [data-view]", fig.querySelector('[data-view="' + next + '"]')); go(next); }
+      function choose(next) { found = null; pressed("#" + fig.id + " [data-view]", fig.querySelector('[data-view="' + next + '"]')); go(next); }
       function save() { remember({view: view, year: view === "vote" ? YEARS[year] : "", changed: view === "vote" && movers ? "yes" : "", country: ""}); }
-      var unroll, mv = fig.querySelector(".viz-movers");
+      var mv = fig.querySelector(".viz-movers");
       fig.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { choose(b.dataset.view); save(); }); });
       fig.querySelectorAll("[data-year]").forEach(function (b) { b.addEventListener("click", function () { year = YEARS.indexOf(b.dataset.year); pressed("#" + fig.id + " [data-year]", b); go("vote"); save(); }); });
       mv.checked = movers; mv.addEventListener("change", function () { movers = mv.checked; go("vote"); save(); });
       pressed("#" + fig.id + " [data-view]", fig.querySelector('[data-view="' + view + '"]'));
       pressed("#" + fig.id + " [data-year]", fig.querySelector('[data-year="' + YEARS[year] + '"]'));
-      if (opening) unroll = setTimeout(function () { if (view === "globe") choose("map"); }, 2600);
-      canvas.addEventListener("pointerdown", function () { clearTimeout(unroll); });
       function point(d) { var b = canvas.getBoundingClientRect(); tip.show(d, b.left + d._x * scale, b.top + d._y * scale, true); }
       size(); var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (geo()) { size(); draw(); } else { var keep = reduce; reduce = true; go(view); reduce = keep; } }, 150); });
-      setProj(); describe(true); wrap.classList.remove("waiting");
+      setProj(); describe(true);
       if (asked && !geo()) go(asked); else if (asked && asked !== view) choose(asked);
       found = DATA.find(function (d) { return d.i === ASKED.get("country"); }) || null;
       d3.timer(step);
