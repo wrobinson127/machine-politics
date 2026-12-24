@@ -248,9 +248,9 @@
    "state": null
   },
   {
-   "approved": false,
+   "approved": true,
    "kind": "page:corrections",
-   "rendered": false,
+   "rendered": true,
    "state": null
   },
   {

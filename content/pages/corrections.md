@@ -1,5 +1,5 @@
 ---
-approved: false   # list drafted 2026-12-23 for the analyst; approval flips this
+approved: true   # approved by the analyst 2026-12-23
 title: Corrections
 ---
 Machine Politics reads what governments say about autonomous weapons and sorts each country by what it wants, from "Wants a treaty with bans" to "No new rules". Sometimes it gets a country wrong, or a date, a source or a sentence. This page lists those mistakes and what was done about them.
