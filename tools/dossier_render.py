@@ -253,6 +253,41 @@ def _xp(d):
     return max(0.0, min(100.0, (d - CAD_START).days / span * 100))
 
 
+# The narrowest track, in pixels, in each of the page's three layouts: wide,
+# medium and phone. Marks that would touch at that width are piled up.
+TRACK_WIDTHS = {"a": 830, "b": 520, "c": 264}
+MARK_PX = 24.5  # a mark's click size, and a little for rounding
+
+
+def _levels(places, width):
+    """The level of each mark, given their places in percent from left to
+    right: the lowest level where it clears the mark before it. Only the
+    height changes, so every mark stays at its true date."""
+    ends, out = [], []
+    for x in places:
+        px = x / 100 * width
+        level = next((i for i, end in enumerate(ends) if px - end >= MARK_PX), len(ends))
+        ends[level:level + 1] = [px]
+        out.append(level)
+    return out
+
+
+def _track(acts):
+    places = [round(_xp(d), 2) for d, _, _ in acts]
+    levels = {k: _levels(places, w) for k, w in TRACK_WIDTHS.items()}
+
+    def style(values):
+        return "".join(f";--{k}:{v}" for k, v in values.items() if v)
+
+    marks = "".join(
+        f'<a class="tmark" href="{esc(src or "#")}" '
+        f'style="left:{x:.2f}%{style({k: v[i] for k, v in levels.items()})}" '
+        f'aria-label="{esc(info)}" data-tip="{esc(info)}"></a>'
+        for i, (x, (_, info, src)) in enumerate(zip(places, acts)))
+    tall = style({f"most-{k}": max(v, default=0) for k, v in levels.items()})[1:]
+    return f'<div class="track"{f" style={chr(34)}{tall}{chr(34)}" if tall else ""}>{marks}</div>'
+
+
 def _pdate(s):
     try:
         y, m, dd = str(s)[:10].split("-")
@@ -306,11 +341,8 @@ def timeline(iso3, name, entry, votes, cs, endorsements, sponsorships, preview,
         return ""
     rows = []
     for label, acts in zip(LANES, lanes):
-        marks = "".join(
-            f'<a class="tmark" href="{esc(src or "#")}" style="left:{_xp(d):.2f}%" '
-            f'aria-label="{esc(info)}" data-tip="{esc(info)}"></a>'
-            for d, info, src in sorted((a for a in acts if a[0]), key=lambda a: a[0]))
-        rows.append(f'<div class="lane"><span>{label}</span><div class="track">{marks}</div></div>')
+        track = _track(sorted((a for a in acts if a[0]), key=lambda a: a[0]))
+        rows.append(f'<div class="lane"><span>{label}</span>{track}</div>')
     years = "".join(f'<span style="left:{_xp(_date(y, 1, 1)):.2f}%">{y}</span>'
                     for y in range(2014, 2027, 4))
     return (f'<div class="timeline">{"".join(rows)}'
@@ -659,9 +691,15 @@ a.pmark:hover,a.pmark:focus-visible{background:var(--ink);color:var(--ground)}
 .rows .quiet{display:block}
 /* Timeline */
 .timeline{margin-top:20px}
-.lane{display:grid;grid-template-columns:11rem 1fr;align-items:center;font-size:.9rem}
-.track{position:relative;height:40px;background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
-.tmark{position:absolute;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);display:grid;place-content:center}
+.lane{display:grid;grid-template-columns:11rem 1fr;align-items:end;font-size:.9rem}
+.lane>span:not(:empty){line-height:40px}
+/* Marks closer than their click size are piled up from the line, each still at
+   its true date. --a, --b and --c are the levels in the wide, medium and phone
+   layouts; a level that is not given is 0. */
+.track{--row:40px;--level:var(--most-a,0);position:relative;height:calc(var(--row) + var(--level)*24px);
+  background:linear-gradient(var(--rule),var(--rule)) 0 calc(100% - var(--row)/2)/100% 1px no-repeat}
+.tmark{--level:var(--a,0);position:absolute;bottom:calc(var(--row)/2 - 12px + var(--level)*24px);width:24px;height:24px;transform:translateX(-50%);display:grid;place-content:center}
+@media (max-width:68.75em){.track{--level:var(--most-b,0)}.tmark{--level:var(--b,0)}}
 .tmark::before{content:"";width:11px;height:11px;background:var(--ink);box-shadow:0 0 0 1.5px var(--ground)}
 .tmark:hover,.tmark:focus-visible{z-index:2}
 .tmark:hover::before,.tmark:focus-visible::before{width:17px;height:17px}
@@ -677,7 +715,8 @@ a.pmark:hover,a.pmark:focus-visible{background:var(--ink);color:var(--ground)}
   .pmark:not(.me){width:2rem;height:2rem}
   .evidence{columns:1}
   .votes,.lists{grid-template-columns:1fr;gap:32px}
-  .lane{grid-template-columns:1fr}.track{height:32px;margin-inline:12px}.years{margin-inline:12px}
+  .lane{grid-template-columns:1fr}.lane>span:not(:empty){line-height:inherit}
+  .track{--row:32px;--level:var(--most-c,0);margin-inline:12px}.tmark{--level:var(--c,0)}.years{margin-inline:12px}
 }
 @media (forced-colors:active){
   .cell.me{outline-color:CanvasText}
