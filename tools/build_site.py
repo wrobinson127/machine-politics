@@ -327,7 +327,7 @@ def _conference_entry_html(ev, preview):
                f'{esc(ev.get("state_name") or ev["state"])}</a></p>')
     return (
         f'<li class="cf-entry" id="{esc(ev["id"])}">'
-        f'<h3>{esc(ev["title"])}{chip}</h3>{who}'
+        f'<h2>{esc(ev["title"])}{chip}</h2>{who}'
         f'<p class="quiet">{esc(iso(ev["date"]))}</p>'
         f'{md_to_html(str(ev["text"]).strip())}'
         f"<ul>{links}</ul></li>"
