@@ -287,3 +287,26 @@ def test_a_keyboard_user_can_pass_the_long_runs_of_links(deploy):
         for target in re.findall(r'<a class="skip" href="#([^"]+)"', text):
             assert text.count(f'id="{target}"') == 1, (path.name, target)
         assert ('class="spectrum"' in text) == ('href="#evidence"' in text), path.name
+
+
+def test_timeline_marks_do_not_cover_each_other(deploy):
+    """Two marks on the same level stand at least a click size apart in each
+    layout, and the track is as tall as its highest mark."""
+    out, _ = deploy
+    lanes = 0
+    for path in (out / "state").glob("*.html"):
+        for tall, marks in re.findall(r'<div class="track"([^>]*)>(.*?)</div>', path.read_text(encoding="utf-8")):
+            styles = re.findall(r'class="tmark"[^>]*? style="left:([\d.]+)%([^"]*)"', marks)
+            assert len(styles) == marks.count('class="tmark"'), path.name
+            for layout, width in dossier_render.TRACK_WIDTHS.items():
+                def level(style, name):
+                    found = re.search(rf"--{name}:(\d+)", style)
+                    return int(found.group(1)) if found else 0
+                by_level = {}
+                for left, style in styles:
+                    by_level.setdefault(level(style, layout), []).append(float(left) / 100 * width)
+                assert level(tall, f"most-{layout}") == max(by_level, default=0), path.name
+                for places in by_level.values():
+                    assert all(b - a >= 24 for a, b in zip(places, places[1:])), (path.name, layout)
+            lanes += 1
+    assert lanes
