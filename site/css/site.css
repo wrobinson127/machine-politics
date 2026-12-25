@@ -407,11 +407,19 @@ tbody tr { border-top: 1px solid var(--rule-faint); }
   * { animation: none !important; transition: none !important; }
 }
 
+/* On a phone the columns sit closer. Each minimum is the longest word at the
+   normal letter spacing, so a word breaks only for a reader who sets wider
+   letters, and the table still fits */
+@media (max-width: 26em) {
+  .states-table th, .states-table td { padding-right: 6px; }
+  .states-table tbody th { min-width: 6.2rem; overflow-wrap: anywhere; }
+  .states-table td.pos { min-width: 4.9rem; padding-right: 0; overflow-wrap: anywhere; }
+}
+
 /* On the narrowest screens the second line under a position starts at the cell
    edge, so the table fits; with large text on a phone, long names also break */
 @media (max-width: 22.5em) {
   .states-table .sure { margin-left: 0; }
-  .states-table th, .states-table td { padding-right: 6px; }
 }
 @media (max-width: 18em) { th, td { overflow-wrap: anywhere; } }
 

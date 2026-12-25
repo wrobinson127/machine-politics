@@ -199,7 +199,10 @@
         spinning = view === "globe" && !reduce && !toRotOverride; spinEnd = performance.now() + SPIN;
         tip.hide(); describe();
       }
-      function step(now) {
+      // The clock is the one that go() stamps a change with. The time that d3 passes in
+      // counts from the start of its timer, so the two must not be compared.
+      function step() {
+        var now = performance.now();
         var k = 1, e = 1;
         if (tween) { k = tween.dur ? Math.min(1, (now - tween.t0) / tween.dur) : 1; e = d3.easeCubicInOut(k); var f = tween.from;
           alpha = f.alpha + (tween.toAlpha - f.alpha) * e; rot = [0, 1, 2].map(function (i) { return f.rot[i] + (tween.toRot[i] - f.rot[i]) * e; });

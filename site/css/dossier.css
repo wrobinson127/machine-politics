@@ -55,7 +55,7 @@ a.pmark:hover,a.pmark:focus-visible{background:var(--ink);color:var(--ground)}
 .years span{position:absolute;transform:translateX(-50%)}
 /* Tooltip beside the mark */
 .tip{position:absolute;z-index:40;max-width:min(20rem,calc(100vw - 24px));background:var(--ink);color:var(--ground);
-  padding:8px 12px;font-size:.85rem;line-height:1.4;pointer-events:none}
+  padding:8px 12px;font-size:.85rem;line-height:1.4}
 @media (max-width:47.5em){
   .country section[id]{margin-top:56px}
   .fams{grid-template-columns:1fr;gap:20px}.fam-h{min-height:0}
