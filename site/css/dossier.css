@@ -10,6 +10,7 @@
 .country h3{margin:0 0 4px}
 .country h3+p{margin-top:0}
 /* Where the position sits */
+.spectrum{position:relative}
 .spec-ax{display:flex;justify-content:space-between;margin-bottom:8px}
 .fams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .fam-h{font-family:var(--font-display);font-size:1rem;line-height:1.25;min-height:2.5em;margin:0 0 8px}
@@ -55,7 +56,7 @@ a.pmark:hover,a.pmark:focus-visible{background:var(--ink);color:var(--ground)}
 /* Tooltip beside the mark */
 .tip{position:absolute;z-index:40;max-width:min(20rem,calc(100vw - 24px));background:var(--ink);color:var(--ground);
   padding:8px 12px;font-size:.85rem;line-height:1.4;pointer-events:none}
-@media (max-width:760px){
+@media (max-width:47.5em){
   .country section[id]{margin-top:56px}
   .fams{grid-template-columns:1fr;gap:20px}.fam-h{min-height:0}
   .spec-ax{display:none}

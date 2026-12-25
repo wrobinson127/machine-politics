@@ -9,12 +9,12 @@ html {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-data);
-  font-size: 16px;
+  font-size: 100%;
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
 }
 
-body { margin: 0; min-height: 100vh; line-height: 1.55; }
+body { margin: 0; min-height: 100vh; line-height: 1.55; overflow-wrap: break-word; }
 
 h1, h2, h3 {
   font-family: var(--font-display);
@@ -35,6 +35,11 @@ a {
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* A link past a long run of links, shown while it has keyboard focus */
+.skip { position: absolute; z-index: 40; top: 0; left: 0; display: flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--ink); color: var(--ground); outline-offset: -5px; outline-color: var(--ground); }
+.skip:not(:focus) { width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+main .skip:not(.spectrum .skip) { top: auto; left: auto; }
 
 .quiet { font-size: 0.88rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -65,7 +70,7 @@ nav.primary a[aria-current] { color: var(--ink); text-decoration: underline; tex
 nav.primary .menu-byline { display: none; }
 .menu-button { display: none; }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .title-block { flex-direction: column; align-items: flex-start; padding: 8px 0; }
   .byline { padding: 0; min-height: 24px; }
   nav.primary .menu-byline { display: flex; }
@@ -73,6 +78,13 @@ nav.primary .menu-byline { display: none; }
   .js nav.primary { display: none; }
   .js nav.primary.open { display: flex; }
   nav.primary { flex-basis: 100%; flex-direction: column; gap: 0; padding-bottom: 12px; }
+}
+
+/* On a very short screen (a large zoom, a phone on its side) the header scrolls
+   away, so it cannot cover the page or trap its open menu below the edge */
+@media (max-height: 480px) {
+  header.masthead { position: static; }
+  html { scroll-padding-top: 1rem; }
 }
 
 footer.colophon {
@@ -86,7 +98,7 @@ footer p, footer ul { margin: 0; }
 footer ul { list-style: none; padding: 0; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .foot-links a { display: inline-block; padding: 4px 0; }
-@media (max-width: 720px) { footer .shell { grid-template-columns: 1fr; } footer.colophon { margin-top: 80px; } }
+@media (max-width: 45em) { footer .shell { grid-template-columns: 1fr; } footer.colophon { margin-top: 80px; } }
 
 /* The four pages about how the site works link to each other */
 .subnav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 40px; }
@@ -116,7 +128,8 @@ button.main:hover { background: #000; }
 .find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .find input { width: 15rem; }
 .find p { margin: 0; flex-basis: 100%; }
-.find p:empty { display: none; }
+/* Out of the layout while empty, but still there for a screen reader to watch */
+.find p:empty { position: absolute; }
 
 /* One choice out of a few: the chosen one is filled light grey and underlined */
 .seg { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -251,6 +264,7 @@ details > summary { cursor: pointer; }
 .viz-tip strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; display: block; }
 .viz-tip ul { list-style: none; margin: 4px 0; padding: 0; }
 .viz-tip a { display: inline-block; padding: 4px 0; }
+.viz-tip a:focus-visible { outline-color: var(--ground); }
 
 /* One line per country, from its votes to its position */
 .strand { fill: none; stroke: rgba(26, 26, 26, 0.16); cursor: pointer; }
@@ -273,7 +287,14 @@ details > summary { cursor: pointer; }
 .sv-X rect { fill: var(--ground); stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 2.4; }
 .sv-X text { fill: var(--ink-soft); }
 .sp rect { stroke: var(--ground); }
-.sp text { fill: #fff; }
+/* The hue behind the letters keeps the texture off them; ochre is too light for
+   white letters, so it takes its darker shade (5.4:1) */
+.sp text { fill: #fff; paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; }
+.sp.p-LBI-OPEN text { stroke: var(--pos-lbiopen); }
+.sp.p-REG-SOFT text { stroke: #8F6119; }
+.sp.p-CCW-ONLY text { stroke: var(--pos-ccwonly); }
+.sp.p-OPPOSE text { stroke: var(--pos-oppose); }
+.sp.p-AMBIG text { stroke: var(--ground); }
 .sp.p-AMBIG rect, .sp.nr rect { stroke: var(--ink-soft); }
 .sp.p-AMBIG text, .sp.p-NONE text { fill: var(--ink); }
 .sp.nr rect { fill: var(--ground); }
@@ -333,7 +354,7 @@ tbody tr { border-top: 1px solid var(--rule-faint); }
 .states-table .since, .states-table td.vt { white-space: nowrap; }
 .states-table .sure { display: block; margin-left: 22px; }
 .states-table td.pos .swatch { margin-right: 8px; vertical-align: -2px; }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .states-table td.vt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .states-table .since { display: none; }
   .states-table th, .states-table td { padding-right: 10px; }
@@ -342,7 +363,8 @@ tbody tr { border-top: 1px solid var(--rule-faint); }
 .meanings dd { margin: 0 0 0 24px; }
 
 /* Who has signed what: countries down, documents across */
-.ig-scroll { position: relative; max-height: 80vh; overflow: auto; margin-top: 24px; }
+/* The padding keeps a focused link clear of the fixed headings */
+.ig-scroll { position: relative; max-height: 80vh; overflow: auto; margin-top: 24px; scroll-padding: 8rem 1rem 1rem 11rem; }
 .ig-table { font-size: .88rem; }
 .ig-table th, .ig-table td { padding: 5px 8px; }
 .ig-table thead th { position: sticky; top: 0; z-index: 2; background: var(--ground); vertical-align: bottom; text-align: center; min-width: 5.6rem; border-bottom: 1px solid var(--rule); }
@@ -383,5 +405,18 @@ tbody tr { border-top: 1px solid var(--rule-faint); }
   * { animation: none !important; transition: none !important; }
 }
 
-/* at 320px the second line under a vote starts at the cell edge, so the table fits */
-@media (max-width: 360px) { .states-table .sure { margin-left: 0; } }
+/* On the narrowest screens the second line under a position starts at the cell
+   edge, so the table fits; with large text on a phone, long names also break */
+@media (max-width: 22.5em) {
+  .states-table .sure { margin-left: 0; }
+  .states-table th, .states-table td { padding-right: 6px; }
+}
+@media (max-width: 18em) { th, td { overflow-wrap: anywhere; } }
+
+/* Windows contrast themes drop background colors, which would erase these marks */
+@media (forced-colors: active) {
+  .cell, .swatch, .ig-on, .tmark::before { forced-color-adjust: none; }
+  .cell.n, .cell.a, .cell.x { background-color: var(--ground); }
+  .cell.me { outline-color: CanvasText; }
+  .ig-on, .tmark::before { background: CanvasText; }
+}
