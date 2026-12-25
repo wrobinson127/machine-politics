@@ -327,7 +327,7 @@ def _conference_entry_html(ev, preview):
                f'{esc(ev.get("state_name") or ev["state"])}</a></p>')
     return (
         f'<li class="cf-entry" id="{esc(ev["id"])}">'
-        f'<h3>{esc(ev["title"])}{chip}</h3>{who}'
+        f'<h2>{esc(ev["title"])}{chip}</h2>{who}'
         f'<p class="quiet">{esc(iso(ev["date"]))}</p>'
         f'{md_to_html(str(ev["text"]).strip())}'
         f"<ul>{links}</ul></li>"
@@ -644,6 +644,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
 <link rel="icon" href="{prefix}assets/favicon-192.png" type="image/png" sizes="192x192">
 {extra_head}</head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 {banner}<header class="masthead">
   <div class="shell masthead-inner">
     <div class="title-block">
@@ -657,7 +658,7 @@ def page(title, body, *, current, depth=0, preview=False, description="",
     </nav>
   </div>
 </header>
-<main class="shell">
+<main class="shell" id="main">
 {body}
 </main>
 <footer class="colophon">
@@ -1373,8 +1374,9 @@ def instruments_page(votes, content_states, endorsements, sponsorships,
     body = f"""
 <h1>{SIGNED_TITLE}</h1>
 <p>Every pledge, resolution, joint paper and statement this site tracks, with the countries on each official list. Not being on a list is not opposition.</p>
+<a class="skip" href="#documents">Skip the table</a>
 {instruments_grid(r_inst, r_rec, votes, content_states, labels)}
-<section>
+<section id="documents">
 <h2>The documents</h2>
 <div class="folds">{chr(10).join(folds)}</div>
 </section>

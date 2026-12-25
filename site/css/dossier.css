@@ -10,16 +10,17 @@
 .country h3{margin:0 0 4px}
 .country h3+p{margin-top:0}
 /* Where the position sits */
+.spectrum{position:relative}
 .spec-ax{display:flex;justify-content:space-between;margin-bottom:8px}
 .fams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .fam-h{font-family:var(--font-display);font-size:1rem;line-height:1.25;min-height:2.5em;margin:0 0 8px}
 .pmarks{display:flex;flex-wrap:wrap;gap:4px}
 /* Other countries take a tint of the hue with ink letters (8.9:1 or better);
    the page's own takes the full hue with white letters. */
-.pmark{width:26px;height:26px;display:grid;place-content:center;font-size:.72rem;font-weight:600;
+.pmark{width:1.625rem;height:1.625rem;display:grid;place-content:center;font-size:.72rem;font-weight:600;
   color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--famhue) 32%,var(--ground))}
 a.pmark:hover,a.pmark:focus-visible{background:var(--ink);color:var(--ground)}
-.pmark.me{flex:none;width:40px;height:40px;font-size:.95rem;background:var(--markhue,var(--famhue));color:#fff}
+.pmark.me{flex:none;width:2.5rem;height:2.5rem;font-size:.95rem;background:var(--markhue,var(--famhue));color:#fff}
 .pmark-me{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:600;line-height:1.2}
 /* Evidence: two columns that pack by height */
 .evidence{list-style:none;padding:0;margin:24px 0 0;columns:2;column-gap:48px}
@@ -55,12 +56,16 @@ a.pmark:hover,a.pmark:focus-visible{background:var(--ink);color:var(--ground)}
 /* Tooltip beside the mark */
 .tip{position:absolute;z-index:40;max-width:min(20rem,calc(100vw - 24px));background:var(--ink);color:var(--ground);
   padding:8px 12px;font-size:.85rem;line-height:1.4;pointer-events:none}
-@media (max-width:760px){
+@media (max-width:47.5em){
   .country section[id]{margin-top:56px}
   .fams{grid-template-columns:1fr;gap:20px}.fam-h{min-height:0}
   .spec-ax{display:none}
-  .pmark:not(.me){width:32px;height:32px}
+  .pmark:not(.me){width:2rem;height:2rem}
   .evidence{columns:1}
   .votes,.lists{grid-template-columns:1fr;gap:32px}
   .lane{grid-template-columns:1fr}.track{height:32px;margin-inline:12px}.years{margin-inline:12px}
+}
+@media (forced-colors:active){
+  .cell.me{outline-color:CanvasText}
+  .tmark::before{forced-color-adjust:none;background:CanvasText;box-shadow:0 0 0 1.5px Canvas}
 }

@@ -149,8 +149,10 @@ def test_a_position_that_was_interpreted_says_so_in_words(deploy):
         row = table.split(f'href="state/{iso3}.html"')[1].split("</tr>")[0]
         assert limit in row, iso3
         if c["code"] != "AMBIG":
-            label = f"{name}: {config.POSITION_PLAIN[c['code']]}, {limit}"
-            assert usa.count(f'"{label}"') == 2, label  # aria-label and data-tip
+            said = f"{config.POSITION_PLAIN[c['code']]}, {limit}"
+            assert usa.count(f'data-tip="{name}: {said}"') == 1, name
+            # The spoken name also holds the two letters printed on the square.
+            assert len(re.findall(rf'aria-label="{re.escape(name)} \([A-Z]{{2}}\): {re.escape(said)}"', usa)) == 1, name
         checked += 1
     assert checked
 
@@ -273,3 +275,15 @@ def test_deploy_build_refuses_to_render_unapproved():
     # the same manifest is fine in preview mode, which never deploys
     bs.assert_deploy_clean(dirty, preview=True)
     bs.assert_deploy_clean({"unapproved_rendered": 0}, preview=False)
+
+
+def test_a_keyboard_user_can_pass_the_long_runs_of_links(deploy):
+    """Every page starts with a link to its main part; the country squares and
+    the table of documents have one too, and each lands on something."""
+    out, _ = deploy
+    for path in out.rglob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        assert text.split("<body>")[1].lstrip().startswith('<a class="skip" href="#main">'), path.name
+        for target in re.findall(r'<a class="skip" href="#([^"]+)"', text):
+            assert text.count(f'id="{target}"') == 1, (path.name, target)
+        assert ('class="spectrum"' in text) == ('href="#evidence"' in text), path.name

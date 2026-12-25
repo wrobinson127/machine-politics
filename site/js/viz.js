@@ -57,6 +57,11 @@
       : PLAIN[d.p] + (d.c === "AMBIGUOUS" ? "" : ", " + CONF[d.c]) + ", since " + d.s;
     return "<strong>" + esc(d.n) + "</strong>" + esc(pos) + "<ul>" + votes + "</ul><a href=\"state/" + d.i + ".html\">Open the page for " + esc(d.n) + "</a>";
   }
+  // The tooltip's facts in one line, for a screen reader.
+  function spoken(d) {
+    var t = document.createElement("div"); t.innerHTML = tipHTML(d); t.querySelector("a").remove();
+    return [].map.call(t.childNodes, function (n) { return n.nodeName === "UL" ? [].map.call(n.children, function (li) { return li.textContent; }).join(", ") : n.textContent; }).join(". ");
+  }
   function makeTip(wrap) {
     var tip = document.createElement("div"); tip.className = "viz-tip"; tip.hidden = true; wrap.appendChild(tip);
     var api = {
@@ -91,7 +96,7 @@
   function world(fig) {
     var wrap = fig.querySelector(".viz-stage"), poster = wrap.querySelector(".viz-poster");
     var canvas = document.createElement("canvas"); canvas.className = "viz-canvas";
-    canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Interactive map of the 193 UN member states. The table of countries has every value.");
+    canvas.setAttribute("role", "img");
     var ctx = canvas.getContext("2d"), tip = makeTip(wrap), C = tokens();
     var VW = PACK.view[0], MAPH = PACK.view[1], VH = MAPH, CX = VW / 2, CY = MAPH / 2, FLAT = PACK.flatScale;
     var caption = fig.querySelector(".viz-caption"), key = fig.querySelector(".viz-key"), yearbar = fig.querySelector(".vote-tools");
@@ -105,6 +110,8 @@
       wrap.insertBefore(canvas, poster); poster.setAttribute("hidden", ""); fig.classList.add("viz-live");
 
       var mutate = d3.geoProjectionMutator(function (a) { return function (x, y) { var p = d3.geoOrthographicRaw(x, y), q = d3.geoEqualEarthRaw(x, y); return [p[0] + a * (q[0] - p[0]), p[1] + a * (q[1] - p[1])]; }; });
+      // The globe turns by itself for less than five seconds, then waits to be dragged.
+      var SPIN = 4800;
       var startMap = asked !== "globe";
       var alpha = startMap ? 1 : 0, rot = startMap ? [0, 0, 0] : [-20, -12, 0], proj = mutate(alpha), path = d3.geoPath(proj, ctx);
       function setProj() { mutate(alpha); proj.rotate(rot).translate([CX, CY]).scale(285 * (1 - alpha) + FLAT * alpha).precision(.4).clipAngle(alpha < .999 ? 90 + alpha * 89.9 : null); }
@@ -120,7 +127,7 @@
       function posFill(d) { return !d || !d.p ? null : (pat[d.p] || C.hue[d.p]); }
 
       DATA.forEach(function (d) { d._x = CX; d._y = CY; d._r = 0; d._a = 0; });
-      var view = startMap ? "map" : "globe", year = YEARS.indexOf(ASKED.get("year")), movers = ASKED.get("changed") === "yes", mapA = 1, labels = [], labA = 0, hover = null, found = null, drag = null, tween = null, spinning = !reduce && !startMap, pendingVH = null;
+      var view = startMap ? "map" : "globe", year = YEARS.indexOf(ASKED.get("year")), movers = ASKED.get("changed") === "yes", mapA = 1, labels = [], labA = 0, hover = null, found = null, drag = null, tween = null, spinning = !reduce && !startMap, spinEnd = performance.now() + SPIN, pendingVH = null;
       if (year < 0) year = 2;
       // Dot layouts are computed for the space the reader actually has. The
       // canvas works in a 1100-unit-wide frame; on a phone that frame is
@@ -162,6 +169,15 @@
         return [out, L, Math.max(y + 10, 200)];
       }
       function geo() { return view === "globe" || view === "map"; }
+      // The canvas in words: the counts that its labels show, for the view on screen.
+      function name() {
+        function tally(keys, words, test) { return keys.map(function (k) { var n = count(function (d) { return test(d, k); }); return n ? n + " " + words[k] : ""; }).filter(Boolean).join(", "); }
+        var says = view === "vote" ? YEARS[year] + " vote: " + tally(VORDER, VWORD, function (d, k) { return d.v[year] === k; }) + "."
+          : view === "position" ? "Positions: " + tally(ROWS_ALL, PLAIN, function (d, k) { return d.p === k; }) + "."
+          : view === "matrix" ? "Votes and positions. " + ROWS_ALL.map(function (r) { var t = tally(VORDER, VWORD, function (d, k) { return d.p === r && d.v[2] === k; }); return t ? PLAIN[r] + ": " + t + "." : ""; }).filter(Boolean).join(" ")
+          : "Interactive map of the 193 UN member states.";
+        canvas.setAttribute("aria-label", says + " The table of countries has every value.");
+      }
       function visible(d) { return alpha > .98 || d3.geoDistance([d.lon, d.lat], [-rot[0], -rot[1]]) < Math.PI / 2 - .02; }
       function go(next, toRotOverride) {
         var from = {alpha: alpha, rot: rot.slice(), mapA: mapA, labA: labA};
@@ -180,7 +196,7 @@
           toAlpha: view === "globe" ? 0 : view === "map" ? 1 : alpha,
           toRot: toRotOverride || (view === "map" ? [0, 0, 0] : view === "globe" && from.alpha > .5 ? [-20, -12, 0] : rot.slice()),
           toMap: geo() ? 1 : 0, toLab: geo() ? 0 : 1};
-        spinning = view === "globe" && !reduce && !toRotOverride;
+        spinning = view === "globe" && !reduce && !toRotOverride; spinEnd = performance.now() + SPIN;
         tip.hide(); describe();
       }
       function step(now) {
@@ -188,6 +204,7 @@
         if (tween) { k = tween.dur ? Math.min(1, (now - tween.t0) / tween.dur) : 1; e = d3.easeCubicInOut(k); var f = tween.from;
           alpha = f.alpha + (tween.toAlpha - f.alpha) * e; rot = [0, 1, 2].map(function (i) { return f.rot[i] + (tween.toRot[i] - f.rot[i]) * e; });
           mapA = f.mapA + (tween.toMap - f.mapA) * e; labA = f.labA + (tween.toLab - f.labA) * e; }
+        else if (spinning && performance.now() > spinEnd) spinning = false;
         else if (spinning && !hover && !drag && document.visibilityState === "visible") rot[0] += .12;
         setProj();
         DATA.forEach(function (d) {
@@ -278,7 +295,7 @@
         function apply() { caption.textContent = fill(t, vars()); if (key.dataset.kind !== kind) { setKey(key, kind); key.dataset.kind = kind; } caption.style.opacity = key.style.opacity = ""; }
         if (now || reduce) apply();
         else { if (key.dataset.kind !== kind) key.style.opacity = 0; if (caption.textContent !== fill(t, vars())) caption.style.opacity = 0; setTimeout(apply, 170); }
-        yearbar.hidden = view !== "vote";
+        yearbar.hidden = view !== "vote"; name();
       }
       function choose(next) { found = null; pressed("#" + fig.id + " [data-view]", fig.querySelector('[data-view="' + next + '"]')); go(next); }
       function save() { remember({view: view, year: view === "vote" ? YEARS[year] : "", changed: view === "vote" && movers ? "yes" : "", country: ""}); }
@@ -372,7 +389,7 @@
     var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "viz-assembly");
     // A phone shows the seats alone, without the side labels; the lists below have the counts.
     svg.setAttribute("viewBox", window.innerWidth <= 700 ? (CXa - 366) + " 0 732 " + (CYa + 20) : "0 0 " + W + " " + H);
-    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Half circle of 193 seats, one per country, arranged by vote. The lists below name every country.");
+    svg.setAttribute("role", "img");
     wrap.insertBefore(svg, wrap.firstChild); fig.classList.add("viz-live");
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
     var radii = [], tot = 0; for (var i = 0; i < RINGS; i++) { radii.push(R0 + (i + .5) * DR); tot += radii[i]; }
@@ -402,6 +419,7 @@
       var moved = year ? count(function (d) { return d.v[year] !== d.v[year - 1] && d.v[year] !== "X" && d.v[year - 1] !== "X"; }) : 0;
       caption.textContent = fill(colour === "vote" ? CAP.assembly + (year ? " " + CAP.assembly_moved : "") : CAP.assembly_position, {moved: moved, year: YEARS[year]});
       setKey(key, colour === "vote" ? "vote" : "pos");
+      svg.setAttribute("aria-label", "Half circle of 193 seats, one per country, arranged by vote. " + YEARS[year] + " vote: " + VORDER.map(function (k) { return count(function (d) { return d.v[year] === k; }) + " " + VWORD[k]; }).join(", ") + ". The lists below name every country.");
     }
     g0.addEventListener("mousemove", function (e) { var g = e.target.closest(".seat"); if (g && !tip.pinned) tip.show(g._d, e.clientX, e.clientY, false); });
     g0.addEventListener("mouseleave", function () { if (!tip.pinned) tip.hide(); });
@@ -413,7 +431,7 @@
     pressed("#" + fig.id + " [data-colour]", fig.querySelector('[data-colour="' + colour + '"]'));
     var box = fig.querySelector(".find"), says = box.querySelector('[role="status"]');
     box.querySelector("input").addEventListener("input", function () {
-      var q = this.value.trim(), d = findState(q); says.textContent = d || q.length < 2 ? "" : "No country has that name.";
+      var q = this.value.trim(), d = findState(q); says.className = d ? "sr-only" : ""; says.textContent = d ? spoken(d) : q.length < 2 ? "" : "No country has that name.";
       marks.forEach(function (g) { g.classList.toggle("hit", g._d === d); });
       if (d) { var b = marks.find(function (g) { return g._d === d; }).getBoundingClientRect(); tip.show(d, b.right, b.top, true); } else tip.hide();
     });
