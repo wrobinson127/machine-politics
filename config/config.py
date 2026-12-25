@@ -140,7 +140,7 @@ PALETTE = {
         # methodology's promise that the absence tiers never blend. Pinned at
         # roughly 2.4:1: unmistakably a fill, and still quieter than every
         # substantive position, the lowest of which is REG-SOFT at 3.18.
-        "NONE": "#9E9482",
+        "NONE": "#918777",
     },
     "not_yet_reviewed": None,    # empty/paper with explicit label, never a fill
     "integrity_red": "#C0392B",  # data-integrity notices + shift-seams ONLY
